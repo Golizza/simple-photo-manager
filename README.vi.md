@@ -13,17 +13,38 @@
   <a href="README.md">English</a> · <b>Tiếng Việt</b>
 </p>
 
+<p align="center"><img src="screenshots/vi/view-grid.jpg" alt="Màn Xem: cây folder bên trái, lưới ảnh bên phải"></p>
+
 ---
 
 Simple Photo Manager làm đủ ba việc người chụp ảnh làm hằng ngày: chép ảnh từ thẻ nhớ, xem lại, và chỉnh màu đơn giản. Cả ba nằm trong một cửa sổ, và mỗi màn hình chỉ hiện đúng thứ cần cho việc đang làm.
 
 App làm ra để dùng cá nhân, sau khi thử XnView, darktable, digiKam mà thấy hoặc lộn xộn, hoặc thiếu chức năng cho vòng việc hằng ngày này.
 
-> **Tình trạng:** bản 1.0 đã đủ chức năng, đang dùng thử. Bản phát hành (bộ cài và bản zip) sẽ có ở trang [Releases](../../releases).
+> **Tình trạng:** đã phát hành bản 1.0. Tải bộ cài hoặc bản zip ở trang [Releases](../../releases).
+
+## Xem nhanh
+
+1. **Cắm thẻ nhớ.** App tự nhận thẻ và hiện ảnh theo từng ngày. Bấm **Nhập**: từng ảnh được chép vào đúng folder và so lại với bản trên thẻ.
+2. **Xem lại ảnh.** Lướt lưới ảnh, mở từng ảnh, phóng to, xem thông số chụp, đánh dấu những ảnh ưng ý.
+3. **Chỉnh những ảnh đẹp.** Kéo vài thanh, cắt ảnh, hoặc áp một preset cho cả loạt. File gốc vẫn giữ nguyên.
+4. **Xuất ảnh.** Chọn chất lượng và cỡ JPEG; app xuất trong lúc bạn xem tiếp.
+
+Hình của từng bước nằm ở các mục bên dưới.
 
 ## Chức năng
 
 ### Nhập
+
+<p align="center"><img src="screenshots/vi/import.jpg" alt="Màn Nhập: ảnh trên thẻ xếp theo ngày, folder đích ở bên trái"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/vi/folder-template.jpg" alt="Hộp sửa mẫu folder"><br><sub>Tự ghép mẫu folder</sub></td>
+    <td width="50%"><img src="screenshots/vi/import-done.jpg" alt="Kết quả nhập"><br><sub>Mọi file đã chép đều được so với thẻ</sub></td>
+  </tr>
+</table>
+
 - Nhận thẻ nhớ (ổ rời có folder `DCIM`) trong khoảng 3 giây. Bấm dòng báo thẻ, rồi bấm **Nhập** là xong.
 - Xếp ảnh vào folder theo mẫu tự ghép: `{camera}/{year}/{year}-{month}-{day}` ra `Sony A7C/2026/2026-12-21/`. Ô khác: `{make}`, `{type}`, `{event}`.
 - Chép an toàn:
@@ -35,6 +56,9 @@ App làm ra để dùng cá nhân, sau khi thử XnView, darktable, digiKam mà 
 - Nút **Tháo thẻ**: rút thẻ an toàn ngay trong app.
 
 ### Xem
+
+<p align="center"><img src="screenshots/vi/view-photo.jpg" alt="Một ảnh đang mở, kèm bảng thông tin máy, ống kính, phơi sáng"></p>
+
 - Duyệt folder nhanh: cây ổ đĩa, ba cỡ ảnh nhỏ, lưới giãn đều. Mục tiêu: folder 5.000 ảnh cuộn được trong dưới 2 giây trên máy tầm trung.
 - Đặt được làm app xem ảnh mặc định của Windows. Double-click ảnh trong Explorer là mở thẳng ảnh đó.
 - RAW hiện ảnh xem trước máy ảnh nhúng sẵn. Cặp RAW+JPEG hiện thành một ảnh.
@@ -44,6 +68,16 @@ App làm ra để dùng cá nhân, sau khi thử XnView, darktable, digiKam mà 
 - Ổ mạng (NAS): xem, chỉnh, xuất qua mạng; chịu được mạng chậm hay rớt mạng.
 
 ### Chỉnh
+
+<p align="center"><img src="screenshots/vi/edit.jpg" alt="Màn Chỉnh: các thanh bên phải, preset ở dưới"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/vi/crop.jpg" alt="Đang cắt ảnh"><br><sub>Cắt, xoay, chỉnh nghiêng</sub></td>
+    <td width="50%"><img src="screenshots/vi/batch-preset.jpg" alt="Áp preset cho 20 ảnh"><br><sub>Một preset cho cả loạt đang chọn</sub></td>
+  </tr>
+</table>
+
 - 10 thanh: phơi sáng, tương phản, vùng sáng, vùng tối, lạnh/ấm, xanh lá/hồng, bão hoà, phai màu, tối góc, hạt. Mỗi thanh có ô số để gõ số chính xác.
 - Cắt (tự do, giữ tỉ lệ gốc, 1:1, 4:5, 3:2, 16:9, 9:16), xoay, chỉnh nghiêng ±15°.
 - **Không phá ảnh gốc.** Bản chỉnh tự lưu vào một file nhỏ cạnh ảnh; dời cả folder thì bản chỉnh đi theo.
@@ -51,13 +85,35 @@ App làm ra để dùng cá nhân, sau khi thử XnView, darktable, digiKam mà 
 - **Lưu vào ảnh gốc** (tuỳ chọn): lần đầu, app chép bản gốc nguyên vẹn ra chỗ riêng và kiểm từng byte; **Khôi phục ảnh gốc** đưa ảnh về đúng bản đó.
 
 ### Xuất
+
+<p align="center"><img src="screenshots/vi/export.jpg" alt="Hộp xuất ảnh: chất lượng JPEG, cạnh dài, nơi lưu, GPS"></p>
+
 - Xuất JPEG, chọn chất lượng, cạnh dài, giữ hay bỏ GPS. Ảnh xuất ở hệ màu sRGB, giữ thông tin chụp, xoay đúng chiều.
 - Xuất hàng loạt chạy nền, vẫn xem ảnh được.
 
 ### Chung
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/vi/theme-default-dark.jpg" alt="Giao diện mặc định tối"><br><sub>Mặc định tối</sub></td>
+    <td width="50%"><img src="screenshots/vi/edit-dark.jpg" alt="Màn Chỉnh ở giao diện tối"><br><sub>Chỉnh ảnh ở giao diện tối</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/vi/theme-windows11-light.jpg" alt="Giao diện Windows 11 sáng"><br><sub>Windows 11 sáng</sub></td>
+    <td width="50%"><img src="screenshots/vi/theme-windows11-dark.jpg" alt="Giao diện Windows 11 tối"><br><sub>Windows 11 tối</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="screenshots/vi/settings.jpg" alt="Màn Cài đặt"></p>
+
 - Giao diện tiếng Việt và tiếng Anh.
 - Bốn giao diện: Mặc định sáng / tối, Windows 11 sáng / tối. Cỡ chữ theo cài đặt Text size của Windows.
 - Một cửa sổ, ba màn hình (Nhập, Xem, Chỉnh). Không cửa sổ nổi, không chức năng chỉ dùng được bằng phím tắt.
+
+<sub>Ảnh trong các hình trên là ảnh mẫu CC0 từ Wikimedia Commons. Xem [danh sách nguồn](screenshots/CREDITS.md).</sub>
 
 ## Luật an toàn
 

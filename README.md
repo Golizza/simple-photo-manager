@@ -13,17 +13,38 @@
   <b>English</b> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
+<p align="center"><img src="screenshots/en/view-grid.jpg" alt="The View screen: folder tree on the left, photo grid on the right"></p>
+
 ---
 
 Simple Photo Manager does the three things a photographer does every day: copy photos off the memory card, look through them, and make simple colour edits. It does them in one window, and each screen shows only what you need right now.
 
 It was built for personal use, after XnView, darktable and digiKam felt either cluttered or incomplete for this everyday loop.
 
-> **Status:** 1.0 is feature-complete and in testing. Releases (installer and portable zip) will appear on the [Releases](../../releases) page.
+> **Status:** 1.0 is out. Get the installer or the portable zip from the [Releases](../../releases) page.
+
+## A quick tour
+
+1. **Insert a memory card.** The app notices it and shows your photos grouped by day. Click **Import**: each photo is copied into the right folder and checked against the card.
+2. **Look through the photos.** Browse the grid, open one photo, zoom in, check the camera settings, and pick the ones you like.
+3. **Edit the good ones.** Move a few sliders, crop, or apply one preset to the whole set. Your original files stay as they were.
+4. **Export.** Choose the JPEG quality and size, and keep browsing while it runs.
+
+The pictures below show each step.
 
 ## Features
 
 ### Import
+
+<p align="center"><img src="screenshots/en/import.jpg" alt="The Import screen: photos on the card grouped by day, with the destination folders on the left"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/en/folder-template.jpg" alt="The folder template editor"><br><sub>Build your own folder template</sub></td>
+    <td width="50%"><img src="screenshots/en/import-done.jpg" alt="The import result"><br><sub>Every copied file is checked against the card</sub></td>
+  </tr>
+</table>
+
 - Detects a memory card (a removable drive with a `DCIM` folder) within about 3 seconds. One click on the notice, one more on **Import**.
 - Sorts photos into folders from a template you build: `{camera}/{year}/{year}-{month}-{day}` gives `Sony A7C/2026/2026-12-21/`. Other fields: `{make}`, `{type}`, `{event}`.
 - Safe copy:
@@ -35,6 +56,9 @@ It was built for personal use, after XnView, darktable and digiKam felt either c
 - **Eject** button: safely remove the card without leaving the app.
 
 ### View
+
+<p align="center"><img src="screenshots/en/view-photo.jpg" alt="One photo opened, with the info panel showing camera, lens and exposure"></p>
+
 - Fast folder browser with a drive tree, three thumbnail sizes and a justified grid. The target is a 5,000-photo folder scrollable in under 2 seconds on a mid-range PC.
 - Can be set as the default Windows photo viewer. Double-click a photo in Explorer and it opens straight away.
 - Shows the camera's embedded preview for RAW files. RAW+JPEG pairs show as one photo.
@@ -44,6 +68,18 @@ It was built for personal use, after XnView, darktable and digiKam felt either c
 - Network drives (NAS): browse, edit and export over the network. Copes with slow or dropped connections.
 
 ### Edit
+
+<p align="center"><img src="screenshots/en/edit.jpg" alt="The Edit screen: sliders on the right, presets at the bottom"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/en/crop.jpg" alt="Cropping a photo"><br><sub>Crop, rotate and straighten</sub></td>
+    <td width="50%"><img src="screenshots/en/batch-preset.jpg" alt="Applying a preset to 20 photos"><br><sub>One preset for the whole selection</sub></td>
+  </tr>
+</table>
+
+<sub>The four built-in presets have Vietnamese names for now: <i>Trong</i> (clear), <i>Chiều ấm</i> (warm afternoon), <i>Phai</i> (faded), <i>Đen trắng</i> (black and white).</sub>
+
 - Ten sliders: exposure, contrast, highlights, shadows, temperature, tint, saturation, fade, vignette, grain. Each has a number box for exact values.
 - Crop (free, original ratio, 1:1, 4:5, 3:2, 16:9, 9:16), rotate, and straighten up to ±15°.
 - **Non-destructive.** Edits are saved automatically in a small sidecar file next to the photo. Move the folder and the edits move with it.
@@ -51,13 +87,35 @@ It was built for personal use, after XnView, darktable and digiKam felt either c
 - Optional **Save to original**: the first time, it backs up the untouched file and checks the backup byte for byte. **Restore original** brings it back.
 
 ### Export
+
+<p align="center"><img src="screenshots/en/export.jpg" alt="The export box: JPEG quality, long edge, destination and GPS"></p>
+
 - JPEG export with quality, long-edge size and GPS options. Exports in sRGB, keeps camera info and applies the correct rotation.
 - Batch export keeps running in the background while you browse.
 
 ### Everywhere
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/en/theme-default-dark.jpg" alt="Default dark theme"><br><sub>Default dark</sub></td>
+    <td width="50%"><img src="screenshots/en/edit-dark.jpg" alt="The Edit screen in the dark theme"><br><sub>Editing in the dark theme</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/en/theme-windows11-light.jpg" alt="Windows 11 light theme"><br><sub>Windows 11 light</sub></td>
+    <td width="50%"><img src="screenshots/en/theme-windows11-dark.jpg" alt="Windows 11 dark theme"><br><sub>Windows 11 dark</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="screenshots/en/settings.jpg" alt="The Settings screen"></p>
+
 - English and Vietnamese interface.
 - Four themes: default light and dark, and Windows 11 light and dark. Follows the Windows text size setting.
 - One window, three screens (Import, View, Edit). No floating windows and no shortcut-only features.
+
+<sub>The photos in these screenshots are CC0 samples from Wikimedia Commons. See the [list of sources](screenshots/CREDITS.md).</sub>
 
 ## Safety rules
 
