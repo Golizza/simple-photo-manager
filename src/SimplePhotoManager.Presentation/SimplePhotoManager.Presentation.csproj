@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SimplePhotoManager.SharedKernel/SimplePhotoManager.SharedKernel.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Import/SimplePhotoManager.Modules.Import.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Library/SimplePhotoManager.Modules.Library.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Editing/SimplePhotoManager.Modules.Editing.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Presets/SimplePhotoManager.Modules.Presets.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Export/SimplePhotoManager.Modules.Export.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/SimplePhotoManager.SharedKernel/SimplePhotoManager.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Modules.Import/SimplePhotoManager.Modules.Import.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Modules.Library/SimplePhotoManager.Modules.Library.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Modules.Editing/SimplePhotoManager.Modules.Editing.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Modules.Presets/SimplePhotoManager.Modules.Presets.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Modules.Export/SimplePhotoManager.Modules.Export.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Imaging/SimplePhotoManager.Imaging.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Platform.Common/SimplePhotoManager.Platform.Common.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Platform.Windows/SimplePhotoManager.Platform.Windows.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.Presentation/SimplePhotoManager.Presentation.csproj" />
+    <ProjectReference Include="../../src/SimplePhotoManager.App/SimplePhotoManager.App.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+</Project>

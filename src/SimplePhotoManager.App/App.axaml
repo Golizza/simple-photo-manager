@@ -1,0 +1,20 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SimplePhotoManager.App.App"
+             RequestedThemeVariant="Default">
+  <!-- "Default" follows the Windows light or dark mode, and changes at once when Windows changes (ui-spec §1).
+       App.axaml.cs replaces the color set and this mode when the user chooses an appearance (ui-spec §3.5);
+       the color set must stay before Tokens.axaml. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SimplePhotoManager/Themes/StitchColors.axaml" />
+        <ResourceInclude Source="avares://SimplePhotoManager/Themes/Tokens.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://SimplePhotoManager/Themes/Controls.axaml" />
+  </Application.Styles>
+</Application>

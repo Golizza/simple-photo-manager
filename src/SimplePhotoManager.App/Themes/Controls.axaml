@@ -1,0 +1,836 @@
+<!--
+  Text classes and shared component classes of the Stitch design (docs/design/ui-spec.md §3.2, §4, §5).
+  Loaded after FluentTheme. The Fluent templates change the background of their inner parts on hover, press and
+  disable, so each state is set again here on the same template part.
+  Colors come from StitchColors.axaml and fonts from Tokens.axaml, always as DynamicResource so that the window
+  follows a change of the Windows light or dark mode at once.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="using:FluentIcons.Avalonia">
+
+  <!-- ============================================================ Window -->
+
+  <!-- Default text of the window is body-md in on-surface (ui-spec §3.2). -->
+  <Style Selector=":is(Window)">
+    <Setter Property="Background" Value="{DynamicResource Spm.Background.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+  </Style>
+
+  <!-- Question box cover (UX-1). -->
+  <Style Selector="Border.overlay">
+    <Setter Property="Background" Value="{DynamicResource Spm.Overlay.Brush}" />
+  </Style>
+  <!-- Question box over the cover (PHOTO-5.21): follows the colors of the chosen look; its text uses title-sm and
+       body-md with on-surface. -->
+  <Style Selector="Border.dialog">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.OutlineVariant.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="24" />
+    <Setter Property="MaxWidth" Value="480" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- ============================================================ Text (§3.2) -->
+
+  <Style Selector="TextBlock.headline-md">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Display}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Subtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Subtitle}" />
+    <Setter Property="LetterSpacing" Value="-0.18" />
+  </Style>
+  <Style Selector="TextBlock.headline-sm">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Display}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+  </Style>
+  <Style Selector="TextBlock.title-sm">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+    <Setter Property="LetterSpacing" Value="0.13" />
+  </Style>
+  <Style Selector="TextBlock.body-md">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+  </Style>
+  <Style Selector="TextBlock.body-sm">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Caption}" />
+  </Style>
+  <Style Selector="TextBlock.label-lg">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+    <Setter Property="LetterSpacing" Value="0.13" />
+  </Style>
+  <Style Selector="TextBlock.label-md">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+    <Setter Property="LetterSpacing" Value="0.12" />
+  </Style>
+  <Style Selector="TextBlock.label-sm">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Caption}" />
+    <Setter Property="LetterSpacing" Value="0.48" />
+  </Style>
+  <Style Selector="TextBlock.mono-sm">
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Mono}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LineHeight" Value="{DynamicResource Spm.LineHeight.Body}" />
+  </Style>
+
+  <!-- Text colors. -->
+  <Style Selector="TextBlock.on-surface">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+  <Style Selector="TextBlock.accent-text">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Icons (§8) -->
+
+  <Style Selector="ic|SymbolIcon.size-10">
+    <Setter Property="FontSize" Value="10" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.size-15">
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.size-16">
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.size-18">
+    <Setter Property="FontSize" Value="18" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.size-20">
+    <Setter Property="FontSize" Value="20" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.accent-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+  </Style>
+  <Style Selector="ic|SymbolIcon.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Buttons (§4) -->
+
+  <!-- Shared by every button class: 100 ms ease-out color change (ui-spec §3.3). -->
+  <Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.secondary /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.danger /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.icon /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.group-item /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.floating /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.mode-tab /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.card-action /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="ContentPresenter.Background" Duration="0:0:0.1" Easing="CubicEaseOut" />
+        <BrushTransition Property="ContentPresenter.Foreground" Duration="0:0:0.1" Easing="CubicEaseOut" />
+        <BrushTransition Property="ContentPresenter.BorderBrush" Duration="0:0:0.1" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.primary:disabled, Button.secondary:disabled, ToggleButton.secondary:disabled,
+                   Button.danger:disabled, Button.icon:disabled, Button.group-item:disabled,
+                   Button.floating:disabled, Button.mode-tab:disabled, Button.card-action:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+  <!-- Primary button. -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.primary.wide">
+    <Setter Property="Padding" Value="16,4" />
+  </Style>
+  <Style Selector="Button.primary:pointerover">
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+
+  <!-- Secondary button, with or without an icon; ".selected" marks the screen that is open. -->
+  <Style Selector="Button.secondary, ToggleButton.secondary">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.secondary:disabled /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+  <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+  <!-- Secondary button switched on, such as "Ảnh gốc" while comparing. -->
+  <Style Selector="Button.secondary.selected">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+  </Style>
+  <Style Selector="Button.secondary.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.secondary.selected:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:checked /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   ToggleButton.secondary:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+
+  <!-- Danger button (Xoá). -->
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.danger:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.ErrorContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnErrorContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+
+  <!-- Square icon button, 32 × 32, icon 18. -->
+  <Style Selector="Button.icon">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon18}" />
+  </Style>
+  <Style Selector="Button.icon:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+  <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.icon:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+  </Style>
+
+  <!-- Joined button group (zoom, previous/next): the border holds the frame, the buttons are flat. -->
+  <Style Selector="Border.button-group">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <!-- Line between two buttons of a group. -->
+  <Style Selector="Border.group-divider">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource Spm.Hairline25.Brush}" />
+  </Style>
+  <Style Selector="Button.group-item">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon16}" />
+  </Style>
+  <!-- Editing screen: wider buttons and bigger icons. -->
+  <Style Selector="Button.group-item.large">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon18}" />
+  </Style>
+  <Style Selector="Button.group-item:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+  </Style>
+  <Style Selector="Button.group-item:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.group-item:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+  </Style>
+
+  <!-- Round floating button over the photo, 40 × 40, icon 20. -->
+  <Style Selector="Button.floating">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource Spm.FloatingButton.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon20}" />
+  </Style>
+  <Style Selector="Button.floating:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.FloatingButton.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+  </Style>
+  <Style Selector="Button.floating:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.floating:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Mode tabs (§4, §5) -->
+
+  <Style Selector="Border.mode-tabs">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLowest.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <!-- A tab is a button; ".selected" marks the screen that is open. -->
+  <Style Selector="Button.mode-tab">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.mode-tab:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+  <Style Selector="Button.mode-tab:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.mode-tab:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+  <Style Selector="Button.mode-tab.selected">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+  </Style>
+  <Style Selector="Button.mode-tab.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.mode-tab.selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Small boxes (§4) -->
+
+  <!-- Version label. -->
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+  <Style Selector="Border.badge > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+
+  <!-- Position box ("235 / 247"). -->
+  <Style Selector="Border.counter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+  <Style Selector="Border.counter > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Mono}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <!-- Memory card box of the top bar. -->
+  <Style Selector="Border.card-pill">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,4,4,4" />
+  </Style>
+  <Style Selector="Border.card-pill ic|SymbolIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon15}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Tertiary.Brush}" />
+  </Style>
+  <!-- The "Nhập" button inside the memory card box. -->
+  <Style Selector="Button.card-action">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.card-action:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+  <Style Selector="Button.card-action:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   Button.card-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+
+  <!-- ============================================================ Slider "studio" (§4) -->
+
+  <Style Selector="Slider.studio:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+  <!-- Track: 4 high, round ends. -->
+  <Style Selector="Slider.studio:horizontal /template/ Border#TrackBackground,
+                   Slider.studio:horizontal:pointerover /template/ Border#TrackBackground,
+                   Slider.studio:horizontal:pressed /template/ Border#TrackBackground,
+                   Slider.studio:horizontal:disabled /template/ Border#TrackBackground">
+    <Setter Property="Height" Value="4" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <!-- Part already dragged. -->
+  <Style Selector="Slider.studio:horizontal /template/ RepeatButton#PART_DecreaseButton">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Height="4"
+                VerticalAlignment="Center"
+                CornerRadius="2"
+                Background="{DynamicResource Spm.PrimaryContainer.Brush}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider.studio:horizontal /template/ RepeatButton#PART_IncreaseButton">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <!-- Thumb: 13 × 13 round, grows to 1.15 on hover in 100 ms. -->
+  <Style Selector="Slider.studio /template/ Thumb">
+    <Setter Property="Width" Value="13" />
+    <Setter Property="Height" Value="13" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{DynamicResource Spm.SliderThumb.Brush}"
+                BorderBrush="{DynamicResource Spm.PrimaryContainer.Brush}"
+                BorderThickness="2"
+                CornerRadius="7" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider.studio /template/ Thumb:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.15)" />
+  </Style>
+
+  <!-- ============================================================ Preset card (§4) -->
+
+  <Style Selector="Border.preset-card">
+    <Setter Property="Width" Value="96" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Border.BorderBrush" Duration="0:0:0.1" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.preset-card:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Outline.Brush}" />
+  </Style>
+  <Style Selector="Border.preset-card.selected, Border.preset-card.selected:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <!-- Preview picture of the card, 56 high. -->
+  <Style Selector="Border.preset-preview">
+    <Setter Property="Height" Value="56" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+  </Style>
+  <Style Selector="TextBlock.preset-name">
+    <Setter Property="Margin" Value="8,4" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="0.48" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="Border.preset-card.selected TextBlock.preset-name">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Section header (§4) -->
+
+  <Style Selector="Border.section-header">
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="0,0,0,4" />
+  </Style>
+  <Style Selector="Border.section-header TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="0.48" />
+  </Style>
+  <Style Selector="Border.section-header ic|SymbolIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon15}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+  <!-- Groups of the editing column show their icon in primary. -->
+  <Style Selector="Border.section-header.accent ic|SymbolIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Adjustment group (§7) -->
+
+  <!-- A group of the editing column that opens and closes from its header: flat, no frame, no padding. The header is a
+       toggle button that keeps the section-header look given by the view; the content fades in over 200 ms (§3.3) and
+       hides at once when the group closes. -->
+  <Style Selector="Expander.adjust-group">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="ContentTransition" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="12" Background="{TemplateBinding Background}">
+          <ToggleButton x:Name="PART_ToggleButton"
+                        IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"
+                        Content="{TemplateBinding Header}"
+                        ContentTemplate="{TemplateBinding HeaderTemplate}" />
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <!-- The header: its own flat template, so the Fluent checked and pressed looks of a toggle button never show. -->
+  <Style Selector="Expander.adjust-group /template/ ToggleButton#PART_ToggleButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.1" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter x:Name="HeaderPresenter"
+                          Background="{TemplateBinding Background}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Expander.adjust-group /template/ ToggleButton#PART_ToggleButton:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+  </Style>
+  <Style Selector="Expander.adjust-group /template/ ToggleButton#PART_ToggleButton:pressed">
+    <Setter Property="RenderTransform" Value="none" />
+  </Style>
+  <!-- Note: a KeyFrame setter only works for properties that have an animator, such as numeric ones like Opacity.
+       RenderTransform has none and IsVisible is not animated, so using them in a KeyFrame throws when the style is
+       applied and crashes the window. To move RenderTransform, use Transitions (TransformOperationsTransition), as the
+       slider thumb does. -->
+  <!-- Opening: the sliders fade in, in place. -->
+  <Style Selector="Expander.adjust-group:expanded /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="IsVisible" Value="True" />
+    <Style.Animations>
+      <Animation Duration="0:0:0.2" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <!-- Closing: the sliders hide at once, with no animation. -->
+  <Style Selector="Expander.adjust-group:not(:expanded) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <!-- The arrow at the right of the header: down while open, right while closed, in the muted header color. -->
+  <Style Selector="Expander.adjust-group ic|SymbolIcon.adjust-chevron">
+    <Setter Property="Symbol" Value="ChevronDown" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon15}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+  <Style Selector="Expander.adjust-group:not(:expanded) ic|SymbolIcon.adjust-chevron">
+    <Setter Property="Symbol" Value="ChevronRight" />
+  </Style>
+
+  <!-- ============================================================ Folder tree (§4) -->
+
+  <Style Selector="TreeView.folder-tree TreeViewItem">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Text}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <!-- At least 32 px per row at Text size 100 %, like the navigation pane of File Explorer. -->
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Border.Background" Duration="0:0:0.1" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem:pointerover /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem:selected /template/ Border#PART_LayoutRoot,
+                   TreeView.folder-tree TreeViewItem:selected:pointerover /template/ Border#PART_LayoutRoot,
+                   TreeView.folder-tree TreeViewItem:selected:focus /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+  </Style>
+  <Style Selector="TreeView.folder-tree TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter,
+                   TreeView.folder-tree TreeViewItem:selected:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+  </Style>
+
+  <!-- ============================================================ Popover, photo frame (§4) -->
+
+  <Style Selector="Border.popover">
+    <Setter Property="Width" Value="256" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+  <Style Selector="Border.photo-frame">
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+
+  <!-- ============================================================ Window frame (§5) -->
+
+  <!-- Top bar: at least 48 high, under the Windows title bar; grows with a large Windows Text size. -->
+  <Style Selector="Border.top-bar">
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="Border.top-bar TextBlock.app-name">
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+  </Style>
+  <!-- Red logo box of the top bar, 28 × 28, camera icon 16. -->
+  <Style Selector="Border.logo">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+  </Style>
+  <Style Selector="Border.logo ic|SymbolIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Icon16}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- Number box with + / − next to an editing slider (PHOTO-5.20): at least 80 wide and 28 high so that it grows with
+       a large Windows Text size (PHOTO-5.13), mono text, right-aligned. The up and down arrows sit stacked in one narrow
+       column at the right edge (PHOTO-5.23). -->
+  <Style Selector="NumericUpDown.slider-number">
+    <Setter Property="MinWidth" Value="80" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="FontFamily" Value="{DynamicResource Spm.Font.Mono}" />
+    <Setter Property="FontSize" Value="{DynamicResource Spm.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalContentAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Spm.OutlineVariant.Brush}" />
+  </Style>
+  <Style Selector="NumericUpDown.slider-number:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <!-- The spinner keeps the frame of the box; the text takes the room on the left and the two arrows share one 16 wide
+       column on the right, up above down. The part names let ButtonSpinner wire the increase and decrease commands. -->
+  <Style Selector="NumericUpDown.slider-number /template/ ButtonSpinner">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <Grid ColumnDefinitions="*,Auto">
+            <ContentPresenter Grid.Column="0"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch" />
+            <Grid Grid.Column="1" RowDefinitions="*,*" Width="16">
+              <RepeatButton Name="PART_IncreaseButton" Grid.Row="0" Classes="spin" Focusable="False">
+                <ic:SymbolIcon Symbol="ChevronUp" Classes="size-10" />
+              </RepeatButton>
+              <RepeatButton Name="PART_DecreaseButton" Grid.Row="1" Classes="spin" Focusable="False">
+                <ic:SymbolIcon Symbol="ChevronDown" Classes="size-10" />
+              </RepeatButton>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <!-- The text field inside the box: small padding, right-aligned, no frame or fill of its own in any state, since the
+       box already draws them. -->
+  <Style Selector="NumericUpDown.slider-number /template/ TextBox">
+    <Setter Property="Padding" Value="6,0,2,0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Right" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="NumericUpDown.slider-number /template/ TextBox /template/ Border#PART_BorderElement,
+                   NumericUpDown.slider-number /template/ TextBox:pointerover /template/ Border#PART_BorderElement,
+                   NumericUpDown.slider-number /template/ TextBox:focus /template/ Border#PART_BorderElement,
+                   NumericUpDown.slider-number /template/ TextBox:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <!-- One arrow of the number box: flat, fills its half of the column, muted arrow color. -->
+  <Style Selector="RepeatButton.spin">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+  <Style Selector="RepeatButton.spin /template/ ContentPresenter#PART_ContentPresenter,
+                   RepeatButton.spin:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+  </Style>
+  <Style Selector="RepeatButton.spin:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+  <Style Selector="RepeatButton.spin:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+  </Style>
+</Styles>

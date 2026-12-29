@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SimplePhotoManager.App/SimplePhotoManager.App.csproj" />
+    <Project Path="src/SimplePhotoManager.Imaging/SimplePhotoManager.Imaging.csproj" />
+    <Project Path="src/SimplePhotoManager.Modules.Editing/SimplePhotoManager.Modules.Editing.csproj" />
+    <Project Path="src/SimplePhotoManager.Modules.Export/SimplePhotoManager.Modules.Export.csproj" />
+    <Project Path="src/SimplePhotoManager.Modules.Import/SimplePhotoManager.Modules.Import.csproj" />
+    <Project Path="src/SimplePhotoManager.Modules.Library/SimplePhotoManager.Modules.Library.csproj" />
+    <Project Path="src/SimplePhotoManager.Modules.Presets/SimplePhotoManager.Modules.Presets.csproj" />
+    <Project Path="src/SimplePhotoManager.Platform.Common/SimplePhotoManager.Platform.Common.csproj" />
+    <Project Path="src/SimplePhotoManager.Platform.Windows/SimplePhotoManager.Platform.Windows.csproj" />
+    <Project Path="src/SimplePhotoManager.Presentation/SimplePhotoManager.Presentation.csproj" />
+    <Project Path="src/SimplePhotoManager.SharedKernel/SimplePhotoManager.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimplePhotoManager.Tests/SimplePhotoManager.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,2 @@
+This copy of Simple Photo Manager was installed by its setup program.
+While this file sits next to SimplePhotoManager.exe, the app keeps its data in %APPDATA%\SimplePhotoManager.

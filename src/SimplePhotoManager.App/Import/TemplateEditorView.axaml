@@ -1,0 +1,217 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:sys="using:System"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             x:Class="SimplePhotoManager.App.TemplateEditorView"
+             x:DataType="vm:TemplateEditorViewModel">
+  <!-- No Stitch design for this box: it uses the shared design system only (docs/design/ui-spec.md §4, §9).
+       Colors, fonts and text sizes come only from Themes/; the styles below only place them. -->
+  <UserControl.KeyBindings>
+    <!-- Esc closes the box without saving. -->
+    <KeyBinding Gesture="Escape" Command="{Binding CancelCommand}" />
+  </UserControl.KeyBindings>
+  <UserControl.Styles>
+    <!-- Label above a field. -->
+    <Style Selector="TextBlock.label">
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <!-- The box itself, laid over the screen. -->
+    <Style Selector="Border.dialog">
+      <Setter Property="Background" Value="{DynamicResource Spm.Background.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="24" />
+    </Style>
+    <!-- Read-only field: the template text and the example paths. -->
+    <Style Selector="Border.field">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <!-- One folder level: surface-container, radius 8, hairline. -->
+    <Style Selector="Border.block">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12" />
+    </Style>
+    <!-- One token of a level, with its move and remove buttons. -->
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHigh.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,0,8,8" />
+    </Style>
+    <!-- Buttons inside a chip are flat so the chip keeps one frame. -->
+    <Style Selector="Border.chip Button.group-item">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="CornerRadius" Value="12" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Classes="dialog" Width="680" MaxHeight="660">
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top"
+                 Classes="headline-md on-surface"
+                 Text="{x:Static p:Strings.Template_Title}"
+                 Margin="0,0,0,12" />
+
+      <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+        <TextBlock Classes="body-md on-surface"
+                   Text="{Binding StatusMessage}"
+                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <Button Classes="secondary"
+                  Content="{x:Static p:Strings.Template_Cancel}"
+                  Command="{Binding CancelCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Template_CancelTip}" />
+          <Button Classes="secondary"
+                  Content="{x:Static p:Strings.Template_SaveAsNew}"
+                  Command="{Binding SaveAsNewCommand}"
+                  ToolTip.Tip="{Binding SaveAsNewHint}"
+                  ToolTip.ShowOnDisabled="True" />
+          <Button Classes="primary"
+                  Content="{x:Static p:Strings.Template_Save}"
+                  Command="{Binding SaveCommand}"
+                  ToolTip.Tip="{Binding SaveHint}"
+                  ToolTip.ShowOnDisabled="True" />
+        </StackPanel>
+      </StackPanel>
+
+      <ScrollViewer>
+        <StackPanel Spacing="12">
+          <Border Classes="field">
+            <TextBlock Classes="mono-sm on-surface" Text="{Binding TemplateText}" TextWrapping="Wrap" />
+          </Border>
+
+          <ItemsControl ItemsSource="{Binding Levels}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TemplateLevelItem">
+                <Border Classes="block" Margin="0,0,0,8">
+                  <StackPanel Spacing="8">
+                    <DockPanel>
+                      <Button DockPanel.Dock="Right"
+                              Classes="secondary"
+                              VerticalAlignment="Top"
+                              Content="{x:Static p:Strings.Template_RemoveLevel}"
+                              Command="{Binding RemoveCommand}"
+                              ToolTip.Tip="{Binding RemoveHint}"
+                              ToolTip.ShowOnDisabled="True" />
+                      <TextBlock DockPanel.Dock="Left"
+                                 Classes="label-md muted"
+                                 Width="56"
+                                 Margin="0,4,0,0"
+                                 Text="{Binding Title}" />
+                      <WrapPanel>
+                        <ItemsControl ItemsSource="{Binding Tokens}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <WrapPanel />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TemplateChip">
+                              <Border Classes="chip">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                  <Button Classes="group-item"
+                                          Content="‹"
+                                          Command="{Binding MoveLeftCommand}"
+                                          ToolTip.Tip="{x:Static p:Strings.Template_MoveLeftTip}" />
+                                  <TextBlock Classes="mono-sm on-surface"
+                                             Text="{Binding Label}"
+                                             VerticalAlignment="Center"
+                                             Margin="4,0" />
+                                  <Button Classes="group-item"
+                                          Content="›"
+                                          Command="{Binding MoveRightCommand}"
+                                          ToolTip.Tip="{x:Static p:Strings.Template_MoveRightTip}" />
+                                  <Button Classes="group-item"
+                                          Content="✕"
+                                          Command="{Binding RemoveCommand}"
+                                          ToolTip.Tip="{x:Static p:Strings.Template_RemoveTokenTip}" />
+                                </StackPanel>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ToggleButton Classes="secondary"
+                                      Content="{x:Static p:Strings.Template_AddToken}"
+                                      Margin="0,0,0,8"
+                                      IsChecked="{Binding IsAdding, Mode=TwoWay}"
+                                      ToolTip.Tip="{x:Static p:Strings.Template_AddTokenTip}" />
+                      </WrapPanel>
+                    </DockPanel>
+
+                    <StackPanel IsVisible="{Binding IsAdding}" Spacing="8" Margin="56,0,0,0">
+                      <ItemsControl ItemsSource="{Binding Choices}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <WrapPanel />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:TemplateTokenChoice">
+                            <Button Classes="secondary"
+                                    Margin="0,0,8,8"
+                                    Content="{Binding Label}"
+                                    Command="{Binding Command}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox Width="180"
+                                 Text="{Binding FreeText, Mode=TwoWay}"
+                                 MaxLength="{Binding MaxTextLength}"
+                                 PlaceholderText="{x:Static p:Strings.Template_FreeTextPlaceholder}" />
+                        <Button Classes="secondary"
+                                Content="{x:Static p:Strings.Template_AddText}"
+                                Command="{Binding AddTextCommand}"
+                                ToolTip.Tip="{Binding AddTextHint}"
+                                ToolTip.ShowOnDisabled="True" />
+                      </StackPanel>
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <Button Classes="secondary"
+                  Content="{x:Static p:Strings.Template_AddLevel}"
+                  Command="{Binding AddLevelCommand}"
+                  ToolTip.Tip="{Binding AddLevelHint}"
+                  ToolTip.ShowOnDisabled="True" />
+
+          <StackPanel IsVisible="{Binding HasEvent}">
+            <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Template_EventLabel}" />
+            <TextBox Text="{Binding EventName, Mode=TwoWay}"
+                     MaxLength="60"
+                     PlaceholderText="{x:Static p:Strings.Template_EventExample}" />
+          </StackPanel>
+
+          <StackPanel>
+            <TextBlock Classes="label label-md muted" Text="{Binding ExamplesTitle}" TextWrapping="Wrap" />
+            <Border Classes="field" IsVisible="{Binding HasExamples}">
+              <ItemsControl ItemsSource="{Binding ExamplePaths}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="sys:String">
+                    <TextBlock Classes="mono-sm on-surface" Text="{Binding}" TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</UserControl>

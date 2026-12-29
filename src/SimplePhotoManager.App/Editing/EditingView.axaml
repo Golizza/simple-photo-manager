@@ -1,0 +1,679 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             xmlns:app="using:SimplePhotoManager.App"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             x:Class="SimplePhotoManager.App.EditingView"
+             x:DataType="vm:EditingViewModel">
+  <!-- Layout of the Stitch editing screen (docs/design/ui-spec.md §7); colors and text come from Themes/. -->
+  <UserControl.Resources>
+    <!-- One adjustment slider: name on the left, value in mono on the right, the studio slider below. -->
+    <DataTemplate x:Key="AdjustmentSliderTemplate" x:DataType="vm:EditingSlider">
+      <StackPanel Spacing="4">
+        <DockPanel>
+          <Button DockPanel.Dock="Right"
+                  Classes="icon slider-reset"
+                  Command="{Binding ResetCommand}"
+                  ToolTip.Tip="{Binding ResetHint}"
+                  ToolTip.ShowOnDisabled="True">
+            <ic:SymbolIcon Symbol="ArrowReset" Classes="size-15" />
+          </Button>
+          <NumericUpDown DockPanel.Dock="Right"
+                         Classes="slider-number"
+                         Margin="0,0,4,0"
+                         Value="{Binding Value, Mode=TwoWay}"
+                         Minimum="{Binding Minimum}"
+                         Maximum="{Binding Maximum}"
+                         Increment="{Binding Step}"
+                         FormatString="{Binding NumberFormat}"
+                         ClipValueToMinMax="True"
+                         AllowSpin="True"
+                         ShowButtonSpinner="True"
+                         ToolTip.Tip="{x:Static p:Strings.Editing_SliderInputHint}" />
+          <TextBlock Classes="label-md on-surface" VerticalAlignment="Center" Text="{Binding Label}" />
+        </DockPanel>
+        <Slider Classes="studio"
+                Minimum="{Binding Minimum}"
+                Maximum="{Binding Maximum}"
+                TickFrequency="{Binding Step}"
+                SmallChange="{Binding Step}"
+                LargeChange="{Binding Step}"
+                IsSnapToTickEnabled="True"
+                Value="{Binding Value, Mode=TwoWay}"
+                ToolTip.Tip="{Binding Hint}"
+                DoubleTapped="_OnSliderDoubleTapped" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    </Style>
+    <!-- The whole preset card is one flat button; the card border shows hover and the preset in use. -->
+    <Style Selector="Button.presetApply">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.presetApply:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                     Button.presetApply:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <!-- The small "…" of a saved preset, over the bottom right of its card. -->
+    <Style Selector="Button.presetMenu">
+      <Setter Property="Padding" Value="4,2" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurfaceVariant.Brush}" />
+    </Style>
+    <Style Selector="Button.presetMenu:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                     Button.presetMenu:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource Spm.OnSurface.Brush}" />
+    </Style>
+    <!-- The small ⟲ at the end of a slider name: always there, dimmed at the default (UX-6), flat like the "…" button. -->
+    <Style Selector="Button.icon.slider-reset">
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.icon.slider-reset:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <!-- Notes over the photo ("Ảnh gốc", why it cannot be edited, preset messages). -->
+    <Style Selector="Border.tag">
+      <Setter Property="Background" Value="{DynamicResource Spm.Overlay.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <Style Selector="Border.tag > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.OnPrimaryContainer.Brush}" />
+    </Style>
+    <!-- Boxes inside the photo area (message, preset name). -->
+    <Style Selector="Border.stage-box">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <!-- Crop frame: shade, lines and corner handles stay light over any photo. -->
+    <Style Selector="Rectangle.shade">
+      <Setter Property="Fill" Value="{DynamicResource Spm.Overlay.Brush}" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.handle">
+      <Setter Property="Width" Value="12" />
+      <Setter Property="Height" Value="12" />
+      <Setter Property="Background" Value="{DynamicResource Spm.SliderThumb.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Scrim.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+  <Grid ColumnDefinitions="*,304">
+    <!-- Left: toolbar, the photo and the preset strip. Every key has a button (UX-7). -->
+    <DockPanel Grid.Column="0">
+      <Border DockPanel.Dock="Top"
+              Background="{DynamicResource Spm.Surface.Brush}"
+              BorderBrush="{DynamicResource Spm.Hairline20.Brush}"
+              BorderThickness="0,0,0,1"
+              Padding="16,8">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <Button Classes="secondary"
+                    Click="_OnBackClick"
+                    ToolTip.Tip="{x:Static p:Strings.Editing_BackToViewingTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="ArrowLeft" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Back}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="mono-sm on-surface"
+                       Text="{Binding PhotoFileName}"
+                       MaxWidth="240"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding PhotoPath}" />
+            <Border Classes="counter" VerticalAlignment="Center" IsVisible="{Binding HasPhotoCounter}">
+              <TextBlock Text="{Binding PhotoCounter}" />
+            </Border>
+          </StackPanel>
+          <!-- While cropping, only the crop panel acts: "Xong" or "Huỷ" closes crop mode first. -->
+          <StackPanel DockPanel.Dock="Right"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      VerticalAlignment="Center"
+                      IsEnabled="{Binding !IsCropping}">
+            <Border Classes="button-group" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="group-item large"
+                        Command="{Binding PreviousCommand}"
+                        ToolTip.Tip="{Binding PreviousHint}"
+                        ToolTip.ShowOnDisabled="True">
+                  <ic:SymbolIcon Symbol="ChevronLeft" Classes="size-18" />
+                </Button>
+                <Border Classes="group-divider" />
+                <Button Classes="group-item large"
+                        Command="{Binding NextCommand}"
+                        ToolTip.Tip="{Binding NextHint}"
+                        ToolTip.ShowOnDisabled="True">
+                  <ic:SymbolIcon Symbol="ChevronRight" Classes="size-18" />
+                </Button>
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Button Classes="secondary"
+                      Command="{Binding UndoCommand}"
+                      ToolTip.Tip="{Binding UndoHint}"
+                      ToolTip.ShowOnDisabled="True">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <ic:SymbolIcon Symbol="ArrowUndo" Classes="size-16" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static p:Strings.Editing_UndoLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Classes="secondary"
+                      Command="{Binding RedoCommand}"
+                      ToolTip.Tip="{Binding RedoHint}"
+                      ToolTip.ShowOnDisabled="True">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <ic:SymbolIcon Symbol="ArrowRedo" Classes="size-16" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static p:Strings.Editing_RedoLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+            <!-- Held, not clicked: the original shows while the button is pressed (code-behind); the button is red
+                 while the original is shown, by the button or by the \ key. -->
+            <ToggleButton x:Name="OriginalButton"
+                          Classes="secondary"
+                          IsChecked="{Binding IsShowingOriginal, Mode=OneWay}"
+                          IsEnabled="{Binding HasEdits}"
+                          ToolTip.Tip="{Binding OriginalHint}"
+                          ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="ImageSplit" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Original}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ToggleButton>
+            <Button Classes="secondary"
+                    Command="{Binding StartCropCommand}"
+                    ToolTip.Tip="{Binding CropHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="CropArrowRotate" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Crop}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <!-- Writes the edit into the photo file after a confirmation (PHOTO-3.10). -->
+            <Button Classes="secondary"
+                    Command="{Binding SaveToOriginalCommand}"
+                    ToolTip.Tip="{Binding SaveOriginalHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Save" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding SaveOriginalLabel}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <!-- The main button of the editing screen (REQ §5). -->
+            <Button Classes="primary wide"
+                    Command="{Binding ExportPhotoCommand}"
+                    ToolTip.Tip="{Binding ExportHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Share" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Export}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Right"
+                     Classes="body-sm error"
+                     IsVisible="{Binding HasStatusMessage}"
+                     Text="{Binding StatusMessage}"
+                     Margin="12,0"
+                     MaxWidth="280"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding StatusMessage}" />
+          <Panel />
+        </DockPanel>
+      </Border>
+
+      <!-- Bottom: the preset strip, its intensity, and the preset actions. -->
+      <Border DockPanel.Dock="Bottom"
+              Background="{DynamicResource Spm.SurfaceContainerLow.Brush}"
+              BorderBrush="{DynamicResource Spm.Hairline25.Brush}"
+              BorderThickness="0,1,0,0"
+              Padding="16,12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right"
+                      Orientation="Horizontal"
+                      Spacing="16"
+                      Margin="16,0,0,0"
+                      VerticalAlignment="Center">
+            <StackPanel Width="176"
+                        Spacing="4"
+                        VerticalAlignment="Center"
+                        IsEnabled="{Binding CanChangeStrength}"
+                        ToolTip.Tip="{Binding StrengthHint}"
+                        ToolTip.ShowOnDisabled="True">
+              <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        Classes="icon slider-reset"
+                        Command="{Binding ResetPresetStrengthCommand}"
+                        ToolTip.Tip="{Binding PresetStrengthResetHint}"
+                        ToolTip.ShowOnDisabled="True">
+                  <ic:SymbolIcon Symbol="ArrowReset" Classes="size-15" />
+                </Button>
+                <NumericUpDown DockPanel.Dock="Right"
+                               Classes="slider-number"
+                               Margin="0,0,4,0"
+                               Value="{Binding PresetStrength, Mode=TwoWay}"
+                               Minimum="0"
+                               Maximum="100"
+                               Increment="1"
+                               FormatString="0"
+                               ClipValueToMinMax="True"
+                               AllowSpin="True"
+                               ShowButtonSpinner="True"
+                               IsEnabled="{Binding CanChangeStrength}"
+                               ToolTip.Tip="{x:Static p:Strings.Editing_SliderInputHint}" />
+                <TextBlock Classes="label-md muted"
+                           VerticalAlignment="Center"
+                           Text="{x:Static p:Strings.Editing_PresetStrength}" />
+              </DockPanel>
+              <Slider x:Name="StrengthSlider"
+                      Classes="studio"
+                      Minimum="0"
+                      Maximum="100"
+                      TickFrequency="1"
+                      SmallChange="1"
+                      LargeChange="10"
+                      IsSnapToTickEnabled="True"
+                      Value="{Binding PresetStrength, Mode=TwoWay}" />
+            </StackPanel>
+            <Button Classes="secondary"
+                    Padding="12,8"
+                    VerticalAlignment="Center"
+                    Content="{x:Static p:Strings.Editing_SavePreset}"
+                    Command="{Binding SavePresetCommand}"
+                    ToolTip.Tip="{Binding SavePresetHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="icon"
+                    VerticalAlignment="Center"
+                    ToolTip.Tip="{x:Static p:Strings.Editing_PresetFileMenuHint}">
+              <ic:SymbolIcon Symbol="MoreHorizontal" Classes="size-18" />
+              <Button.Flyout>
+                <MenuFlyout>
+                  <MenuItem Header="{x:Static p:Strings.Editing_PresetExport}" Command="{Binding ExportPresetsCommand}" />
+                  <MenuItem Header="{x:Static p:Strings.Editing_PresetImport}" Command="{Binding ImportPresetsCommand}" />
+                  <Separator />
+                  <MenuItem Header="{x:Static p:Strings.Editing_RestoreOriginal}"
+                            Command="{Binding RestoreOriginalCommand}"
+                            ToolTip.Tip="{Binding RestoreOriginalHint}"
+                            ToolTip.ShowOnDisabled="True" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Presets}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:EditingPreset">
+                  <Border Classes="preset-card" Classes.selected="{Binding IsActive}">
+                    <Panel>
+                      <Button Classes="presetApply"
+                              Command="{Binding ApplyCommand}"
+                              ToolTip.Tip="{Binding Name}">
+                        <StackPanel>
+                          <Border Classes="preset-preview" ClipToBounds="True">
+                            <Image Source="{Binding Thumbnail, Converter={x:Static app:PixelImageConverter.Instance}}"
+                                   Stretch="UniformToFill" />
+                          </Border>
+                          <TextBlock Classes="preset-name" Text="{Binding Name}" Margin="8,4,22,4" />
+                        </StackPanel>
+                      </Button>
+                      <Button Classes="presetMenu"
+                              IsVisible="{Binding CanManage}"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Bottom"
+                              ToolTip.Tip="{Binding MenuHint}">
+                        <ic:SymbolIcon Symbol="MoreHorizontal" Classes="size-15" />
+                        <Button.Flyout>
+                          <MenuFlyout>
+                            <MenuItem Header="{x:Static p:Strings.Editing_PresetRename}" Command="{Binding RenameCommand}" />
+                            <MenuItem Header="{x:Static p:Strings.Editing_PresetUpdate}"
+                                      Command="{Binding UpdateCommand}"
+                                      ToolTip.Tip="{Binding UpdateHint}"
+                                      ToolTip.ShowOnDisabled="True" />
+                            <MenuItem Header="{x:Static p:Strings.Editing_PresetDelete}" Command="{Binding DeleteCommand}" />
+                          </MenuFlyout>
+                        </Button.Flyout>
+                      </Button>
+                    </Panel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <Panel x:Name="Stage" Background="{DynamicResource Spm.SurfaceContainerLowest.Brush}" ClipToBounds="True">
+        <!-- The photo, centred with a thin frame; the code-behind finds it on the stage for the crop frame. -->
+        <Border Classes="photo-frame"
+                Margin="24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsVisible="{Binding #PhotoImage.Source, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Image x:Name="PhotoImage" Stretch="Uniform" />
+        </Border>
+        <!-- Crop frame over the whole photo; placed and dragged by the code-behind. -->
+        <Canvas x:Name="CropOverlay" IsVisible="{Binding IsCropping}" Background="Transparent">
+          <Rectangle x:Name="ShadeTop" Classes="shade" />
+          <Rectangle x:Name="ShadeBottom" Classes="shade" />
+          <Rectangle x:Name="ShadeLeft" Classes="shade" />
+          <Rectangle x:Name="ShadeRight" Classes="shade" />
+          <Border x:Name="CropFrame"
+                  BorderBrush="{DynamicResource Spm.SliderThumb.Brush}"
+                  BorderThickness="1"
+                  IsHitTestVisible="False">
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*,*" Opacity="0.5">
+              <Border Grid.Column="1"
+                      Grid.RowSpan="3"
+                      BorderBrush="{DynamicResource Spm.SliderThumb.Brush}"
+                      BorderThickness="1,0" />
+              <Border Grid.Row="1"
+                      Grid.ColumnSpan="3"
+                      BorderBrush="{DynamicResource Spm.SliderThumb.Brush}"
+                      BorderThickness="0,1" />
+            </Grid>
+          </Border>
+          <Border x:Name="HandleTopLeft" Classes="handle" />
+          <Border x:Name="HandleTopRight" Classes="handle" />
+          <Border x:Name="HandleBottomLeft" Classes="handle" />
+          <Border x:Name="HandleBottomRight" Classes="handle" />
+        </Canvas>
+        <Border Classes="stage-box"
+                IsVisible="{Binding HasMessage}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                MaxWidth="360"
+                Padding="24,16">
+          <TextBlock Classes="body-md on-surface"
+                     Text="{Binding Message}"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center" />
+        </Border>
+        <Border Classes="tag"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="24"
+                IsVisible="{Binding IsShowingOriginal}">
+          <TextBlock Classes="label-md" Text="{x:Static p:Strings.Editing_Original}" />
+        </Border>
+        <Border Classes="tag"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="24"
+                IsVisible="{Binding HasDisabledReason}">
+          <TextBlock Classes="body-sm" Text="{Binding DisabledReason}" TextWrapping="Wrap" />
+        </Border>
+        <Border Classes="tag"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="24"
+                MaxWidth="420"
+                IsVisible="{Binding HasPresetMessage}">
+          <TextBlock Classes="body-sm" Text="{Binding PresetMessage}" TextWrapping="Wrap" />
+        </Border>
+        <!-- The name of a new or renamed preset is asked inside the window, never in a floating window (UX-1). -->
+        <Border Classes="stage-box"
+                IsVisible="{Binding IsNamingPreset}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Width="360"
+                Padding="20">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="headline-sm on-surface" Text="{Binding PresetNameTitle}" />
+            <TextBlock Classes="body-md on-surface" Text="{x:Static p:Strings.Editing_PresetNameLabel}" />
+            <TextBox x:Name="PresetNameBox" Text="{Binding PresetName, Mode=TwoWay}" MaxLength="40">
+              <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding ConfirmPresetNameCommand}" />
+                <KeyBinding Gesture="Escape" Command="{Binding CancelPresetNameCommand}" />
+              </TextBox.KeyBindings>
+            </TextBox>
+            <TextBlock Text="{Binding PresetNameNote}"
+                       Classes="body-sm muted"
+                       Classes.error="{Binding HasPresetNameError}"
+                       MinHeight="17"
+                       TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+              <Button Classes="primary"
+                      Content="{x:Static p:Strings.Editing_PresetNameSave}"
+                      Command="{Binding ConfirmPresetNameCommand}" />
+              <Button Classes="secondary"
+                      Content="{x:Static p:Strings.Dialog_Cancel}"
+                      Command="{Binding CancelPresetNameCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Panel>
+    </DockPanel>
+
+    <!-- Right: the editing column, 304 wide; dimmed with the reason when the photo cannot be edited (UX-6). -->
+    <Border Grid.Column="1"
+            Background="{DynamicResource Spm.SurfaceContainerLow.Brush}"
+            BorderBrush="{DynamicResource Spm.Hairline25.Brush}"
+            BorderThickness="1,0,0,0">
+      <Panel>
+      <!-- Crop mode: seven shapes, landscape/portrait, quarter turn, straighten, then "Huỷ" or "Xong". -->
+      <DockPanel IsVisible="{Binding IsCropping}" Margin="16">
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,8,*" Margin="0,16,0,0">
+          <Button Grid.Column="0"
+                  Classes="secondary"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Padding="12,8"
+                  Content="{x:Static p:Strings.Editing_CropCancel}"
+                  Command="{Binding CancelCropCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Editing_CropCancelHint}" />
+          <Button Grid.Column="2"
+                  Classes="primary"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Padding="12,8"
+                  Content="{x:Static p:Strings.Editing_CropDone}"
+                  Command="{Binding ApplyCropCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Editing_CropDoneHint}" />
+        </Grid>
+        <StackPanel Spacing="12">
+          <Border Classes="section-header accent">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <ic:SymbolIcon Symbol="CropArrowRotate" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static p:Strings.Editing_CropTitle}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <ItemsControl ItemsSource="{Binding CropAspects}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CropAspectOption">
+                <Button Classes="secondary"
+                        Classes.selected="{Binding IsSelected}"
+                        Margin="2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Content="{Binding Label}"
+                        Command="{Binding SelectCommand}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Grid ColumnDefinitions="*,8,*">
+            <Button Grid.Column="0"
+                    Classes="secondary"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{x:Static p:Strings.Editing_FlipAspect}"
+                    Command="{Binding FlipAspectCommand}"
+                    ToolTip.Tip="{Binding FlipAspectHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Grid.Column="2"
+                    Classes="secondary"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{x:Static p:Strings.Editing_Rotate}"
+                    Command="{Binding RotateCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Editing_RotateHint}" />
+          </Grid>
+          <ContentControl Content="{Binding StraightenSlider}"
+                          ContentTemplate="{StaticResource AdjustmentSliderTemplate}" />
+          <TextBlock Classes="body-sm muted"
+                     TextWrapping="Wrap"
+                     Text="{x:Static p:Strings.Editing_StraightenNote}" />
+        </StackPanel>
+      </DockPanel>
+
+      <DockPanel IsVisible="{Binding !IsCropping}">
+        <!-- Foot of the column: "Về ảnh gốc" on the left, "Tự lưu" on the right. -->
+        <Border DockPanel.Dock="Bottom"
+                BorderBrush="{DynamicResource Spm.Hairline25.Brush}"
+                BorderThickness="0,1,0,0"
+                Padding="16,12">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        Spacing="4"
+                        VerticalAlignment="Center"
+                        Background="Transparent"
+                        ToolTip.Tip="{x:Static p:Strings.Editing_AutoSaveTip}">
+              <ic:SymbolIcon Symbol="CloudCheckmark" Classes="size-15 muted" VerticalAlignment="Center" />
+              <TextBlock Classes="body-sm muted"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Editing_AutoSave}" />
+            </StackPanel>
+            <Button Classes="secondary"
+                    Padding="12,8"
+                    HorizontalAlignment="Left"
+                    Command="{Binding ResetCommand}"
+                    ToolTip.Tip="{Binding ResetHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="ArrowReset" Classes="size-15" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Reset}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </DockPanel>
+        </Border>
+        <TextBlock DockPanel.Dock="Top"
+                   Classes="body-sm error"
+                   IsVisible="{Binding HasDisabledReason}"
+                   Text="{Binding DisabledReason}"
+                   Margin="16,16,16,0"
+                   TextWrapping="Wrap" />
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <!-- Three groups of sliders (ui-spec §7); the code-behind listens to the whole list for undo steps. -->
+          <StackPanel x:Name="SliderList"
+                      Margin="16"
+                      Spacing="16"
+                      Background="Transparent"
+                      IsEnabled="{Binding IsEditable}"
+                      ToolTip.Tip="{Binding DisabledTip}"
+                      ToolTip.ShowOnDisabled="True">
+            <!-- Each group opens and closes from its header (PHOTO-3.11); the arrow comes from the adjust-group style.
+                 A closed group keeps its values and they still apply to the photo. -->
+            <Expander Classes="adjust-group" IsExpanded="{Binding IsLightGroupExpanded, Mode=TwoWay}">
+              <Expander.Header>
+                <Border Classes="section-header accent">
+                  <DockPanel>
+                    <ic:SymbolIcon DockPanel.Dock="Left" Symbol="WeatherSunny" VerticalAlignment="Center" />
+                    <ic:SymbolIcon DockPanel.Dock="Right" Classes="adjust-chevron" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:Strings.Editing_GroupLight}"
+                               Margin="4,0"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                </Border>
+              </Expander.Header>
+              <ItemsControl ItemsSource="{Binding LightSliders}"
+                            ItemTemplate="{StaticResource AdjustmentSliderTemplate}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="12" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </Expander>
+            <Expander Classes="adjust-group" IsExpanded="{Binding IsColorGroupExpanded, Mode=TwoWay}">
+              <Expander.Header>
+                <Border Classes="section-header accent">
+                  <DockPanel>
+                    <ic:SymbolIcon DockPanel.Dock="Left" Symbol="Color" VerticalAlignment="Center" />
+                    <ic:SymbolIcon DockPanel.Dock="Right" Classes="adjust-chevron" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:Strings.Editing_GroupColor}"
+                               Margin="4,0"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                </Border>
+              </Expander.Header>
+              <ItemsControl ItemsSource="{Binding ColorSliders}"
+                            ItemTemplate="{StaticResource AdjustmentSliderTemplate}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="12" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </Expander>
+            <Expander Classes="adjust-group" IsExpanded="{Binding IsEffectsGroupExpanded, Mode=TwoWay}">
+              <Expander.Header>
+                <Border Classes="section-header accent">
+                  <DockPanel>
+                    <ic:SymbolIcon DockPanel.Dock="Left" Symbol="Sparkle" VerticalAlignment="Center" />
+                    <ic:SymbolIcon DockPanel.Dock="Right" Classes="adjust-chevron" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:Strings.Editing_GroupEffects}"
+                               Margin="4,0"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                </Border>
+              </Expander.Header>
+              <ItemsControl ItemsSource="{Binding EffectSliders}"
+                            ItemTemplate="{StaticResource AdjustmentSliderTemplate}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="12" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </Expander>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+      </Panel>
+    </Border>
+  </Grid>
+
+  <!-- Export box and progress, shared with the viewing screen. -->
+  <app:ExportPanel DataContext="{Binding Export}" />
+  </Panel>
+</UserControl>

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Shell_WindowTitle" xml:space="preserve"><value>Simple Photo Manager</value></data>
+  <data name="Shell_TabImport" xml:space="preserve"><value>Import</value></data>
+  <data name="Shell_TabImportTip" xml:space="preserve"><value>Import photos from a memory card or a folder</value></data>
+  <data name="Shell_TabViewing" xml:space="preserve"><value>View</value></data>
+  <data name="Shell_TabViewingTip" xml:space="preserve"><value>View photos by folder</value></data>
+  <data name="Shell_CardImport" xml:space="preserve"><value>Import</value></data>
+  <data name="Shell_ImportCardHint" xml:space="preserve"><value>Open the Import screen with this card</value></data>
+  <data name="Shell_ImportCardBusy" xml:space="preserve"><value>Importing; wait until it finishes before changing the source</value></data>
+  <data name="Shell_EjectCard" xml:space="preserve"><value>Eject</value></data>
+  <data name="Shell_EjectCardHint" xml:space="preserve"><value>Safely remove the card</value></data>
+  <data name="Shell_EjectFailed" xml:space="preserve"><value>Could not eject {0}: close programs using files on the card and try again</value></data>
+  <data name="Shell_CardNoticeOne" xml:space="preserve"><value>Memory card {0} inserted</value></data>
+  <data name="Shell_CardNoticeMany" xml:space="preserve"><value>{0} memory cards inserted: {1}</value></data>
+  <data name="Shell_EditingPlaceholder" xml:space="preserve"><value>The Edit screen is not available yet.</value></data>
+  <data name="Shell_SettingsPlaceholder" xml:space="preserve"><value>The Settings screen is not available yet.</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Import_SourceLabel" xml:space="preserve"><value>Source</value></data>
+  <data name="Import_PickFolder" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="Import_TargetLabel" xml:space="preserve"><value>Destination folder</value></data>
+  <data name="Import_ChangeTarget" xml:space="preserve"><value>Change…</value></data>
+  <data name="Import_TemplateLabel" xml:space="preserve"><value>Folder template</value></data>
+  <data name="Import_EditTemplate" xml:space="preserve"><value>Edit</value></data>
+  <data name="Import_EventLabel" xml:space="preserve"><value>Event</value></data>
+  <data name="Import_PathPreviewLabel" xml:space="preserve"><value>Photos will go to</value></data>
+  <data name="Import_SelectAllNew" xml:space="preserve"><value>Select all new photos</value></data>
+  <data name="Import_SelectNone" xml:space="preserve"><value>Select none</value></data>
+  <data name="Import_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Import_CancelNote" xml:space="preserve"><value>Cancel or remove the card: finished photos are kept, partly copied files are deleted.</value></data>
+  <data name="Import_CountImported" xml:space="preserve"><value>imported</value></data>
+  <data name="Import_CountAlreadyThere" xml:space="preserve"><value>already there</value></data>
+  <data name="Import_CountFailed" xml:space="preserve"><value>failed</value></data>
+  <data name="Import_CountUnsupported" xml:space="preserve"><value>not supported</value></data>
+  <data name="Import_CountNote" xml:space="preserve"><value>Counted by file: a RAW+JPEG pair is 2 files.</value></data>
+  <data name="Import_OpenImportedFolder" xml:space="preserve"><value>Open imported folder</value></data>
+  <data name="Import_BackToList" xml:space="preserve"><value>Back to the photo list</value></data>
+  <data name="Import_DayCheckTip" xml:space="preserve"><value>Select or deselect the whole day</value></data>
+  <data name="Import_CellCheckTip" xml:space="preserve"><value>Select or deselect this photo</value></data>
+  <data name="Import_AlreadyImportedTag" xml:space="preserve"><value>Imported</value></data>
+  <data name="Import_NoSourceReason" xml:space="preserve"><value>No card or source folder yet</value></data>
+  <data name="Import_ScanningReason" xml:space="preserve"><value>Reading the photo list</value></data>
+  <data name="Import_ImportingReason" xml:space="preserve"><value>Importing</value></data>
+  <data name="Import_NoTargetReason" xml:space="preserve"><value>No destination folder chosen</value></data>
+  <data name="Import_TargetOnCardReason" xml:space="preserve"><value>The destination folder is on the memory card</value></data>
+  <data name="Import_NothingSelectedReason" xml:space="preserve"><value>No photos selected</value></data>
+  <data name="Import_NoFilesReason" xml:space="preserve"><value>No photos yet</value></data>
+  <data name="Import_CancellingReason" xml:space="preserve"><value>Cancelling; waiting for the file being copied to stop</value></data>
+  <data name="Import_Verified" xml:space="preserve"><value>Every photo on the card has been copied and verified</value></data>
+  <data name="Import_NoSourceLabel" xml:space="preserve"><value>No source chosen</value></data>
+  <data name="Import_CardRemoved" xml:space="preserve"><value>The card was removed. Insert it again or choose another source.</value></data>
+  <data name="Import_ButtonText" xml:space="preserve"><value>Import {0} photos</value></data>
+  <data name="Import_ImportHint" xml:space="preserve"><value>Copy the selected photos to the destination folder</value></data>
+  <data name="Import_PickSourceHint" xml:space="preserve"><value>Choose another folder as the source</value></data>
+  <data name="Import_PickTargetHint" xml:space="preserve"><value>Change the destination folder</value></data>
+  <data name="Import_TemplateHint" xml:space="preserve"><value>Folder template used to sort the photos</value></data>
+  <data name="Import_EditTemplateHint" xml:space="preserve"><value>Edit the current template or create a new one</value></data>
+  <data name="Import_SelectAllNewHint" xml:space="preserve"><value>Select every photo not imported yet</value></data>
+  <data name="Import_SelectNoneHint" xml:space="preserve"><value>Deselect every photo</value></data>
+  <data name="Import_UseCardHint" xml:space="preserve"><value>Use this card as the source</value></data>
+  <data name="Import_CancelHint" xml:space="preserve"><value>Stop importing; finished files are kept, partly copied files are deleted</value></data>
+  <data name="Import_CardLabel" xml:space="preserve"><value>Memory card {0}</value></data>
+  <data name="Import_SelectionSummary" xml:space="preserve"><value>{0} photos · {1} selected</value></data>
+  <data name="Import_DayCount" xml:space="preserve"><value>{0} photos</value></data>
+  <data name="Import_EmptyNoSource" xml:space="preserve"><value>Insert a memory card, or choose a folder in the left panel.</value></data>
+  <data name="Import_EmptyScanning" xml:space="preserve"><value>Reading the photo list…</value></data>
+  <data name="Import_EmptyNoFiles" xml:space="preserve"><value>There are no photos to import from this source.</value></data>
+  <data name="Import_EventMissing" xml:space="preserve"><value>The current template has no {0} field</value></data>
+  <data name="Import_EventExample" xml:space="preserve"><value>Example: Da Lat</value></data>
+  <data name="Import_UnsupportedSummary" xml:space="preserve"><value>{0} unsupported files will not be imported: {1}</value></data>
+  <data name="Import_ThumbnailCorrupt" xml:space="preserve"><value>Cannot read the file</value></data>
+  <data name="Import_ThumbnailNotViewable" xml:space="preserve"><value>{0} cannot be shown yet</value></data>
+  <data name="Import_KindVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Import_KindOtherImage" xml:space="preserve"><value>Other image</value></data>
+  <data name="Import_KindUnsupported" xml:space="preserve"><value>Not supported</value></data>
+  <data name="Import_ProgressTitle" xml:space="preserve"><value>Importing {0} files</value></data>
+  <data name="Import_ProgressCancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="Import_ProgressText" xml:space="preserve"><value>{0} / {1} files · each copied file is checked against the original</value></data>
+  <data name="Import_Cancelled" xml:space="preserve"><value>Import cancelled.</value></data>
+  <data name="Import_Failed" xml:space="preserve"><value>Could not import: {0}</value></data>
+  <data name="Import_ReadSourceFailed" xml:space="preserve"><value>Could not read the source: {0}</value></data>
+  <data name="Import_SaveSettingsFailed" xml:space="preserve"><value>Could not save the settings: {0}</value></data>
+  <data name="Import_NotEnoughSpace" xml:space="preserve"><value>Not enough space: {0} GB more needed</value></data>
+  <data name="Import_NotEnoughSpaceNote" xml:space="preserve"><value>The destination drive needs free space equal to the total size of the photos plus 1 GB spare. No file has been copied.</value></data>
+  <data name="Import_ResultStopped" xml:space="preserve"><value>Stopped partway</value></data>
+  <data name="Import_ResultWithErrors" xml:space="preserve"><value>Imported, with failed files</value></data>
+  <data name="Import_ResultDone" xml:space="preserve"><value>Import finished</value></data>
+  <data name="Import_IssuesTitle" xml:space="preserve"><value>Not every photo on the card has been copied. Do not format the card.</value></data>
+  <data name="Import_IssueFailed" xml:space="preserve"><value>{0}: could not be copied, or the copy does not match{1}</value></data>
+  <data name="Import_IssueUnsupported" xml:space="preserve"><value>{0}: file type not supported</value></data>
+  <data name="Import_IssueNotSelected" xml:space="preserve"><value>{0} files deselected: {1}</value></data>
+  <data name="Import_IssueCancelled" xml:space="preserve"><value>{0} files not imported because the import was cancelled: {1}</value></data>
+  <data name="Template_Title" xml:space="preserve"><value>Edit folder template</value></data>
+  <data name="Template_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Template_CancelTip" xml:space="preserve"><value>Close without saving changes</value></data>
+  <data name="Template_SaveAsNew" xml:space="preserve"><value>Save as new template</value></data>
+  <data name="Template_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Template_RemoveLevel" xml:space="preserve"><value>Remove level</value></data>
+  <data name="Template_MoveLeftTip" xml:space="preserve"><value>Move left</value></data>
+  <data name="Template_MoveRightTip" xml:space="preserve"><value>Move right</value></data>
+  <data name="Template_RemoveTokenTip" xml:space="preserve"><value>Remove this field</value></data>
+  <data name="Template_AddToken" xml:space="preserve"><value>+ Add field</value></data>
+  <data name="Template_AddTokenTip" xml:space="preserve"><value>Add a field or text at the end of this level</value></data>
+  <data name="Template_FreeTextPlaceholder" xml:space="preserve"><value>Custom text</value></data>
+  <data name="Template_AddText" xml:space="preserve"><value>Add text</value></data>
+  <data name="Template_AddLevel" xml:space="preserve"><value>+ Add level</value></data>
+  <data name="Template_EventLabel" xml:space="preserve"><value>Event (leave empty to skip that part)</value></data>
+  <data name="Template_EventExample" xml:space="preserve"><value>Example: Da Lat</value></data>
+  <data name="Template_MaxLevelsReason" xml:space="preserve"><value>At most {0} levels</value></data>
+  <data name="Template_MaxSavedReason" xml:space="preserve"><value>Already {0} templates saved</value></data>
+  <data name="Template_EmptyReason" xml:space="preserve"><value>The template has no fields yet</value></data>
+  <data name="Template_LastLevelReason" xml:space="preserve"><value>At least 1 level is required</value></data>
+  <data name="Template_TextChoice" xml:space="preserve"><value>text "{0}"</value></data>
+  <data name="Template_Space" xml:space="preserve"><value>space</value></data>
+  <data name="Template_LevelTitle" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="Template_RemoveLevelHint" xml:space="preserve"><value>Remove this level</value></data>
+  <data name="Template_AddLevelHint" xml:space="preserve"><value>Add a folder level</value></data>
+  <data name="Template_SaveHint" xml:space="preserve"><value>Overwrite the current template</value></data>
+  <data name="Template_SaveAsNewHint" xml:space="preserve"><value>Keep the current template and save this one as a new template</value></data>
+  <data name="Template_ExamplesTitle" xml:space="preserve"><value>Real paths of the first {0} photos</value></data>
+  <data name="Template_ExamplesTitleWithEvent" xml:space="preserve"><value>Real paths of the first {0} photos, event: {1}</value></data>
+  <data name="Template_NoExamples" xml:space="preserve"><value>The source has no photos to use as examples yet</value></data>
+  <data name="Template_NoExamplesWithEvent" xml:space="preserve"><value>The source has no photos to use as examples yet, event: {0}</value></data>
+  <data name="Template_EventEmpty" xml:space="preserve"><value>empty</value></data>
+  <data name="Template_SaveFailed" xml:space="preserve"><value>Could not save the template: {0}</value></data>
+  <data name="Template_TypeTextFirst" xml:space="preserve"><value>Type some text first</value></data>
+  <data name="Template_TextTooLong" xml:space="preserve"><value>At most {0} characters</value></data>
+  <data name="Template_TextForbidden" xml:space="preserve"><value>Text cannot contain \ / : * ? " &lt; &gt; | { }</value></data>
+  <data name="Template_AddTextHint" xml:space="preserve"><value>Add this text to the level</value></data>
+  <data name="Viewing_TreeToggle" xml:space="preserve"><value>Folder tree</value></data>
+  <data name="Viewing_TreeToggleTip" xml:space="preserve"><value>Show or hide the folder tree</value></data>
+  <data name="Viewing_SortTip" xml:space="preserve"><value>Order of photos in the grid</value></data>
+  <data name="Viewing_SortTakenAt" xml:space="preserve"><value>Capture time</value></data>
+  <data name="Viewing_SortName" xml:space="preserve"><value>File name</value></data>
+  <data name="Viewing_SortAscendingTip" xml:space="preserve"><value>Ascending. Click for descending</value></data>
+  <data name="Viewing_SortDescendingTip" xml:space="preserve"><value>Descending. Click for ascending</value></data>
+  <data name="Viewing_OpenInExplorer" xml:space="preserve"><value>Open in File Explorer</value></data>
+  <data name="Viewing_OpenInExplorerFailed" xml:space="preserve"><value>Could not open File Explorer</value></data>
+  <data name="Viewing_SizeTip" xml:space="preserve"><value>Thumbnail size: 120, 200 or 320 px</value></data>
+  <data name="Viewing_SizeSmall" xml:space="preserve"><value>Small</value></data>
+  <data name="Viewing_SizeMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Viewing_SizeLarge" xml:space="preserve"><value>Large</value></data>
+  <data name="Viewing_BackToGrid" xml:space="preserve"><value>Grid</value></data>
+  <data name="Viewing_BackToGridTip" xml:space="preserve"><value>Back to the grid (Esc)</value></data>
+  <data name="Viewing_Fit" xml:space="preserve"><value>Fit / 100%</value></data>
+  <data name="Viewing_FullScreen" xml:space="preserve"><value>Full screen</value></data>
+  <data name="Viewing_FullScreenTip" xml:space="preserve"><value>Full screen (F)</value></data>
+  <data name="Viewing_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Viewing_EditTip" xml:space="preserve"><value>Go to the Edit screen (E)</value></data>
+  <data name="Viewing_ExitFullScreen" xml:space="preserve"><value>Exit full screen</value></data>
+  <data name="Viewing_ExitFullScreenTip" xml:space="preserve"><value>Exit full screen (Esc)</value></data>
+  <data name="Viewing_ZoomPercent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Viewing_ZoomInHint" xml:space="preserve"><value>Zoom in (mouse wheel)</value></data>
+  <data name="Viewing_ZoomOutHint" xml:space="preserve"><value>Zoom out (mouse wheel)</value></data>
+  <data name="Viewing_FitHint" xml:space="preserve"><value>Switch between fit to screen and 100% (Z)</value></data>
+  <data name="Viewing_NoZoomHint" xml:space="preserve"><value>No photo to zoom</value></data>
+  <data name="Viewing_PreviousHint" xml:space="preserve"><value>Previous photo (←)</value></data>
+  <data name="Viewing_FirstPhotoReason" xml:space="preserve"><value>This is the first photo</value></data>
+  <data name="Viewing_NextHint" xml:space="preserve"><value>Next photo (→)</value></data>
+  <data name="Viewing_LastPhotoReason" xml:space="preserve"><value>This is the last photo</value></data>
+  <data name="Viewing_NoFolder" xml:space="preserve"><value>No folder open</value></data>
+  <data name="Viewing_Summary" xml:space="preserve"><value>{0} photos</value></data>
+  <data name="Viewing_EmptyNoFolder" xml:space="preserve"><value>Choose a folder in the tree on the left.</value></data>
+  <data name="Viewing_EmptyLoading" xml:space="preserve"><value>Reading the photo list…</value></data>
+  <data name="Viewing_EmptyError" xml:space="preserve"><value>Cannot read this folder.</value></data>
+  <data name="Viewing_EmptyNoPhotos" xml:space="preserve"><value>This folder has no photos that can be shown.</value></data>
+  <data name="Viewing_NoEmbeddedPreview" xml:space="preserve"><value>This RAW file has no preview image</value></data>
+  <data name="Viewing_RawNotSupported" xml:space="preserve"><value>RAW files cannot be shown yet</value></data>
+  <data name="Viewing_HeicNotSupported" xml:space="preserve"><value>HEIC files cannot be shown yet</value></data>
+  <data name="Viewing_KindNotSupported" xml:space="preserve"><value>This file type cannot be shown yet</value></data>
+  <data name="Viewing_Corrupt" xml:space="preserve"><value>Cannot read the file</value></data>
+  <data name="Viewing_SingleCorrupt" xml:space="preserve"><value>Cannot read this file. It may be damaged.</value></data>
+  <data name="Viewing_DriveName" xml:space="preserve"><value>Drive {0}</value></data>
+  <data name="Viewing_DriveLabeled" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Viewing_FolderLoading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Viewing_OnCardReason" xml:space="preserve"><value>The photo is on the card; import it to the computer first</value></data>
+  <data name="Viewing_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Viewing_InfoTip" xml:space="preserve"><value>Show or hide the info panel (I)</value></data>
+  <data name="Viewing_InfoFileName" xml:space="preserve"><value>File name</value></data>
+  <data name="Viewing_InfoFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Viewing_InfoFileSize" xml:space="preserve"><value>Size</value></data>
+  <data name="Viewing_InfoDimensions" xml:space="preserve"><value>Dimensions</value></data>
+  <data name="Viewing_InfoTakenAt" xml:space="preserve"><value>Captured</value></data>
+  <data name="Viewing_InfoCamera" xml:space="preserve"><value>Camera</value></data>
+  <data name="Viewing_InfoLens" xml:space="preserve"><value>Lens</value></data>
+  <data name="Viewing_InfoFocalLength" xml:space="preserve"><value>Focal length</value></data>
+  <data name="Viewing_InfoAperture" xml:space="preserve"><value>Aperture</value></data>
+  <data name="Viewing_InfoExposure" xml:space="preserve"><value>Shutter speed</value></data>
+  <data name="Viewing_InfoIso" xml:space="preserve"><value>ISO</value></data>
+  <data name="Viewing_InfoMegabytes" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Viewing_InfoKilobytes" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="Viewing_InfoDimensionsValue" xml:space="preserve"><value>{0} × {1} px</value></data>
+  <data name="Viewing_InfoFocalLengthValue" xml:space="preserve"><value>{0} mm</value></data>
+  <data name="Viewing_InfoApertureValue" xml:space="preserve"><value>f/{0}</value></data>
+  <data name="Viewing_InfoExposureFraction" xml:space="preserve"><value>1/{0} s</value></data>
+  <data name="Viewing_InfoExposureSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Viewing_Pick" xml:space="preserve"><value>☆ Pick</value></data>
+  <data name="Viewing_Picked" xml:space="preserve"><value>★ Picked</value></data>
+  <data name="Viewing_PickTip" xml:space="preserve"><value>Mark as Pick (P)</value></data>
+  <data name="Viewing_PickButton" xml:space="preserve"><value>Pick</value></data>
+  <data name="Viewing_PickedButton" xml:space="preserve"><value>Picked</value></data>
+  <data name="Viewing_Position" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Viewing_FolderHeader" xml:space="preserve"><value>FOLDERS</value></data>
+  <data name="Viewing_InfoExif" xml:space="preserve"><value>EXIF</value></data>
+  <data name="Viewing_UnpickTip" xml:space="preserve"><value>Remove the Pick mark (P)</value></data>
+  <data name="Viewing_PickReadOnlyReason" xml:space="preserve"><value>This folder is read-only; the Pick mark cannot be saved</value></data>
+  <data name="Viewing_PickFailed" xml:space="preserve"><value>Could not save the Pick mark</value></data>
+  <data name="Viewing_PickedOnly" xml:space="preserve"><value>Picked</value></data>
+  <data name="Viewing_PickedOnlyTip" xml:space="preserve"><value>Show only photos marked as Pick</value></data>
+  <data name="Viewing_EmptyNoPicked" xml:space="preserve"><value>No photo in this folder is marked as Pick yet.</value></data>
+  <data name="Viewing_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Viewing_DeleteTip" xml:space="preserve"><value>Move the photo to the Recycle Bin (Delete)</value></data>
+  <data name="Viewing_NoRecycleBinReason" xml:space="preserve"><value>This drive has no Recycle Bin</value></data>
+  <data name="Viewing_DeleteTitle" xml:space="preserve"><value>Delete photo?</value></data>
+  <data name="Viewing_DeleteMessage" xml:space="preserve"><value>Move "{0}" to the Recycle Bin? You can restore it from the Recycle Bin.</value></data>
+  <data name="Viewing_DeletePairMessage" xml:space="preserve"><value>Move both files "{0}" and "{1}" to the Recycle Bin? You can restore them from the Recycle Bin.</value></data>
+  <data name="Viewing_DeleteConfirm" xml:space="preserve"><value>Move to Recycle Bin</value></data>
+  <data name="Viewing_DeleteFailed" xml:space="preserve"><value>Could not move to the Recycle Bin. Files not moved are still where they were.</value></data>
+  <data name="Shell_TabEditing" xml:space="preserve"><value>Edit</value></data>
+  <data name="Shell_TabEditingTip" xml:space="preserve"><value>Edit the photo being viewed</value></data>
+  <data name="Shell_TabEditingNoPhoto" xml:space="preserve"><value>No photo chosen. Open a photo on the View screen first</value></data>
+  <data name="Editing_Exposure" xml:space="preserve"><value>Exposure</value></data>
+  <data name="Editing_Contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Editing_Highlights" xml:space="preserve"><value>Highlights</value></data>
+  <data name="Editing_Shadows" xml:space="preserve"><value>Shadows</value></data>
+  <data name="Editing_Warmth" xml:space="preserve"><value>Cool / Warm</value></data>
+  <data name="Editing_Tint" xml:space="preserve"><value>Green / Magenta</value></data>
+  <data name="Editing_Saturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Editing_Fade" xml:space="preserve"><value>Fade</value></data>
+  <data name="Editing_Vignette" xml:space="preserve"><value>Vignette</value></data>
+  <data name="Editing_Grain" xml:space="preserve"><value>Grain</value></data>
+  <data name="Editing_SliderHint" xml:space="preserve"><value>Double-click to reset</value></data>
+  <data name="Editing_SliderInputHint" xml:space="preserve"><value>Type a number and press Enter, or use + / −</value></data>
+  <data name="Editing_SliderResetTip" xml:space="preserve"><value>Reset to default</value></data>
+  <data name="Editing_SliderAtDefault" xml:space="preserve"><value>Already at default</value></data>
+  <data name="Editing_StrengthResetTip" xml:space="preserve"><value>Reset to 100%</value></data>
+  <data name="Editing_StrengthAtFull" xml:space="preserve"><value>Already at 100%</value></data>
+  <data name="Editing_BackToViewing" xml:space="preserve"><value>← View</value></data>
+  <data name="Editing_BackToViewingTip" xml:space="preserve"><value>Back to the View screen (Esc)</value></data>
+  <data name="Editing_PhotoTitle" xml:space="preserve"><value>{0} · {1}/{2}</value></data>
+  <data name="Editing_PreviousHint" xml:space="preserve"><value>Previous photo (←)</value></data>
+  <data name="Editing_NextHint" xml:space="preserve"><value>Next photo (→)</value></data>
+  <data name="Editing_FirstPhotoReason" xml:space="preserve"><value>This is the first photo</value></data>
+  <data name="Editing_LastPhotoReason" xml:space="preserve"><value>This is the last photo</value></data>
+  <data name="Editing_Undo" xml:space="preserve"><value>↶ Undo</value></data>
+  <data name="Editing_UndoHint" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
+  <data name="Editing_NothingToUndo" xml:space="preserve"><value>Nothing to undo yet</value></data>
+  <data name="Editing_Redo" xml:space="preserve"><value>↷ Redo</value></data>
+  <data name="Editing_RedoHint" xml:space="preserve"><value>Redo (Ctrl+Y)</value></data>
+  <data name="Editing_NothingToRedo" xml:space="preserve"><value>Nothing to redo</value></data>
+  <data name="Editing_Original" xml:space="preserve"><value>Original</value></data>
+  <data name="Editing_OriginalHint" xml:space="preserve"><value>Hold the mouse button, or hold the \ key, to see the original</value></data>
+  <data name="Editing_NotEditedReason" xml:space="preserve"><value>The photo has not been edited</value></data>
+  <data name="Editing_Reset" xml:space="preserve"><value>Reset to original</value></data>
+  <data name="Editing_ResetHint" xml:space="preserve"><value>Set every slider back to default</value></data>
+  <data name="Editing_AutoSave" xml:space="preserve"><value>Auto-saved</value></data>
+  <data name="Editing_AutoSaveTip" xml:space="preserve"><value>Edits are saved next to the photo automatically; the original is never changed</value></data>
+  <data name="Editing_OnlyJpegReason" xml:space="preserve"><value>Only JPEG can be edited</value></data>
+  <data name="Editing_OnCardReason" xml:space="preserve"><value>The photo is on the card; import it to the computer first</value></data>
+  <data name="Editing_ReadOnlyReason" xml:space="preserve"><value>Read-only folder; edits cannot be saved</value></data>
+  <data name="Editing_SaveFailed" xml:space="preserve"><value>Could not save the edits</value></data>
+  <data name="Editing_SaveRetrying" xml:space="preserve"><value>Not saved — connection lost, retrying</value></data>
+  <data name="Editing_UnsavedOnExitTitle" xml:space="preserve"><value>Unsaved edits</value></data>
+  <data name="Editing_UnsavedOnExitMessage" xml:space="preserve"><value>{0} photos could not save their edits because the connection was lost. Quitting now loses those changes.</value></data>
+  <data name="Editing_UnsavedOnExitConfirm" xml:space="preserve"><value>Quit anyway</value></data>
+  <data name="Export_NetworkHint" xml:space="preserve"><value>This may be due to a lost network connection.</value></data>
+  <data name="Viewing_NetworkReadFailed" xml:space="preserve"><value>Cannot read the photo over the network. Check the connection and open it again.</value></data>
+  <data name="Editing_CannotOpen" xml:space="preserve"><value>Cannot open this photo. The file may be damaged.</value></data>
+  <data name="Editing_NoPhoto" xml:space="preserve"><value>No photo chosen. Open a photo on the View screen, then click Edit.</value></data>
+  <data name="Editing_Crop" xml:space="preserve"><value>Crop, rotate</value></data>
+  <data name="Editing_CropHint" xml:space="preserve"><value>Crop, change aspect ratio, rotate 90° and straighten</value></data>
+  <data name="Editing_CropTitle" xml:space="preserve"><value>Crop and rotate</value></data>
+  <data name="Editing_AspectFree" xml:space="preserve"><value>Free</value></data>
+  <data name="Editing_AspectOriginal" xml:space="preserve"><value>Original ratio</value></data>
+  <data name="Editing_AspectSquare" xml:space="preserve"><value>1:1</value></data>
+  <data name="Editing_Aspect4x5" xml:space="preserve"><value>4:5</value></data>
+  <data name="Editing_Aspect3x2" xml:space="preserve"><value>3:2</value></data>
+  <data name="Editing_Aspect16x9" xml:space="preserve"><value>16:9</value></data>
+  <data name="Editing_Aspect9x16" xml:space="preserve"><value>9:16</value></data>
+  <data name="Editing_FlipAspect" xml:space="preserve"><value>Landscape/portrait</value></data>
+  <data name="Editing_FlipAspectHint" xml:space="preserve"><value>Switch the crop frame between landscape and portrait</value></data>
+  <data name="Editing_FlipAspectUnavailable" xml:space="preserve"><value>This crop type has no landscape/portrait</value></data>
+  <data name="Editing_Rotate" xml:space="preserve"><value>Rotate 90°</value></data>
+  <data name="Editing_RotateHint" xml:space="preserve"><value>Rotate the photo 90° clockwise</value></data>
+  <data name="Editing_Straighten" xml:space="preserve"><value>Straighten</value></data>
+  <data name="Editing_StraightenNote" xml:space="preserve"><value>Double-click the slider to go back to 0. The photo zooms just enough to hide empty corners.</value></data>
+  <data name="Editing_CropCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Editing_CropCancelHint" xml:space="preserve"><value>Discard all crop, rotate and straighten changes (Esc)</value></data>
+  <data name="Editing_CropDone" xml:space="preserve"><value>Done</value></data>
+  <data name="Editing_CropDoneHint" xml:space="preserve"><value>Keep the crop, rotation and straightening (Enter)</value></data>
+  <data name="Editing_PresetStrength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Editing_PresetStrengthValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Editing_StrengthHint" xml:space="preserve"><value>Strength of the current preset, recalculated from the original preset</value></data>
+  <data name="Editing_StrengthDisabled" xml:space="preserve"><value>Click a preset first</value></data>
+  <data name="Editing_SavePreset" xml:space="preserve"><value>Save preset</value></data>
+  <data name="Editing_SavePresetHint" xml:space="preserve"><value>Save the 10 sliders of this photo as a new preset</value></data>
+  <data name="Editing_NothingToSave" xml:space="preserve"><value>Every slider is at its default; nothing to save yet</value></data>
+  <data name="Editing_PresetFileMenuHint" xml:space="preserve"><value>Export or import presets as a file</value></data>
+  <data name="Editing_PresetMenuHint" xml:space="preserve"><value>Rename, update, delete</value></data>
+  <data name="Editing_PresetRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Editing_PresetUpdate" xml:space="preserve"><value>Update from this photo</value></data>
+  <data name="Editing_PresetUpdateHint" xml:space="preserve"><value>Replace the 10 sliders of the preset with this photo's. Photos it was applied to before do not change.</value></data>
+  <data name="Editing_PresetUpdateDefault" xml:space="preserve"><value>Every slider is at its default</value></data>
+  <data name="Editing_PresetDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Editing_PresetExport" xml:space="preserve"><value>Export presets to a file</value></data>
+  <data name="Editing_PresetImport" xml:space="preserve"><value>Import presets from a file</value></data>
+  <data name="Editing_NewPresetTitle" xml:space="preserve"><value>Save new preset</value></data>
+  <data name="Editing_RenamePresetTitle" xml:space="preserve"><value>Rename preset</value></data>
+  <data name="Editing_PresetNameLabel" xml:space="preserve"><value>Preset name (1–40 characters)</value></data>
+  <data name="Editing_NewPresetNote" xml:space="preserve"><value>Saves the 10 sliders. Crop, rotation and straightening are not saved.</value></data>
+  <data name="Editing_PresetNameSave" xml:space="preserve"><value>Save</value></data>
+  <data name="Editing_PresetEmptyName" xml:space="preserve"><value>No name yet.</value></data>
+  <data name="Editing_PresetNameTooLong" xml:space="preserve"><value>The name is longer than 40 characters.</value></data>
+  <data name="Editing_PresetDuplicateName" xml:space="preserve"><value>A preset with this name already exists.</value></data>
+  <data name="Editing_PresetNotFound" xml:space="preserve"><value>This preset was not found. Built-in presets cannot be edited or deleted.</value></data>
+  <data name="Editing_PresetInvalidFile" xml:space="preserve"><value>This file is not a preset file or is damaged. Nothing was imported.</value></data>
+  <data name="Editing_PresetWriteFailed" xml:space="preserve"><value>Could not write the preset list.</value></data>
+  <data name="Editing_PresetSaved" xml:space="preserve"><value>Preset "{0}" saved.</value></data>
+  <data name="Editing_PresetUpdated" xml:space="preserve"><value>Preset "{0}" updated. Photos it was applied to before do not change.</value></data>
+  <data name="Editing_PresetRenamed" xml:space="preserve"><value>Preset renamed to "{0}".</value></data>
+  <data name="Editing_PresetDeleted" xml:space="preserve"><value>Preset "{0}" deleted.</value></data>
+  <data name="Editing_DeletePresetTitle" xml:space="preserve"><value>Delete preset?</value></data>
+  <data name="Editing_DeletePresetMessage" xml:space="preserve"><value>Delete "{0}". Photos it was applied to do not change.</value></data>
+  <data name="Editing_DeletePresetConfirm" xml:space="preserve"><value>Delete preset</value></data>
+  <data name="Editing_NothingToExport" xml:space="preserve"><value>There are no custom presets to export yet.</value></data>
+  <data name="Editing_PresetsExported" xml:space="preserve"><value>Exported {0} presets to {1}</value></data>
+  <data name="Editing_PresetExportFailed" xml:space="preserve"><value>Could not write the preset file to this folder.</value></data>
+  <data name="Editing_PresetsImported" xml:space="preserve"><value>Imported presets from {0}</value></data>
+  <data name="Editing_PresetFileMissing" xml:space="preserve"><value>File {0} was not found in this folder.</value></data>
+  <data name="Editing_PresetImportFailed" xml:space="preserve"><value>Could not read the preset file.</value></data>
+  <data name="Editing_Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Editing_ExportTip" xml:space="preserve"><value>Export this photo as JPEG</value></data>
+  <data name="Editing_SaveOriginal" xml:space="preserve"><value>Save to original</value></data>
+  <data name="Editing_SaveOriginalTip" xml:space="preserve"><value>Write the edits into the photo file. The first original is kept and can be restored</value></data>
+  <data name="Editing_SaveOriginalNothing" xml:space="preserve"><value>Nothing to save yet</value></data>
+  <data name="Editing_SaveOriginalTitle" xml:space="preserve"><value>Save to original?</value></data>
+  <data name="Editing_SaveOriginalMessage" xml:space="preserve"><value>Write the edits into "{0}". The first original is kept in the hidden .photo folder and can be restored with "Restore original".</value></data>
+  <data name="Editing_SaveOriginalConfirm" xml:space="preserve"><value>Save to original</value></data>
+  <data name="Editing_SaveOriginalBusy" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Editing_SaveOriginalDone" xml:space="preserve"><value>Saved to the original.</value></data>
+  <data name="Editing_SaveOriginalFailed" xml:space="preserve"><value>Could not save to the original; the photo is unchanged.</value></data>
+  <data name="Editing_RestoreOriginal" xml:space="preserve"><value>Restore original</value></data>
+  <data name="Editing_RestoreOriginalTitle" xml:space="preserve"><value>Restore original?</value></data>
+  <data name="Editing_RestoreOriginalMessage" xml:space="preserve"><value>Return "{0}" to the first original. Every earlier save to the original is lost.</value></data>
+  <data name="Editing_RestoreOriginalDone" xml:space="preserve"><value>Original restored.</value></data>
+  <data name="Editing_NoBackupReason" xml:space="preserve"><value>This photo has not been saved to the original yet</value></data>
+  <data name="Viewing_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Viewing_SelectAllTip" xml:space="preserve"><value>Select every photo shown (Ctrl+A). Ctrl+click to add or remove one photo; Shift+click to select a range</value></data>
+  <data name="Viewing_NoPhotosReason" xml:space="preserve"><value>No photos to select yet</value></data>
+  <data name="Viewing_SelectPicked" xml:space="preserve"><value>Select picked photos</value></data>
+  <data name="Viewing_SelectPickedTip" xml:space="preserve"><value>Select every photo marked as "Pick"</value></data>
+  <data name="Viewing_NoPickedReason" xml:space="preserve"><value>No photo is marked as "Pick" yet</value></data>
+  <data name="Viewing_SelectCellTip" xml:space="preserve"><value>Add this photo to or remove it from the selection (like Ctrl+click)</value></data>
+  <data name="Viewing_SelectionCount" xml:space="preserve"><value>{0} photos selected</value></data>
+  <data name="Viewing_ClearSelection" xml:space="preserve"><value>Deselect</value></data>
+  <data name="Viewing_ClearSelectionTip" xml:space="preserve"><value>Deselect every photo</value></data>
+  <data name="Viewing_BatchApply" xml:space="preserve"><value>Apply preset</value></data>
+  <data name="Viewing_BatchApplyTip" xml:space="preserve"><value>Apply a preset to the selected photos</value></data>
+  <data name="Viewing_BatchReadOnlyReason" xml:space="preserve"><value>Read-only folder; edits cannot be saved</value></data>
+  <data name="Viewing_BatchBusyReason" xml:space="preserve"><value>Applying a preset; please wait</value></data>
+  <data name="Viewing_Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Viewing_ExportTip" xml:space="preserve"><value>Export the selected photos as JPEG</value></data>
+  <data name="Viewing_BatchTitle" xml:space="preserve"><value>Apply preset to {0} photos</value></data>
+  <data name="Viewing_BatchStrength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Viewing_BatchStrengthValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Viewing_BatchNote" xml:space="preserve"><value>Replaces all 10 sliders; crop and rotation are kept.</value></data>
+  <data name="Viewing_BatchSkipNote" xml:space="preserve"><value>{0} photos that are not JPEG will be skipped.</value></data>
+  <data name="Viewing_BatchConfirm" xml:space="preserve"><value>Apply to {0} photos</value></data>
+  <data name="Viewing_BatchNoJpegReason" xml:space="preserve"><value>No JPEG to apply to</value></data>
+  <data name="Viewing_BatchNoPresetReason" xml:space="preserve"><value>Choose a preset first</value></data>
+  <data name="Viewing_BatchDone" xml:space="preserve"><value>Applied "{0}" to {1} photos; skipped {2} photos that cannot be edited; {3} failed.</value></data>
+  <data name="Viewing_BatchFailed" xml:space="preserve"><value>Could not apply the preset. Please try again.</value></data>
+  <data name="Viewing_BatchUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Viewing_BatchUndoTip" xml:space="preserve"><value>Return {0} photos to how they were before the last preset was applied</value></data>
+  <data name="Viewing_BatchUndone" xml:space="preserve"><value>{0} photos returned to how they were.</value></data>
+  <data name="Viewing_CloseMessageTip" xml:space="preserve"><value>Close the message</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>Export {0} photos</value></data>
+  <data name="Export_Quality" xml:space="preserve"><value>JPEG quality</value></data>
+  <data name="Export_Size" xml:space="preserve"><value>Long edge</value></data>
+  <data name="Export_SizeOriginal" xml:space="preserve"><value>Original</value></data>
+  <data name="Export_Size4096" xml:space="preserve"><value>4096 px</value></data>
+  <data name="Export_Size2048" xml:space="preserve"><value>2048 px</value></data>
+  <data name="Export_Size1080" xml:space="preserve"><value>1080 px</value></data>
+  <data name="Export_SizeNote" xml:space="preserve"><value>Smaller photos are not enlarged.</value></data>
+  <data name="Export_Target" xml:space="preserve"><value>Save to</value></data>
+  <data name="Export_TargetSubfolder" xml:space="preserve"><value>"Xuat" subfolder next to the photo</value></data>
+  <data name="Export_TargetCustom" xml:space="preserve"><value>Folder of your choice</value></data>
+  <data name="Export_NoFolder" xml:space="preserve"><value>No folder chosen</value></data>
+  <data name="Export_PickFolder" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="Export_PickFolderTip" xml:space="preserve"><value>Choose the folder for exported photos; it cannot be on a memory card</value></data>
+  <data name="Export_TargetOnCard" xml:space="preserve"><value>This folder is on a memory card. The app never writes to the card; choose a folder on the computer's drive.</value></data>
+  <data name="Export_CheckingFolder" xml:space="preserve"><value>Checking the folder…</value></data>
+  <data name="Export_KeepGps" xml:space="preserve"><value>Keep GPS location</value></data>
+  <data name="Export_Start" xml:space="preserve"><value>Export {0} photos</value></data>
+  <data name="Export_StartTip" xml:space="preserve"><value>Export runs in the background; you can keep viewing photos meanwhile</value></data>
+  <data name="Export_NeedFolderReason" xml:space="preserve"><value>No folder chosen to save to</value></data>
+  <data name="Export_BusyReason" xml:space="preserve"><value>Another export is running; wait for it to finish or cancel it first</value></data>
+  <data name="Export_Running" xml:space="preserve"><value>Exporting {0}/{1}</value></data>
+  <data name="Export_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Export_CancelTip" xml:space="preserve"><value>Stop exporting; finished photos are kept and no partial files are left</value></data>
+  <data name="Export_Done" xml:space="preserve"><value>Exported {0}/{1} photos to {2} in {3} seconds.</value></data>
+  <data name="Export_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Export_FailedSome" xml:space="preserve"><value>{0} photos failed: {1}</value></data>
+  <data name="Export_RunFailed" xml:space="preserve"><value>Could not export. Please try again.</value></data>
+  <data name="Export_PlaceSubfolder" xml:space="preserve"><value>the "Xuat" subfolder next to each photo</value></data>
+  <data name="Shell_TabSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Shell_TabSettingsTip" xml:space="preserve"><value>Destination folder, folder template, camera names, export options</value></data>
+  <data name="Shell_VersionBadge" xml:space="preserve"><value>v{0}</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_TargetTitle" xml:space="preserve"><value>Default destination folder</value></data>
+  <data name="Settings_NoTarget" xml:space="preserve"><value>No destination folder chosen</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Settings_PickTargetTip" xml:space="preserve"><value>Choose the folder that receives photos when importing</value></data>
+  <data name="Settings_TemplateTitle" xml:space="preserve"><value>Folder template</value></data>
+  <data name="Settings_TemplateSummary" xml:space="preserve"><value>{0}/{1} templates saved. In use: {2}</value></data>
+  <data name="Settings_EditTemplate" xml:space="preserve"><value>Edit template</value></data>
+  <data name="Settings_EditTemplateTip" xml:space="preserve"><value>Open the folder template editor</value></data>
+  <data name="Settings_CameraTitle" xml:space="preserve"><value>Camera names</value></data>
+  <data name="Settings_CameraNote" xml:space="preserve"><value>Readable names instead of the camera model written in the photo. Applies to later imports only</value></data>
+  <data name="Settings_CameraEmpty" xml:space="preserve"><value>No camera names set yet</value></data>
+  <data name="Settings_CameraModel" xml:space="preserve"><value>Recorded as {0}</value></data>
+  <data name="Settings_CameraNameTip" xml:space="preserve"><value>Readable name for {0}; leave empty to remove</value></data>
+  <data name="Settings_CameraRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_CameraRemoveTip" xml:space="preserve"><value>Remove the name and use the camera model again</value></data>
+  <data name="Settings_CameraNewModel" xml:space="preserve"><value>Camera model, e.g. ILCE-7C</value></data>
+  <data name="Settings_CameraNewName" xml:space="preserve"><value>Readable name, e.g. Sony A7C</value></data>
+  <data name="Settings_CameraAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="Settings_CameraAddTip" xml:space="preserve"><value>Set a readable name for a camera model</value></data>
+  <data name="Settings_ExportTitle" xml:space="preserve"><value>Export options</value></data>
+  <data name="Settings_ExportNote" xml:space="preserve"><value>The export dialog opens with these values</value></data>
+  <data name="Settings_DefaultAppTitle" xml:space="preserve"><value>Windows default app</value></data>
+  <data name="Settings_DefaultAppNote" xml:space="preserve"><value>Windows makes you confirm this yourself on its settings page</value></data>
+  <data name="Settings_DefaultAppOpen" xml:space="preserve"><value>Open settings page</value></data>
+  <data name="Settings_DefaultAppOpenTip" xml:space="preserve"><value>Open the Windows default apps page</value></data>
+  <data name="Settings_AutoOpenTitle" xml:space="preserve"><value>Open when a card is inserted</value></data>
+  <data name="Settings_AutoOpenNote" xml:space="preserve"><value>When the app is open and a card with a DCIM folder is inserted, switch to the Import screen. Off: only show a notice</value></data>
+  <data name="Settings_LanguageTitle" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>Takes effect when the app is reopened</value></data>
+  <data name="Settings_LanguageAuto" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Settings_LanguageVi" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Could not save the settings: {0}</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Settings_CopyVersion" xml:space="preserve"><value>Copy</value></data>
+  <data name="Settings_HiddenDataTitle" xml:space="preserve"><value>Hidden data next to photos</value></data>
+  <data name="Settings_HiddenDataNote" xml:space="preserve"><value>Edits, Pick marks and saved originals, kept in the hidden .photo folder next to photos</value></data>
+  <data name="Settings_HiddenDataCounting" xml:space="preserve"><value>Counting…</value></data>
+  <data name="Settings_HiddenDataSummary" xml:space="preserve"><value>{0} folders · {1} edits · {2} Pick lists · {3} saved originals · {4}</value></data>
+  <data name="Settings_HiddenDataEmpty" xml:space="preserve"><value>No hidden data</value></data>
+  <data name="Settings_HiddenDataClear" xml:space="preserve"><value>Delete hidden data…</value></data>
+  <data name="Settings_HiddenDataConfirmTitle" xml:space="preserve"><value>Permanently delete hidden data?</value></data>
+  <data name="Settings_HiddenDataConfirmMessage" xml:space="preserve"><value>Permanently delete {1} edits and {2} Pick lists in {0} folders. Photos will show as originals. This cannot be undone.</value></data>
+  <data name="Settings_HiddenDataConfirmOriginals" xml:space="preserve"><value>{0} photos saved to the original can no longer be restored.</value></data>
+  <data name="Settings_HiddenDataConfirm" xml:space="preserve"><value>Delete permanently</value></data>
+  <data name="Settings_HiddenDataCleaning" xml:space="preserve"><value>Deleting {0}/{1}…</value></data>
+  <data name="Settings_HiddenDataDone" xml:space="preserve"><value>Deleted hidden data in {0} folders.</value></data>
+  <data name="Settings_HiddenDataSkipped" xml:space="preserve"><value>Skipped {0} items (on a memory card, in use or not permitted).</value></data>
+  <data name="Settings_LanguageEn" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_TargetHeader" xml:space="preserve"><value>DEFAULT DESTINATION FOLDER</value></data>
+  <data name="Settings_TemplateHeader" xml:space="preserve"><value>FOLDER TEMPLATE</value></data>
+  <data name="Settings_CameraHeader" xml:space="preserve"><value>CAMERA NAMES</value></data>
+  <data name="Settings_ExportHeader" xml:space="preserve"><value>EXPORT OPTIONS</value></data>
+  <data name="Settings_DefaultAppHeader" xml:space="preserve"><value>WINDOWS DEFAULT APP</value></data>
+  <data name="Settings_AutoOpenHeader" xml:space="preserve"><value>OPEN WHEN A CARD IS INSERTED</value></data>
+  <data name="Settings_LanguageHeader" xml:space="preserve"><value>LANGUAGE</value></data>
+  <data name="Editing_Back" xml:space="preserve"><value>View</value></data>
+  <data name="Editing_UndoLabel" xml:space="preserve"><value>Undo</value></data>
+  <data name="Editing_RedoLabel" xml:space="preserve"><value>Redo</value></data>
+  <data name="Editing_PhotoCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Editing_GroupLight" xml:space="preserve"><value>LIGHT</value></data>
+  <data name="Editing_GroupColor" xml:space="preserve"><value>COLOR</value></data>
+  <data name="Editing_GroupEffects" xml:space="preserve"><value>EFFECTS</value></data>
+  <data name="Settings_ThemeTitle" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_ThemeNote" xml:space="preserve"><value>Takes effect right away</value></data>
+  <data name="Settings_ThemeUnset" xml:space="preserve"><value>Default, same as Windows</value></data>
+  <data name="Settings_ThemeDefaultLight" xml:space="preserve"><value>Default light</value></data>
+  <data name="Settings_ThemeDefaultDark" xml:space="preserve"><value>Default dark</value></data>
+  <data name="Settings_ThemeWindows11Light" xml:space="preserve"><value>Windows 11 light</value></data>
+  <data name="Settings_ThemeWindows11Dark" xml:space="preserve"><value>Windows 11 dark</value></data>
+  <data name="Viewing_AddNetworkLocation" xml:space="preserve"><value>＋ Add network location…</value></data>
+  <data name="Viewing_RemoveNetworkLocation" xml:space="preserve"><value>Remove network location</value></data>
+  <data name="Viewing_NetworkUnreachable" xml:space="preserve"><value>Not reachable</value></data>
+  <data name="Viewing_NetworkUnreachableHint" xml:space="preserve"><value>Cannot open this network location. Check the network, or open it in File Explorer to sign in, then try again.</value></data>
+  <data name="Settings_NetworkTitle" xml:space="preserve"><value>Network locations</value></data>
+  <data name="Settings_NetworkNote" xml:space="preserve"><value>Shared folders on a NAS, as \\server\folder. Windows handles sign-in; the app keeps no password</value></data>
+  <data name="Settings_NetworkEmpty" xml:space="preserve"><value>No network location yet</value></data>
+  <data name="Settings_NetworkAdd" xml:space="preserve"><value>Add…</value></data>
+  <data name="Settings_NetworkRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_NetworkPrompt" xml:space="preserve"><value>Path, e.g. \\nas\photos</value></data>
+  <data name="Settings_NetworkInvalid" xml:space="preserve"><value>The path must look like \\server\folder</value></data>
+  <data name="Viewing_MenuOpenWith" xml:space="preserve"><value>Open with…</value></data>
+  <data name="Viewing_MenuCopyImage" xml:space="preserve"><value>Copy image</value></data>
+  <data name="Viewing_MenuInfo" xml:space="preserve"><value>Info</value></data>
+  <data name="Viewing_OpenWithFailed" xml:space="preserve"><value>Could not open the Windows "Open with" box</value></data>
+  <data name="Viewing_CopyImageDone" xml:space="preserve"><value>Image copied to the clipboard</value></data>
+  <data name="Viewing_CopyImageFailed" xml:space="preserve"><value>Could not copy the image</value></data>
+</root>

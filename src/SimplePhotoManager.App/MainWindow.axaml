@@ -1,0 +1,130 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SimplePhotoManager.Presentation"
+        xmlns:app="using:SimplePhotoManager.App"
+        xmlns:p="using:SimplePhotoManager.Presentation"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        x:Class="SimplePhotoManager.App.MainWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="{x:Static p:Strings.Shell_WindowTitle}"
+        Icon="avares://SimplePhotoManager/Assets/app.ico"
+        Width="1280" Height="800"
+        MinWidth="1024" MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+  <Window.KeyBindings>
+    <!-- Esc goes back one step (docs/architecture.md §10). -->
+    <KeyBinding Gesture="Escape" Command="{Binding BackCommand}" />
+  </Window.KeyBindings>
+  <Panel>
+    <DockPanel>
+      <!-- Top bar under the Windows title bar (ui-spec §5); hidden while a photo fills the screen. -->
+      <Border DockPanel.Dock="Top" Classes="top-bar" IsVisible="{Binding !IsFullScreen}">
+        <Grid ColumnDefinitions="*,Auto,*">
+          <!-- Left: logo, app name, version label. -->
+          <StackPanel Grid.Column="0"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Left">
+            <Border Classes="logo">
+              <ic:SymbolIcon Symbol="Camera" />
+            </Border>
+            <TextBlock Classes="headline-sm app-name"
+                       Text="{x:Static p:Strings.Shell_WindowTitle}"
+                       VerticalAlignment="Center" />
+            <Border Classes="badge"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding AppVersionShort, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Classes="mono-sm" Text="{Binding AppVersionShort}" />
+            </Border>
+          </StackPanel>
+
+          <!-- Middle: screen tabs. -->
+          <Border Grid.Column="1"
+                  Classes="mode-tabs"
+                  Margin="12,0"
+                  VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Button Classes="mode-tab"
+                      Classes.selected="{Binding IsImportScreen}"
+                      Content="{x:Static p:Strings.Shell_TabImport}"
+                      Command="{Binding ShowImportCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Shell_TabImportTip}" />
+              <Button Classes="mode-tab"
+                      Classes.selected="{Binding IsViewingScreen}"
+                      Content="{x:Static p:Strings.Shell_TabViewing}"
+                      Command="{Binding ShowViewingCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Shell_TabViewingTip}" />
+              <Button Classes="mode-tab"
+                      Classes.selected="{Binding IsEditingScreen}"
+                      Content="{x:Static p:Strings.Shell_TabEditing}"
+                      Command="{Binding ShowEditingCommand}"
+                      ToolTip.Tip="{Binding EditingTabHint}"
+                      ToolTip.ShowOnDisabled="True" />
+            </StackPanel>
+          </Border>
+
+          <!-- Right: memory card box (only while a card is inserted, UX-1: no pop-up window) and settings. -->
+          <StackPanel Grid.Column="2"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Right">
+            <Border Classes="card-pill"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding IsCardNoticeVisible}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <ic:SymbolIcon Symbol="Storage" VerticalAlignment="Center" />
+                <TextBlock Classes="body-sm muted"
+                           Text="{Binding CardNotice}"
+                           VerticalAlignment="Center"
+                           MaxWidth="240"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding CardNotice}" />
+                <Button Classes="card-action"
+                        Content="{x:Static p:Strings.Shell_CardImport}"
+                        Command="{Binding ImportCardCommand}"
+                        ToolTip.Tip="{Binding ImportCardHint}"
+                        ToolTip.ShowOnDisabled="True" />
+                <Button Classes="card-action"
+                        Content="{x:Static p:Strings.Shell_EjectCard}"
+                        Command="{Binding EjectCardCommand}"
+                        ToolTip.Tip="{Binding EjectCardHint}"
+                        ToolTip.ShowOnDisabled="True" />
+              </StackPanel>
+            </Border>
+            <!-- The settings screen is secondary: its button sits apart, on the right. -->
+            <Button Classes="secondary"
+                    Classes.selected="{Binding IsSettingsScreen}"
+                    VerticalAlignment="Center"
+                    Command="{Binding ShowSettingsCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Shell_TabSettingsTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Settings" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Shell_TabSettings}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Panel>
+        <Panel IsVisible="{Binding IsImportScreen}">
+          <app:ImportView DataContext="{Binding Import}" />
+        </Panel>
+        <Panel IsVisible="{Binding IsViewingScreen}">
+          <app:ViewingView DataContext="{Binding Viewing}" />
+        </Panel>
+        <Panel IsVisible="{Binding IsEditingScreen}">
+          <app:EditingView DataContext="{Binding Editing}" />
+        </Panel>
+        <Panel IsVisible="{Binding IsSettingsScreen}">
+          <app:SettingsView DataContext="{Binding Settings}" />
+        </Panel>
+      </Panel>
+    </DockPanel>
+    <!-- Questions from IDialogs cover the content inside the window (UX-1). -->
+    <Border x:Name="OverlayHost" Classes="overlay" IsVisible="False">
+      <ContentControl x:Name="OverlayContent" />
+    </Border>
+  </Panel>
+</Window>

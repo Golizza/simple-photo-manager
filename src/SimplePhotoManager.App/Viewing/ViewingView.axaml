@@ -1,0 +1,705 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:app="using:SimplePhotoManager.App"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             x:Class="SimplePhotoManager.App.ViewingView"
+             x:DataType="vm:ViewingViewModel">
+  <!-- Layout of the Stitch viewing screen (docs/design/ui-spec.md §6). Colors, fonts and text sizes come only from
+       Themes/ (DynamicResource and the classes of Controls.axaml); the styles below only place them. -->
+  <UserControl.Styles>
+    <Style Selector="TreeViewItem" x:DataType="vm:FolderNode">
+      <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+    </Style>
+
+    <!-- Folder tree column: surface-container-low, hairline on the right. -->
+    <Style Selector="Border.tree-column">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+    </Style>
+    <!-- Path of the folder being viewed, at the foot of the tree column. -->
+    <Style Selector="Border.tree-footer">
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <!-- Toolbar above the photos: surface, hairline below. -->
+    <Style Selector="Border.toolbar">
+      <Setter Property="Background" Value="{DynamicResource Spm.Surface.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="16,8" />
+    </Style>
+    <!-- Bars under the toolbar of the grid: chosen photos and the result of the last batch. -->
+    <Style Selector="Border.bar">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="16,8" />
+    </Style>
+
+    <!-- Dark area behind the photos, in both the grid and one photo alone. -->
+    <Style Selector="Panel.photo-area">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLowest.Brush}" />
+    </Style>
+
+    <!-- Grid cell (ui-spec §6): surface-container, radius 6, hairline; the chosen cell has a 2 px red border. -->
+    <Style Selector="Border.cell">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.cell.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <!-- File name strip at the bottom of a cell. -->
+    <Style Selector="Border.cell-caption">
+      <Setter Property="Background" Value="{DynamicResource Spm.FloatingButton.Brush}" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <!-- Small marks laid over a photo (tag, "Pick" star). -->
+    <Style Selector="Border.mark">
+      <Setter Property="Background" Value="{DynamicResource Spm.FloatingButton.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="6,2" />
+    </Style>
+
+    <!-- The "Pick" button of a picked photo: filled star, text and icon in primary. -->
+    <Style Selector="Button.secondary.picked">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+    </Style>
+    <Style Selector="Button.secondary.picked:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                     Button.secondary.picked:pressed /template/ ContentPresenter#PART_ContentPresenter,
+                     Button.secondary.picked:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Primary.Brush}" />
+    </Style>
+    <Style Selector="Button.picked ic|SymbolIcon">
+      <Setter Property="IconVariant" Value="Filled" />
+    </Style>
+
+    <!-- A message that something went wrong. -->
+    <Style Selector="TextBlock.error-text">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    </Style>
+
+    <!-- Boxes laid over the screen: the batch box and the message of a photo that cannot be shown. -->
+    <Style Selector="Border.dialog">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="20" />
+    </Style>
+    <Style Selector="Border.message-box">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="24,16" />
+    </Style>
+
+    <!-- Header line of the information popover. -->
+    <Style Selector="Border.popover-header">
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline20.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="0,0,0,8" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+  <Grid ColumnDefinitions="Auto,*">
+    <!-- Left: folder tree, starting from the drives; subfolders are read when a folder is expanded. -->
+    <Border Grid.Column="0"
+            Classes="tree-column"
+            Width="260"
+            IsVisible="{Binding IsTreeShown}">
+      <DockPanel>
+        <!-- Foot of the column: path of the folder being viewed. -->
+        <Border DockPanel.Dock="Bottom" Classes="tree-footer">
+          <TextBlock Classes="body-sm muted"
+                     Text="{Binding FolderTitle}"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding FolderTitle}" />
+        </Border>
+        <DockPanel Margin="12">
+          <Border DockPanel.Dock="Top" Classes="section-header" Padding="8,0,8,4" Margin="0,0,0,8">
+            <DockPanel>
+              <!-- Opens the folder being viewed (or shows the photo alone) in File Explorer. -->
+              <Button DockPanel.Dock="Right"
+                      Classes="icon"
+                      VerticalAlignment="Center"
+                      Command="{Binding OpenInExplorerCommand}"
+                      ToolTip.Tip="{Binding OpenInExplorerHint}"
+                      ToolTip.ShowOnDisabled="True">
+                <ic:SymbolIcon Symbol="FolderOpen" />
+              </Button>
+              <TextBlock Text="{x:Static p:Strings.Viewing_FolderHeader}" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <!-- Last item of the tree: adds a shared folder of a NAS (PHOTO-2.16). -->
+          <Button DockPanel.Dock="Bottom"
+                  Classes="secondary"
+                  HorizontalAlignment="Stretch"
+                  Margin="0,8,0,0"
+                  Content="{x:Static p:Strings.Viewing_AddNetworkLocation}"
+                  Command="{Binding AddNetworkLocationCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Settings_NetworkNote}" />
+          <TreeView x:Name="FolderTree"
+                    Classes="folder-tree"
+                    ItemsSource="{Binding Roots}"
+                    SelectedItem="{Binding SelectedFolder, Mode=TwoWay}">
+            <TreeView.ItemTemplate>
+              <TreeDataTemplate x:DataType="vm:FolderNode" ItemsSource="{Binding Children}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            Background="Transparent"
+                            ToolTip.Tip="{Binding Path}"
+                            Tapped="_OnFolderTapped">
+                  <!-- Only the shared folders the user added can be taken out of the tree. -->
+                  <StackPanel.ContextMenu>
+                    <ContextMenu Opening="_OnFolderMenuOpening">
+                      <MenuItem Header="{x:Static p:Strings.Viewing_RemoveNetworkLocation}"
+                                Click="_OnRemoveNetworkLocationClick" />
+                    </ContextMenu>
+                  </StackPanel.ContextMenu>
+                  <!-- The drive that is open shows its icon in primary. -->
+                  <ic:SymbolIcon Symbol="HardDrive"
+                                 Classes="size-16"
+                                 Classes.accent-icon="{Binding IsExpanded}"
+                                 IsVisible="{Binding IsLocalDrive}"
+                                 VerticalAlignment="Center" />
+                  <!-- A mapped network drive or a shared folder of a NAS. -->
+                  <ic:SymbolIcon Symbol="Server"
+                                 Classes="size-16"
+                                 Classes.accent-icon="{Binding IsExpanded}"
+                                 IsVisible="{Binding IsNetwork}"
+                                 VerticalAlignment="Center" />
+                  <ic:SymbolIcon Symbol="Folder"
+                                 Classes="size-15"
+                                 IsVisible="{Binding IsFolder}"
+                                 VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding Name}"
+                             TextTrimming="CharacterEllipsis"
+                             VerticalAlignment="Center" />
+                  <TextBlock Classes="body-sm error-text"
+                             Text="{Binding StatusText}"
+                             IsVisible="{Binding HasStatus}"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+          </TreeView>
+        </DockPanel>
+      </DockPanel>
+    </Border>
+
+    <DockPanel Grid.Column="1" IsVisible="{Binding !IsSingle}">
+      <!-- Toolbar: tree toggle, folder, order and cell size. -->
+      <Border DockPanel.Dock="Top" Classes="toolbar">
+        <DockPanel>
+          <ToggleButton DockPanel.Dock="Left"
+                        Classes="secondary"
+                        Content="{x:Static p:Strings.Viewing_TreeToggle}"
+                        IsChecked="{Binding IsTreeVisible, Mode=TwoWay}"
+                        ToolTip.Tip="{x:Static p:Strings.Viewing_TreeToggleTip}" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Border Classes="counter"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Text="{Binding Summary}" />
+            </Border>
+            <ToggleButton Classes="secondary"
+                          Content="{x:Static p:Strings.Viewing_PickedOnly}"
+                          IsChecked="{Binding IsPickedOnly, Mode=TwoWay}"
+                          ToolTip.Tip="{x:Static p:Strings.Viewing_PickedOnlyTip}" />
+            <!-- Mouse ways to choose several photos (UX-7): Ctrl+A and the picked photos. -->
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_SelectAll}"
+                    Command="{Binding SelectAllCommand}"
+                    ToolTip.Tip="{Binding SelectAllHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_SelectPicked}"
+                    Command="{Binding SelectPickedCommand}"
+                    ToolTip.Tip="{Binding SelectPickedHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <ComboBox Width="128"
+                      SelectedIndex="{Binding SortIndex, Mode=TwoWay}"
+                      ToolTip.Tip="{x:Static p:Strings.Viewing_SortTip}">
+              <ComboBoxItem Content="{x:Static p:Strings.Viewing_SortTakenAt}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Viewing_SortName}" />
+            </ComboBox>
+            <!-- Direction of the order: up for ascending, down for descending. A plain icon button, since the
+                 icon already shows the state and Themes/ styles the "icon" class for Button only. -->
+            <Button Classes="icon"
+                    VerticalAlignment="Center"
+                    Command="{Binding ToggleSortDirectionCommand}"
+                    ToolTip.Tip="{Binding SortDirectionHint}">
+              <Panel>
+                <ic:SymbolIcon Symbol="ArrowSortUp" Classes="size-16" IsVisible="{Binding !IsSortDescending}" />
+                <ic:SymbolIcon Symbol="ArrowSortDown" Classes="size-16" IsVisible="{Binding IsSortDescending}" />
+              </Panel>
+            </Button>
+            <ComboBox Width="100"
+                      SelectedIndex="{Binding SizeIndex, Mode=TwoWay}"
+                      ToolTip.Tip="{x:Static p:Strings.Viewing_SizeTip}">
+              <ComboBoxItem Content="{x:Static p:Strings.Viewing_SizeSmall}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Viewing_SizeMedium}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Viewing_SizeLarge}" />
+            </ComboBox>
+          </StackPanel>
+          <!-- An action of the grid that failed, for example File Explorer that could not be opened. -->
+          <TextBlock DockPanel.Dock="Right"
+                     Classes="body-sm error-text"
+                     IsVisible="{Binding HasStatusMessage}"
+                     Text="{Binding StatusMessage}"
+                     Margin="12,0"
+                     MaxWidth="320"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding StatusMessage}" />
+          <TextBlock Classes="title-sm on-surface"
+                     Text="{Binding FolderTitle}"
+                     Margin="12,0"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding FolderTitle}" />
+        </DockPanel>
+      </Border>
+
+      <!-- Two or more photos chosen: the bar of batch actions; "Áp preset" is the main button (REQ §5). -->
+      <Border DockPanel.Dock="Top" Classes="bar" IsVisible="{Binding IsSelectionBarVisible}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_ClearSelection}"
+                    Command="{Binding ClearSelectionCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Viewing_ClearSelectionTip}" />
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_Export}"
+                    Command="{Binding ExportSelectedCommand}"
+                    ToolTip.Tip="{Binding ExportHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="primary"
+                    Content="{x:Static p:Strings.Viewing_BatchApply}"
+                    Command="{Binding OpenBatchCommand}"
+                    ToolTip.Tip="{Binding BatchHint}"
+                    ToolTip.ShowOnDisabled="True" />
+          </StackPanel>
+          <TextBlock Classes="title-sm on-surface" Text="{Binding SelectionText}" VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+
+      <!-- Result of the last batch, and its one-click undo until another batch or the app closes. -->
+      <Border DockPanel.Dock="Top" Classes="bar" IsVisible="{Binding IsBatchStatusVisible}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_BatchUndo}"
+                    IsVisible="{Binding CanUndoBatch}"
+                    Command="{Binding UndoBatchCommand}"
+                    ToolTip.Tip="{Binding UndoBatchHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="icon"
+                    Command="{Binding CloseBatchMessageCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Viewing_CloseMessageTip}">
+              <ic:SymbolIcon Symbol="Dismiss" Classes="size-16" />
+            </Button>
+          </StackPanel>
+          <TextBlock Classes="body-md on-surface"
+                     Text="{Binding BatchMessage}"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding BatchMessage}" />
+        </DockPanel>
+      </Border>
+
+      <Panel Classes="photo-area">
+        <!-- The grid is a virtualized list of rows: only the rows on screen are built (code-behind reports them). -->
+        <ScrollViewer x:Name="GridScroll"
+                      IsVisible="{Binding !IsEmptyMessageVisible}"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="16,16,4,4">
+          <ItemsControl x:Name="RowsControl" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <VirtualizingStackPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ViewingRow">
+                <ItemsControl ItemsSource="{Binding Cells}" Height="{Binding Height}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ViewingPhotoCell">
+                      <Border Classes="cell"
+                              Classes.selected="{Binding IsSelected}"
+                              Width="{Binding Size}"
+                              Height="{Binding Size}"
+                              VerticalAlignment="Top"
+                              ToolTip.Tip="{Binding Path}"
+                              Tapped="_OnCellTapped"
+                              DoubleTapped="_OnCellDoubleTapped">
+                        <!-- Right-click menu of the photo; opening it chooses the photo unless it is already chosen. -->
+                        <Border.ContextMenu>
+                          <ContextMenu Opening="_OnCellMenuOpening">
+                            <MenuItem Header="{x:Static p:Strings.Viewing_MenuOpenWith}" Click="_OnOpenWithClick" />
+                            <MenuItem Header="{x:Static p:Strings.Viewing_MenuCopyImage}" Click="_OnCopyImageClick" />
+                            <MenuItem Header="{x:Static p:Strings.Viewing_MenuInfo}" Click="_OnShowInfoClick" />
+                          </ContextMenu>
+                        </Border.ContextMenu>
+                        <Panel>
+                          <Image Source="{Binding Thumbnail, Converter={x:Static app:PixelImageConverter.Instance}}"
+                                 Stretch="Uniform" />
+                          <TextBlock IsVisible="{Binding HasMessage}"
+                                     Text="{Binding Message}"
+                                     Classes="body-sm muted"
+                                     Margin="6"
+                                     TextWrapping="Wrap"
+                                     TextAlignment="Center"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                          <!-- Tick box: the mouse way of Ctrl+click (UX-7). -->
+                          <CheckBox HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Margin="6,2"
+                                    IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                    Click="_OnCellCheckClick"
+                                    ToolTip.Tip="{x:Static p:Strings.Viewing_SelectCellTip}" />
+                          <!-- The "Pick" mark of the photo. -->
+                          <Border Classes="mark"
+                                  IsVisible="{Binding IsPicked}"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Top"
+                                  Margin="6">
+                            <ic:SymbolIcon Symbol="Star" IconVariant="Filled" Classes="size-15 accent-icon" />
+                          </Border>
+                          <Border Classes="cell-caption" VerticalAlignment="Bottom">
+                            <DockPanel>
+                              <Border DockPanel.Dock="Right" Classes="mark" IsVisible="{Binding HasTag}" Margin="6,0,0,0">
+                                <TextBlock Classes="mono-sm on-surface" Text="{Binding Tag}" />
+                              </Border>
+                              <TextBlock Classes="body-sm on-surface"
+                                         Text="{Binding FileName}"
+                                         VerticalAlignment="Center"
+                                         TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                          </Border>
+                        </Panel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <StackPanel IsVisible="{Binding IsEmptyMessageVisible}"
+                    Spacing="12"
+                    MaxWidth="480"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+          <TextBlock Classes="body-md muted"
+                     Text="{Binding EmptyMessage}"
+                     HorizontalAlignment="Center"
+                     TextAlignment="Center"
+                     TextWrapping="Wrap" />
+          <!-- A network folder that cannot be opened: File Explorer lets Windows ask the user to sign in. -->
+          <Button Classes="secondary"
+                  HorizontalAlignment="Center"
+                  IsVisible="{Binding IsNetworkUnreachable}"
+                  Content="{x:Static p:Strings.Viewing_OpenInExplorer}"
+                  Command="{Binding OpenInExplorerCommand}" />
+        </StackPanel>
+      </Panel>
+    </DockPanel>
+
+    <!-- One photo alone: every key has a button (UX-7). Zoom and drag are handled in code-behind. -->
+    <DockPanel Grid.Column="1" IsVisible="{Binding IsSingle}">
+      <Border DockPanel.Dock="Top" Classes="toolbar" IsVisible="{Binding !IsFullScreen}">
+        <DockPanel>
+          <!-- Left: back to the grid, file name, place in the folder. -->
+          <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="12">
+            <Button Classes="secondary"
+                    Command="{Binding BackToGridCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Viewing_BackToGridTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Grid" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_BackToGrid}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="mono-sm on-surface"
+                       Text="{Binding CurrentCell.FileName, FallbackValue={x:Null}}"
+                       MaxWidth="280"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding CurrentCell.Path, FallbackValue={x:Null}}" />
+            <Border Classes="counter"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding PositionText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Text="{Binding PositionText}" />
+            </Border>
+          </StackPanel>
+          <!-- Right: zoom, fit, full screen, information, pick, edit, delete. -->
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Border Classes="button-group" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="group-item"
+                        Click="_OnZoomOutClick"
+                        IsEnabled="{Binding !HasCurrentMessage}"
+                        ToolTip.Tip="{Binding ZoomOutHint}"
+                        ToolTip.ShowOnDisabled="True">
+                  <ic:SymbolIcon Symbol="Subtract" Classes="size-16" />
+                </Button>
+                <Border Classes="group-divider" />
+                <TextBlock x:Name="ZoomText"
+                           Classes="mono-sm on-surface"
+                           Width="48"
+                           TextAlignment="Center"
+                           VerticalAlignment="Center" />
+                <Border Classes="group-divider" />
+                <Button Classes="group-item"
+                        Click="_OnZoomInClick"
+                        IsEnabled="{Binding !HasCurrentMessage}"
+                        ToolTip.Tip="{Binding ZoomInHint}"
+                        ToolTip.ShowOnDisabled="True">
+                  <ic:SymbolIcon Symbol="Add" Classes="size-16" />
+                </Button>
+              </StackPanel>
+            </Border>
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Viewing_Fit}"
+                    Click="_OnFitClick"
+                    IsEnabled="{Binding !HasCurrentMessage}"
+                    ToolTip.Tip="{Binding FitHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="secondary"
+                    Command="{Binding ToggleFullScreenCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Viewing_FullScreenTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="FullScreenMaximize" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_FullScreen}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <ToggleButton Classes="secondary"
+                          IsChecked="{Binding IsInfoVisible, Mode=TwoWay}"
+                          ToolTip.Tip="{x:Static p:Strings.Viewing_InfoTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Info" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_Info}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ToggleButton>
+            <Button Classes="secondary"
+                    Classes.picked="{Binding CurrentCell.IsPicked, FallbackValue=False}"
+                    Command="{Binding TogglePickCommand}"
+                    ToolTip.Tip="{Binding PickHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Star" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_PickButton}"
+                           IsVisible="{Binding !CurrentCell.IsPicked, FallbackValue=True}"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_PickedButton}"
+                           IsVisible="{Binding CurrentCell.IsPicked, FallbackValue=False}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="primary"
+                    Command="{Binding EditCommand}"
+                    ToolTip.Tip="{Binding EditHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Options" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_Edit}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="danger"
+                    Command="{Binding DeleteCommand}"
+                    ToolTip.Tip="{Binding DeleteHint}"
+                    ToolTip.ShowOnDisabled="True">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="Delete" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Viewing_Delete}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          <TextBlock Classes="body-sm error-text"
+                     IsVisible="{Binding HasStatusMessage}"
+                     Text="{Binding StatusMessage}"
+                     Margin="12,0"
+                     HorizontalAlignment="Right"
+                     MaxWidth="320"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     ToolTip.Tip="{Binding StatusMessage}" />
+        </DockPanel>
+      </Border>
+
+      <!-- Photo area: the stage takes the whole area so zoom and drag work everywhere; the photo is fitted inside a
+           24 px margin by the code-behind. -->
+      <Panel x:Name="Stage" Classes="photo-area" ClipToBounds="True">
+        <Canvas>
+          <Border x:Name="PhotoFrame" Classes="photo-frame">
+            <!-- Right-click menu of the photo shown alone; the commands act on the current photo. -->
+            <Border.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{x:Static p:Strings.Viewing_MenuOpenWith}" Click="_OnOpenWithClick" />
+                <MenuItem Header="{x:Static p:Strings.Viewing_MenuCopyImage}" Click="_OnCopyImageClick" />
+                <MenuItem Header="{x:Static p:Strings.Viewing_MenuInfo}" Click="_OnShowInfoClick" />
+              </ContextMenu>
+            </Border.ContextMenu>
+            <Image x:Name="PhotoImage"
+                   Stretch="Fill"
+                   Source="{Binding CurrentImage, Converter={x:Static app:PixelImageConverter.Instance}}" />
+          </Border>
+        </Canvas>
+        <Border Classes="message-box"
+                IsVisible="{Binding HasCurrentMessage}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                MaxWidth="360">
+          <TextBlock Classes="body-md on-surface"
+                     Text="{Binding CurrentMessage}"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center" />
+        </Border>
+        <Border Classes="mark"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="16"
+                IsVisible="{Binding CurrentCell.HasTag, FallbackValue=False}">
+          <TextBlock Classes="mono-sm on-surface" Text="{Binding CurrentCell.Tag, FallbackValue={x:Null}}" />
+        </Border>
+        <Button Classes="floating"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="16"
+                Command="{Binding PreviousCommand}"
+                ToolTip.Tip="{Binding PreviousHint}"
+                ToolTip.ShowOnDisabled="True">
+          <ic:SymbolIcon Symbol="ChevronLeft" Classes="size-20" />
+        </Button>
+        <Button Classes="floating"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="16"
+                Command="{Binding NextCommand}"
+                ToolTip.Tip="{Binding NextHint}"
+                ToolTip.ShowOnDisabled="True">
+          <ic:SymbolIcon Symbol="ChevronRight" Classes="size-20" />
+        </Button>
+
+        <!-- Top right: the way out of full screen, and the information popover (I) under it. -->
+        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Spacing="8">
+          <Button Classes="secondary"
+                  HorizontalAlignment="Right"
+                  Content="{x:Static p:Strings.Viewing_ExitFullScreen}"
+                  IsVisible="{Binding IsFullScreen}"
+                  Command="{Binding ToggleFullScreenCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Viewing_ExitFullScreenTip}" />
+          <!-- Items the file does not have are left out by the view model. -->
+          <Border Classes="popover" IsVisible="{Binding IsInfoVisible}">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="popover-header">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right"
+                             Classes="mono-sm muted"
+                             Text="{x:Static p:Strings.Viewing_InfoExif}"
+                             VerticalAlignment="Center" />
+                  <TextBlock Classes="headline-sm on-surface"
+                             Text="{x:Static p:Strings.Viewing_Info}"
+                             VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+              <ScrollViewer HorizontalScrollBarVisibility="Disabled" MaxHeight="480">
+                <ItemsControl ItemsSource="{Binding InfoRows}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="4" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ViewingInfoRow">
+                      <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0"
+                                   Classes="body-sm muted"
+                                   Text="{Binding Label}"
+                                   Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="1"
+                                   Classes="mono-sm on-surface"
+                                   Text="{Binding Value}"
+                                   TextAlignment="Right"
+                                   TextWrapping="Wrap" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+        </StackPanel>
+      </Panel>
+    </DockPanel>
+  </Grid>
+
+  <!-- Box that applies a preset to the chosen photos; inside the window, never a floating window (UX-1). -->
+  <Border Classes="overlay" IsVisible="{Binding IsBatchDialogOpen}">
+    <Border Classes="dialog"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Width="480">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="headline-md on-surface" Text="{Binding BatchTitle}" />
+        <ListBox ItemsSource="{Binding BatchPresets}"
+                 SelectedItem="{Binding SelectedBatchPreset, Mode=TwoWay}"
+                 MaxHeight="240">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ViewingBatchPreset">
+              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Spacing="4">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Classes="mono-sm on-surface" Text="{Binding BatchStrengthText}" />
+            <TextBlock Classes="label-md muted" Text="{x:Static p:Strings.Viewing_BatchStrength}" />
+          </DockPanel>
+          <Slider Classes="studio"
+                  Minimum="0"
+                  Maximum="100"
+                  TickFrequency="1"
+                  SmallChange="1"
+                  LargeChange="10"
+                  IsSnapToTickEnabled="True"
+                  Value="{Binding BatchStrength, Mode=TwoWay}" />
+        </StackPanel>
+        <TextBlock Classes="body-sm muted" Text="{Binding BatchNote}" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <Button Classes="secondary" Content="{x:Static p:Strings.Dialog_Cancel}" Command="{Binding CloseBatchCommand}" />
+          <Button Classes="primary"
+                  Content="{Binding ApplyBatchLabel}"
+                  Command="{Binding ApplyBatchCommand}"
+                  ToolTip.Tip="{Binding ApplyBatchHint}"
+                  ToolTip.ShowOnDisabled="True" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Border>
+
+  <!-- Export box and progress, shared with the editing screen. -->
+  <app:ExportPanel DataContext="{Binding Export}" />
+  </Panel>
+</UserControl>

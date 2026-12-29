@@ -1,0 +1,358 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:app="using:SimplePhotoManager.App"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             xmlns:sys="using:System"
+             x:Class="SimplePhotoManager.App.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <!-- No Stitch design for this screen: it uses the shared design system only (docs/design/ui-spec.md §4, §9).
+       Colors, fonts and text sizes come only from Themes/; the styles below only place them. -->
+  <UserControl.Styles>
+    <!-- One block per setting: surface-container, radius 8, hairline (PHOTO-5.9). -->
+    <Style Selector="Border.card">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <!-- Note under a block heading, in the muted text color. -->
+    <Style Selector="TextBlock.note">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- A message that something went wrong. -->
+    <Style Selector="TextBlock.error-text">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Background="{DynamicResource Spm.Background.Brush}">
+    <!-- No "Lưu" button: every change is saved at once (docs/tasks/PHOTO-5.2.md). -->
+    <ScrollViewer>
+      <StackPanel MaxWidth="760" Margin="24" Spacing="8">
+        <TextBlock Classes="headline-md on-surface" Text="{x:Static p:Strings.Settings_Title}" Margin="0,0,0,8" />
+
+        <TextBlock IsVisible="{Binding HasStatusMessage}"
+                   Classes="body-md error-text"
+                   Text="{Binding StatusMessage}"
+                   TextWrapping="Wrap" />
+
+        <!-- Default target folder. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_TargetHeader}" />
+            </Border>
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Classes="secondary"
+                      VerticalAlignment="Center"
+                      Margin="12,0,0,0"
+                      Content="{x:Static p:Strings.Settings_Change}"
+                      Command="{Binding PickTargetCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Settings_PickTargetTip}" />
+              <TextBlock Classes="mono-sm muted"
+                         VerticalAlignment="Center"
+                         Text="{Binding TargetText}"
+                         TextWrapping="NoWrap"
+                         TextTrimming="CharacterEllipsis"
+                         ToolTip.Tip="{Binding TargetText}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Folder templates: opens the template editor of the import screen (PHOTO-1.9). -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_TemplateHeader}" />
+            </Border>
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Classes="secondary"
+                      VerticalAlignment="Center"
+                      Margin="12,0,0,0"
+                      Content="{x:Static p:Strings.Settings_EditTemplate}"
+                      Command="{Binding EditTemplateCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Settings_EditTemplateTip}" />
+              <TextBlock Classes="body-sm muted note" VerticalAlignment="Center" Text="{Binding TemplateSummary}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Camera names: model written in the photos → readable name, used by the next import. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_CameraHeader}" />
+            </Border>
+            <TextBlock Classes="body-sm muted note" Text="{x:Static p:Strings.Settings_CameraNote}" />
+            <TextBlock Classes="body-sm muted note"
+                       IsVisible="{Binding HasNoCameraAliases}"
+                       Text="{x:Static p:Strings.Settings_CameraEmpty}" />
+            <ItemsControl ItemsSource="{Binding CameraAliases}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SettingsCameraAlias">
+                  <DockPanel Margin="0,4">
+                    <Button DockPanel.Dock="Right"
+                            Classes="secondary"
+                            Margin="8,0,0,0"
+                            Content="{x:Static p:Strings.Settings_CameraRemove}"
+                            Command="{Binding RemoveCommand}"
+                            ToolTip.Tip="{x:Static p:Strings.Settings_CameraRemoveTip}" />
+                    <!-- Saved when the box loses focus, not at every key. -->
+                    <TextBox DockPanel.Dock="Right"
+                             Width="220"
+                             Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                             ToolTip.Tip="{Binding NameHint}" />
+                    <TextBlock Classes="body-md on-surface"
+                               Text="{Binding ModelText}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Classes="secondary"
+                      Margin="8,0,0,0"
+                      Content="{x:Static p:Strings.Settings_CameraAdd}"
+                      Command="{Binding AddCameraCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Settings_CameraAddTip}" />
+              <TextBox DockPanel.Dock="Right"
+                       Width="220"
+                       Margin="8,0,0,0"
+                       Text="{Binding NewCameraName, Mode=TwoWay}"
+                       PlaceholderText="{x:Static p:Strings.Settings_CameraNewName}" />
+              <TextBox Text="{Binding NewCameraModel, Mode=TwoWay}"
+                       PlaceholderText="{x:Static p:Strings.Settings_CameraNewModel}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Network locations: shared folders of a NAS shown in the folder tree (PHOTO-2.16). No password is kept. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_NetworkTitle}" />
+            </Border>
+            <TextBlock Classes="body-sm muted note" Text="{x:Static p:Strings.Settings_NetworkNote}" />
+            <TextBlock Classes="body-sm muted note"
+                       IsVisible="{Binding HasNoNetworkLocations}"
+                       Text="{x:Static p:Strings.Settings_NetworkEmpty}" />
+            <ItemsControl ItemsSource="{Binding NetworkLocations}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="sys:String">
+                  <DockPanel Margin="0,4">
+                    <Button DockPanel.Dock="Right"
+                            Classes="secondary"
+                            Margin="8,0,0,0"
+                            Content="{x:Static p:Strings.Settings_NetworkRemove}"
+                            Click="_OnRemoveNetworkLocationClick" />
+                    <TextBlock Classes="mono-sm on-surface"
+                               Text="{Binding}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip.Tip="{Binding}" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Classes="secondary"
+                    HorizontalAlignment="Left"
+                    Content="{x:Static p:Strings.Settings_NetworkAdd}"
+                    Command="{Binding AddNetworkLocationCommand}"
+                    ToolTip.Tip="{x:Static p:Strings.Settings_NetworkPrompt}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Export choices: the export box opens with these values. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_ExportHeader}" />
+            </Border>
+            <TextBlock Classes="body-sm muted note" Text="{x:Static p:Strings.Settings_ExportNote}" />
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+              <TextBlock Grid.Row="0" Grid.Column="0"
+                         Classes="body-md on-surface"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Export_Quality}" />
+              <NumericUpDown Grid.Row="0" Grid.Column="1"
+                             Width="140"
+                             Minimum="60"
+                             Maximum="100"
+                             Increment="1"
+                             FormatString="0"
+                             Value="{Binding ExportQuality, Mode=TwoWay}" />
+              <TextBlock Grid.Row="1" Grid.Column="0"
+                         Classes="body-md on-surface"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Export_Size}" />
+              <ComboBox Grid.Row="1" Grid.Column="1"
+                        Width="140"
+                        SelectedIndex="{Binding ExportSizeIndex, Mode=TwoWay}">
+                <ComboBoxItem Content="{x:Static p:Strings.Export_SizeOriginal}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Export_Size4096}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Export_Size2048}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Export_Size1080}" />
+              </ComboBox>
+              <TextBlock Grid.Row="2" Grid.Column="0"
+                         Classes="body-md on-surface"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Export_KeepGps}" />
+              <ToggleSwitch Grid.Row="2" Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            OnContent=""
+                            OffContent=""
+                            IsChecked="{Binding ExportKeepGps, Mode=TwoWay}"
+                            AutomationProperties.Name="{x:Static p:Strings.Export_KeepGps}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Default app: Windows asks the user to confirm on its own settings page. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_DefaultAppHeader}" />
+            </Border>
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Classes="secondary"
+                      VerticalAlignment="Center"
+                      Margin="12,0,0,0"
+                      Content="{x:Static p:Strings.Settings_DefaultAppOpen}"
+                      Command="{Binding OpenDefaultAppsCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Settings_DefaultAppOpenTip}" />
+              <TextBlock Classes="body-sm muted note"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Settings_DefaultAppNote}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Open the import screen when a card is inserted; off by default. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_AutoOpenHeader}" />
+            </Border>
+            <DockPanel>
+              <ToggleSwitch DockPanel.Dock="Right"
+                            VerticalAlignment="Center"
+                            Margin="12,0,0,0"
+                            OnContent=""
+                            OffContent=""
+                            IsChecked="{Binding OpenOnCardInserted, Mode=TwoWay}"
+                            AutomationProperties.Name="{x:Static p:Strings.Settings_AutoOpenTitle}" />
+              <TextBlock Classes="body-sm muted note"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Settings_AutoOpenNote}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Appearance: applies at once (docs/design/ui-spec.md §3.5). Empty until chosen, then the colors follow Windows. -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_ThemeTitle}" />
+            </Border>
+            <DockPanel>
+              <ComboBox DockPanel.Dock="Right"
+                        VerticalAlignment="Center"
+                        Margin="12,0,0,0"
+                        Width="220"
+                        SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
+                        PlaceholderText="{x:Static p:Strings.Settings_ThemeUnset}"
+                        AutomationProperties.Name="{x:Static p:Strings.Settings_ThemeTitle}">
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_ThemeDefaultLight}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_ThemeDefaultDark}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_ThemeWindows11Light}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_ThemeWindows11Dark}" />
+              </ComboBox>
+              <TextBlock Classes="body-sm muted note"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Settings_ThemeNote}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Language: applies when the app opens again (docs/architecture.md §10.1). -->
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_LanguageHeader}" />
+            </Border>
+            <DockPanel>
+              <ComboBox DockPanel.Dock="Right"
+                        VerticalAlignment="Center"
+                        Margin="12,0,0,0"
+                        Width="180"
+                        SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"
+                        AutomationProperties.Name="{x:Static p:Strings.Settings_LanguageTitle}">
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_LanguageAuto}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_LanguageVi}" />
+                <ComboBoxItem Content="{x:Static p:Strings.Settings_LanguageEn}" />
+              </ComboBox>
+              <TextBlock Classes="body-sm muted note"
+                         VerticalAlignment="Center"
+                         Text="{x:Static p:Strings.Settings_LanguageNote}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Hidden data next to photos: counted each time the screen opens, deleted after a confirmation (PHOTO-5.14). -->
+        <Border Classes="card" IsVisible="{Binding HiddenData, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel Spacing="8" DataContext="{Binding HiddenData}" x:DataType="vm:HiddenDataViewModel">
+            <Border Classes="section-header">
+              <TextBlock Text="{x:Static p:Strings.Settings_HiddenDataTitle}" />
+            </Border>
+            <TextBlock Classes="body-sm muted note" Text="{x:Static p:Strings.Settings_HiddenDataNote}" />
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Classes="danger"
+                      VerticalAlignment="Center"
+                      Margin="12,0,0,0"
+                      Content="{x:Static p:Strings.Settings_HiddenDataClear}"
+                      Command="{Binding ClearCommand}"
+                      ToolTip.Tip="{Binding ClearHint}"
+                      ToolTip.ShowOnDisabled="True" />
+              <TextBlock Classes="body-md on-surface"
+                         VerticalAlignment="Center"
+                         TextWrapping="Wrap"
+                         Text="{Binding SummaryText}" />
+            </DockPanel>
+            <TextBlock Classes="body-sm muted note"
+                       IsVisible="{Binding HasStatusMessage}"
+                       Text="{Binding StatusMessage}" />
+          </StackPanel>
+        </Border>
+
+        <!-- App version, copied as is when reporting a problem (docs/architecture.md §11). -->
+        <DockPanel Margin="0,8,0,0">
+          <Button DockPanel.Dock="Right"
+                  Classes="secondary"
+                  VerticalAlignment="Center"
+                  Margin="12,0,0,0"
+                  Content="{x:Static p:Strings.Settings_CopyVersion}"
+                  Click="_OnCopyVersionClick" />
+          <TextBlock Classes="mono-sm muted"
+                     VerticalAlignment="Center"
+                     TextWrapping="Wrap"
+                     Text="{Binding VersionText}" />
+        </DockPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- The template editor covers the screen inside the window (UX-1). -->
+    <Border Classes="overlay" IsVisible="{Binding IsTemplateEditorOpen}">
+      <app:TemplateEditorView DataContext="{Binding TemplateEditor}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Margin="24" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ART-01 app icon source, 1024 x 1024, transparent outside the tile. Neutral dark grey, one accent colour. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Tile -->
+  <rect x="64" y="64" width="896" height="896" rx="200" ry="200" fill="#2B2B2B" stroke="#4A4A4A" stroke-width="16"/>
+  <!-- Back print, tilted -->
+  <g transform="rotate(-8 512 512)">
+    <rect x="232" y="252" width="560" height="460" rx="40" ry="40" fill="#5C5C5C"/>
+  </g>
+  <!-- Front print: light border -->
+  <rect x="212" y="292" width="600" height="480" rx="40" ry="40" fill="#E6E6E6"/>
+  <!-- Picture area -->
+  <rect x="256" y="336" width="512" height="360" rx="12" ry="12" fill="#1F1F1F"/>
+  <!-- Hills and sun in the accent colour -->
+  <polygon points="256,696 432,480 560,620 624,556 768,696" fill="#4CA3F5"/>
+  <circle cx="640" cy="436" r="44" fill="#4CA3F5"/>
+</svg>

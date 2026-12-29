@@ -1,0 +1,160 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             x:Class="SimplePhotoManager.App.ExportPanel"
+             x:DataType="vm:ExportViewModel">
+  <!-- No Stitch drawing for this box: it uses the tokens and components of the design system (ui-spec §4, §6).
+       Colors, fonts and text sizes come only from Themes/; the styles below only place them. -->
+  <UserControl.Styles>
+    <!-- The export box and the strip of the export running in the background. -->
+    <Style Selector="Border.dialog">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="20" />
+    </Style>
+    <Style Selector="Border.dialog.strip">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="16,8" />
+    </Style>
+    <!-- A message that something went wrong. -->
+    <Style Selector="TextBlock.error-text">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.Error.Brush}" />
+    </Style>
+    <!-- Progress bar in the colors of the studio slider. -->
+    <Style Selector="ProgressBar.studio">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="MinHeight" Value="4" />
+    </Style>
+    <!-- The switch, when on, takes the color of the main button. -->
+    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds,
+                     ToggleSwitch:checked:pointerover /template/ Border#SwitchKnobBounds,
+                     ToggleSwitch:checked:pressed /template/ Border#SwitchKnobBounds">
+      <Setter Property="Background" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- Laid over a screen: the export box (inside the window, UX-1) and the strip of the export running in the
+       background. Empty areas let clicks through, so the screen stays usable while exporting. -->
+  <Panel>
+    <!-- Progress, cancel and result of the export; shown on the viewing and the editing screens. -->
+    <Border Classes="dialog strip"
+            IsVisible="{Binding IsStatusVisible}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Margin="16"
+            MinWidth="360"
+            MaxWidth="720">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+          <Button Classes="secondary"
+                  VerticalAlignment="Center"
+                  Content="{x:Static p:Strings.Export_Cancel}"
+                  IsVisible="{Binding IsRunning}"
+                  Command="{Binding CancelExportCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Export_CancelTip}" />
+          <Button Classes="icon"
+                  VerticalAlignment="Center"
+                  IsVisible="{Binding !IsRunning}"
+                  Command="{Binding CloseStatusCommand}"
+                  ToolTip.Tip="{x:Static p:Strings.Viewing_CloseMessageTip}">
+            <ic:SymbolIcon Symbol="Dismiss" Classes="size-16" />
+          </Button>
+        </StackPanel>
+        <StackPanel Spacing="8" VerticalAlignment="Center">
+          <TextBlock Classes="body-md on-surface"
+                     Text="{Binding StatusText}"
+                     TextWrapping="Wrap"
+                     ToolTip.Tip="{Binding StatusText}" />
+          <ProgressBar Classes="studio"
+                       IsVisible="{Binding IsRunning}"
+                       Minimum="0"
+                       Maximum="100"
+                       Value="{Binding ProgressPercent}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- The export box: a dimmed backdrop and the choices; remembered between runs of the app. -->
+    <Border Classes="overlay" IsVisible="{Binding IsDialogOpen}">
+      <Border Classes="dialog"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Width="420">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="headline-md on-surface" Text="{Binding DialogTitle}" />
+
+          <StackPanel Spacing="4">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Classes="mono-sm on-surface" Text="{Binding QualityText}" />
+              <TextBlock Classes="label-md muted" Text="{x:Static p:Strings.Export_Quality}" />
+            </DockPanel>
+            <Slider Classes="studio"
+                    Minimum="60"
+                    Maximum="100"
+                    TickFrequency="1"
+                    SmallChange="1"
+                    LargeChange="5"
+                    IsSnapToTickEnabled="True"
+                    Value="{Binding Quality, Mode=TwoWay}" />
+          </StackPanel>
+
+          <StackPanel Spacing="4">
+            <TextBlock Classes="label-md muted" Text="{x:Static p:Strings.Export_Size}" />
+            <ComboBox HorizontalAlignment="Stretch" SelectedIndex="{Binding SizeIndex, Mode=TwoWay}">
+              <ComboBoxItem Content="{x:Static p:Strings.Export_SizeOriginal}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Export_Size4096}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Export_Size2048}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Export_Size1080}" />
+            </ComboBox>
+            <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Export_SizeNote}" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <StackPanel Spacing="4">
+            <TextBlock Classes="label-md muted" Text="{x:Static p:Strings.Export_Target}" />
+            <ComboBox HorizontalAlignment="Stretch" SelectedIndex="{Binding TargetIndex, Mode=TwoWay}">
+              <ComboBoxItem Content="{x:Static p:Strings.Export_TargetSubfolder}" />
+              <ComboBoxItem Content="{x:Static p:Strings.Export_TargetCustom}" />
+            </ComboBox>
+            <DockPanel IsVisible="{Binding IsCustomTarget}">
+              <Button DockPanel.Dock="Right"
+                      Classes="secondary"
+                      Margin="8,0,0,0"
+                      Content="{x:Static p:Strings.Export_PickFolder}"
+                      Command="{Binding PickFolderCommand}"
+                      ToolTip.Tip="{x:Static p:Strings.Export_PickFolderTip}" />
+              <TextBlock Classes="body-sm muted"
+                         Text="{Binding CustomFolderText}"
+                         VerticalAlignment="Center"
+                         TextTrimming="CharacterEllipsis"
+                         ToolTip.Tip="{Binding CustomFolderText}" />
+            </DockPanel>
+            <TextBlock Classes="body-sm error-text"
+                       IsVisible="{Binding HasTargetError}"
+                       Text="{Binding TargetError}"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+
+          <ToggleSwitch IsChecked="{Binding KeepGps, Mode=TwoWay}"
+                        OnContent="{x:Static p:Strings.Export_KeepGps}"
+                        OffContent="{x:Static p:Strings.Export_KeepGps}" />
+
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Classes="secondary" Content="{x:Static p:Strings.Dialog_Cancel}" Command="{Binding CloseDialogCommand}" />
+            <Button Classes="primary wide"
+                    Content="{Binding StartLabel}"
+                    Command="{Binding StartCommand}"
+                    ToolTip.Tip="{Binding StartHint}"
+                    ToolTip.ShowOnDisabled="True" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Panel>
+</UserControl>

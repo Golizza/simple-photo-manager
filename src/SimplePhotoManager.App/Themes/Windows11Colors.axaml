@@ -1,0 +1,184 @@
+<!--
+  Colors of the Windows 11 appearance (docs/design/ui-spec.md §3.4). Same keys as StitchColors.axaml: every token has
+  a Color "Spm.<Token>" and a brush "Spm.<Token>.Brush" in both the Light and the Dark dictionary. The app loads this
+  file instead of StitchColors.axaml when the user chooses a Windows 11 appearance; views never change.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="SimplePhotoManager.App.Themes.Windows11Colors">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="Spm.Primary">#005FAA</Color>
+      <Color x:Key="Spm.OnPrimary">#FFFFFF</Color>
+      <Color x:Key="Spm.PrimaryContainer">#0078D4</Color>
+      <Color x:Key="Spm.OnPrimaryContainer">#FFFFFF</Color>
+      <Color x:Key="Spm.Secondary">#456084</Color>
+      <Color x:Key="Spm.OnSecondary">#FFFFFF</Color>
+      <Color x:Key="Spm.SecondaryContainer">#B8D3FD</Color>
+      <Color x:Key="Spm.OnSecondaryContainer">#405B7F</Color>
+      <Color x:Key="Spm.Tertiary">#974700</Color>
+      <Color x:Key="Spm.OnTertiary">#FFFFFF</Color>
+      <Color x:Key="Spm.TertiaryContainer">#BC5B00</Color>
+      <Color x:Key="Spm.OnTertiaryContainer">#FFFFFF</Color>
+      <Color x:Key="Spm.Error">#BA1A1A</Color>
+      <Color x:Key="Spm.OnError">#FFFFFF</Color>
+      <Color x:Key="Spm.ErrorContainer">#FFDAD6</Color>
+      <Color x:Key="Spm.OnErrorContainer">#93000A</Color>
+      <Color x:Key="Spm.Background">#FCF9F8</Color>
+      <Color x:Key="Spm.OnBackground">#1B1C1C</Color>
+      <Color x:Key="Spm.Surface">#FCF9F8</Color>
+      <Color x:Key="Spm.SurfaceDim">#DCD9D9</Color>
+      <Color x:Key="Spm.SurfaceBright">#FCF9F8</Color>
+      <Color x:Key="Spm.SurfaceContainerLowest">#FFFFFF</Color>
+      <Color x:Key="Spm.SurfaceContainerLow">#F6F3F2</Color>
+      <Color x:Key="Spm.SurfaceContainer">#F0EDED</Color>
+      <Color x:Key="Spm.SurfaceContainerHigh">#EAE7E7</Color>
+      <Color x:Key="Spm.SurfaceContainerHighest">#E5E2E1</Color>
+      <Color x:Key="Spm.OnSurface">#1B1C1C</Color>
+      <Color x:Key="Spm.SurfaceVariant">#DCE3F0</Color>
+      <Color x:Key="Spm.OnSurfaceVariant">#404752</Color>
+      <Color x:Key="Spm.Outline">#717783</Color>
+      <Color x:Key="Spm.OutlineVariant">#C0C7D4</Color>
+      <Color x:Key="Spm.InverseSurface">#303030</Color>
+      <Color x:Key="Spm.InverseOnSurface">#F3F0EF</Color>
+      <Color x:Key="Spm.InversePrimary">#A3C9FF</Color>
+      <Color x:Key="Spm.Shadow">#000000</Color>
+      <Color x:Key="Spm.Scrim">#000000</Color>
+
+      <SolidColorBrush x:Key="Spm.Primary.Brush" Color="{StaticResource Spm.Primary}" />
+      <SolidColorBrush x:Key="Spm.OnPrimary.Brush" Color="{StaticResource Spm.OnPrimary}" />
+      <SolidColorBrush x:Key="Spm.PrimaryContainer.Brush" Color="{StaticResource Spm.PrimaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnPrimaryContainer.Brush" Color="{StaticResource Spm.OnPrimaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Secondary.Brush" Color="{StaticResource Spm.Secondary}" />
+      <SolidColorBrush x:Key="Spm.OnSecondary.Brush" Color="{StaticResource Spm.OnSecondary}" />
+      <SolidColorBrush x:Key="Spm.SecondaryContainer.Brush" Color="{StaticResource Spm.SecondaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnSecondaryContainer.Brush" Color="{StaticResource Spm.OnSecondaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Tertiary.Brush" Color="{StaticResource Spm.Tertiary}" />
+      <SolidColorBrush x:Key="Spm.OnTertiary.Brush" Color="{StaticResource Spm.OnTertiary}" />
+      <SolidColorBrush x:Key="Spm.TertiaryContainer.Brush" Color="{StaticResource Spm.TertiaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnTertiaryContainer.Brush" Color="{StaticResource Spm.OnTertiaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Error.Brush" Color="{StaticResource Spm.Error}" />
+      <SolidColorBrush x:Key="Spm.OnError.Brush" Color="{StaticResource Spm.OnError}" />
+      <SolidColorBrush x:Key="Spm.ErrorContainer.Brush" Color="{StaticResource Spm.ErrorContainer}" />
+      <SolidColorBrush x:Key="Spm.OnErrorContainer.Brush" Color="{StaticResource Spm.OnErrorContainer}" />
+      <SolidColorBrush x:Key="Spm.Background.Brush" Color="{StaticResource Spm.Background}" />
+      <SolidColorBrush x:Key="Spm.OnBackground.Brush" Color="{StaticResource Spm.OnBackground}" />
+      <SolidColorBrush x:Key="Spm.Surface.Brush" Color="{StaticResource Spm.Surface}" />
+      <SolidColorBrush x:Key="Spm.SurfaceDim.Brush" Color="{StaticResource Spm.SurfaceDim}" />
+      <SolidColorBrush x:Key="Spm.SurfaceBright.Brush" Color="{StaticResource Spm.SurfaceBright}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerLowest.Brush" Color="{StaticResource Spm.SurfaceContainerLowest}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerLow.Brush" Color="{StaticResource Spm.SurfaceContainerLow}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainer.Brush" Color="{StaticResource Spm.SurfaceContainer}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerHigh.Brush" Color="{StaticResource Spm.SurfaceContainerHigh}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerHighest.Brush" Color="{StaticResource Spm.SurfaceContainerHighest}" />
+      <SolidColorBrush x:Key="Spm.OnSurface.Brush" Color="{StaticResource Spm.OnSurface}" />
+      <SolidColorBrush x:Key="Spm.SurfaceVariant.Brush" Color="{StaticResource Spm.SurfaceVariant}" />
+      <SolidColorBrush x:Key="Spm.OnSurfaceVariant.Brush" Color="{StaticResource Spm.OnSurfaceVariant}" />
+      <SolidColorBrush x:Key="Spm.Outline.Brush" Color="{StaticResource Spm.Outline}" />
+      <SolidColorBrush x:Key="Spm.OutlineVariant.Brush" Color="{StaticResource Spm.OutlineVariant}" />
+      <SolidColorBrush x:Key="Spm.InverseSurface.Brush" Color="{StaticResource Spm.InverseSurface}" />
+      <SolidColorBrush x:Key="Spm.InverseOnSurface.Brush" Color="{StaticResource Spm.InverseOnSurface}" />
+      <SolidColorBrush x:Key="Spm.InversePrimary.Brush" Color="{StaticResource Spm.InversePrimary}" />
+      <SolidColorBrush x:Key="Spm.Shadow.Brush" Color="{StaticResource Spm.Shadow}" />
+      <SolidColorBrush x:Key="Spm.Scrim.Brush" Color="{StaticResource Spm.Scrim}" />
+
+      <!-- Brushes with opacity, defined as in ui-spec §3.1 on the colors of this set. -->
+      <SolidColorBrush x:Key="Spm.Hairline20.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.2" />
+      <SolidColorBrush x:Key="Spm.Hairline25.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.25" />
+      <SolidColorBrush x:Key="Spm.Hairline30.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.3" />
+      <SolidColorBrush x:Key="Spm.Hairline40.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.4" />
+      <SolidColorBrush x:Key="Spm.FloatingButton.Brush" Color="{StaticResource Spm.SurfaceContainerHigh}" Opacity="0.9" />
+      <!-- Windows 11 draws the slider thumb in the accent color (ui-spec §3.4). -->
+      <SolidColorBrush x:Key="Spm.SliderThumb.Brush" Color="{StaticResource Spm.PrimaryContainer}" />
+      <!-- Dims the window behind a question box (UX-1). -->
+      <SolidColorBrush x:Key="Spm.Overlay.Brush" Color="{StaticResource Spm.Scrim}" Opacity="0.6" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="Spm.Primary">#A3C9FF</Color>
+      <Color x:Key="Spm.OnPrimary">#00315C</Color>
+      <Color x:Key="Spm.PrimaryContainer">#0078D4</Color>
+      <Color x:Key="Spm.OnPrimaryContainer">#FFFFFF</Color>
+      <Color x:Key="Spm.Secondary">#ADC8F2</Color>
+      <Color x:Key="Spm.OnSecondary">#143153</Color>
+      <Color x:Key="Spm.SecondaryContainer">#2D486B</Color>
+      <Color x:Key="Spm.OnSecondaryContainer">#9CB7DF</Color>
+      <Color x:Key="Spm.Tertiary">#FFB689</Color>
+      <Color x:Key="Spm.OnTertiary">#512300</Color>
+      <Color x:Key="Spm.TertiaryContainer">#BC5B00</Color>
+      <Color x:Key="Spm.OnTertiaryContainer">#FFFFFF</Color>
+      <Color x:Key="Spm.Error">#FFB4AB</Color>
+      <Color x:Key="Spm.OnError">#690005</Color>
+      <Color x:Key="Spm.ErrorContainer">#93000A</Color>
+      <Color x:Key="Spm.OnErrorContainer">#FFDAD6</Color>
+      <Color x:Key="Spm.Background">#131313</Color>
+      <Color x:Key="Spm.OnBackground">#E5E2E1</Color>
+      <Color x:Key="Spm.Surface">#131313</Color>
+      <Color x:Key="Spm.SurfaceDim">#131313</Color>
+      <Color x:Key="Spm.SurfaceBright">#393939</Color>
+      <Color x:Key="Spm.SurfaceContainerLowest">#0E0E0E</Color>
+      <Color x:Key="Spm.SurfaceContainerLow">#1B1C1C</Color>
+      <Color x:Key="Spm.SurfaceContainer">#202020</Color>
+      <Color x:Key="Spm.SurfaceContainerHigh">#2A2A2A</Color>
+      <Color x:Key="Spm.SurfaceContainerHighest">#353535</Color>
+      <Color x:Key="Spm.OnSurface">#E5E2E1</Color>
+      <Color x:Key="Spm.SurfaceVariant">#404752</Color>
+      <Color x:Key="Spm.OnSurfaceVariant">#C0C7D4</Color>
+      <Color x:Key="Spm.Outline">#8A919E</Color>
+      <Color x:Key="Spm.OutlineVariant">#404752</Color>
+      <Color x:Key="Spm.InverseSurface">#E5E2E1</Color>
+      <Color x:Key="Spm.InverseOnSurface">#303030</Color>
+      <Color x:Key="Spm.InversePrimary">#0060AB</Color>
+      <Color x:Key="Spm.Shadow">#000000</Color>
+      <Color x:Key="Spm.Scrim">#000000</Color>
+
+      <SolidColorBrush x:Key="Spm.Primary.Brush" Color="{StaticResource Spm.Primary}" />
+      <SolidColorBrush x:Key="Spm.OnPrimary.Brush" Color="{StaticResource Spm.OnPrimary}" />
+      <SolidColorBrush x:Key="Spm.PrimaryContainer.Brush" Color="{StaticResource Spm.PrimaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnPrimaryContainer.Brush" Color="{StaticResource Spm.OnPrimaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Secondary.Brush" Color="{StaticResource Spm.Secondary}" />
+      <SolidColorBrush x:Key="Spm.OnSecondary.Brush" Color="{StaticResource Spm.OnSecondary}" />
+      <SolidColorBrush x:Key="Spm.SecondaryContainer.Brush" Color="{StaticResource Spm.SecondaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnSecondaryContainer.Brush" Color="{StaticResource Spm.OnSecondaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Tertiary.Brush" Color="{StaticResource Spm.Tertiary}" />
+      <SolidColorBrush x:Key="Spm.OnTertiary.Brush" Color="{StaticResource Spm.OnTertiary}" />
+      <SolidColorBrush x:Key="Spm.TertiaryContainer.Brush" Color="{StaticResource Spm.TertiaryContainer}" />
+      <SolidColorBrush x:Key="Spm.OnTertiaryContainer.Brush" Color="{StaticResource Spm.OnTertiaryContainer}" />
+      <SolidColorBrush x:Key="Spm.Error.Brush" Color="{StaticResource Spm.Error}" />
+      <SolidColorBrush x:Key="Spm.OnError.Brush" Color="{StaticResource Spm.OnError}" />
+      <SolidColorBrush x:Key="Spm.ErrorContainer.Brush" Color="{StaticResource Spm.ErrorContainer}" />
+      <SolidColorBrush x:Key="Spm.OnErrorContainer.Brush" Color="{StaticResource Spm.OnErrorContainer}" />
+      <SolidColorBrush x:Key="Spm.Background.Brush" Color="{StaticResource Spm.Background}" />
+      <SolidColorBrush x:Key="Spm.OnBackground.Brush" Color="{StaticResource Spm.OnBackground}" />
+      <SolidColorBrush x:Key="Spm.Surface.Brush" Color="{StaticResource Spm.Surface}" />
+      <SolidColorBrush x:Key="Spm.SurfaceDim.Brush" Color="{StaticResource Spm.SurfaceDim}" />
+      <SolidColorBrush x:Key="Spm.SurfaceBright.Brush" Color="{StaticResource Spm.SurfaceBright}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerLowest.Brush" Color="{StaticResource Spm.SurfaceContainerLowest}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerLow.Brush" Color="{StaticResource Spm.SurfaceContainerLow}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainer.Brush" Color="{StaticResource Spm.SurfaceContainer}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerHigh.Brush" Color="{StaticResource Spm.SurfaceContainerHigh}" />
+      <SolidColorBrush x:Key="Spm.SurfaceContainerHighest.Brush" Color="{StaticResource Spm.SurfaceContainerHighest}" />
+      <SolidColorBrush x:Key="Spm.OnSurface.Brush" Color="{StaticResource Spm.OnSurface}" />
+      <SolidColorBrush x:Key="Spm.SurfaceVariant.Brush" Color="{StaticResource Spm.SurfaceVariant}" />
+      <SolidColorBrush x:Key="Spm.OnSurfaceVariant.Brush" Color="{StaticResource Spm.OnSurfaceVariant}" />
+      <SolidColorBrush x:Key="Spm.Outline.Brush" Color="{StaticResource Spm.Outline}" />
+      <SolidColorBrush x:Key="Spm.OutlineVariant.Brush" Color="{StaticResource Spm.OutlineVariant}" />
+      <SolidColorBrush x:Key="Spm.InverseSurface.Brush" Color="{StaticResource Spm.InverseSurface}" />
+      <SolidColorBrush x:Key="Spm.InverseOnSurface.Brush" Color="{StaticResource Spm.InverseOnSurface}" />
+      <SolidColorBrush x:Key="Spm.InversePrimary.Brush" Color="{StaticResource Spm.InversePrimary}" />
+      <SolidColorBrush x:Key="Spm.Shadow.Brush" Color="{StaticResource Spm.Shadow}" />
+      <SolidColorBrush x:Key="Spm.Scrim.Brush" Color="{StaticResource Spm.Scrim}" />
+
+      <!-- Brushes with opacity, defined as in ui-spec §3.1 on the colors of this set. -->
+      <SolidColorBrush x:Key="Spm.Hairline20.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.2" />
+      <SolidColorBrush x:Key="Spm.Hairline25.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.25" />
+      <SolidColorBrush x:Key="Spm.Hairline30.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.3" />
+      <SolidColorBrush x:Key="Spm.Hairline40.Brush" Color="{StaticResource Spm.OutlineVariant}" Opacity="0.4" />
+      <SolidColorBrush x:Key="Spm.FloatingButton.Brush" Color="{StaticResource Spm.SurfaceContainerHigh}" Opacity="0.9" />
+      <!-- Windows 11 draws the slider thumb in the accent color (ui-spec §3.4). -->
+      <SolidColorBrush x:Key="Spm.SliderThumb.Brush" Color="{StaticResource Spm.PrimaryContainer}" />
+      <!-- Dims the window behind a question box (UX-1). -->
+      <SolidColorBrush x:Key="Spm.Overlay.Brush" Color="{StaticResource Spm.Scrim}" Opacity="0.6" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

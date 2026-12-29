@@ -1,0 +1,390 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SimplePhotoManager.Presentation"
+             xmlns:sys="using:System"
+             xmlns:app="using:SimplePhotoManager.App"
+             xmlns:p="using:SimplePhotoManager.Presentation"
+             x:Class="SimplePhotoManager.App.ImportView"
+             x:DataType="vm:ImportViewModel">
+  <!-- No Stitch design for this screen: it uses the shared design system only (docs/design/ui-spec.md §4, §9).
+       Colors, fonts and text sizes come only from Themes/; the styles below only place them. -->
+  <UserControl.Styles>
+    <!-- Label above a field. -->
+    <Style Selector="TextBlock.label">
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <!-- Left column: surface-container-low, hairline on the right. -->
+    <Style Selector="Border.side-column">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+    <!-- Bar above the files: surface-container-low, hairline below. -->
+    <Style Selector="Border.bar">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerLow.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline25.Brush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="16,8" />
+    </Style>
+    <!-- Read-only field: source, target and the path preview. -->
+    <Style Selector="Border.field">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <!-- Grouped block of the result: surface-container, radius 8, hairline. -->
+    <Style Selector="Border.block">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12" />
+    </Style>
+    <!-- Progress bar of the copy, in the main red on the slider track color. -->
+    <Style Selector="ProgressBar.studio">
+      <Setter Property="Foreground" Value="{DynamicResource Spm.PrimaryContainer.Brush}" />
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <!-- Photo cell (same as the grid of the viewing screen, ui-spec §6). -->
+    <Style Selector="Border.cell">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainer.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline30.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <!-- File name strip at the bottom of a cell. -->
+    <Style Selector="Border.cell-caption">
+      <Setter Property="Background" Value="{DynamicResource Spm.FloatingButton.Brush}" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <!-- Small mark laid over a photo ("Đã nhập"). -->
+    <Style Selector="Border.mark">
+      <Setter Property="Background" Value="{DynamicResource Spm.SurfaceContainerHighest.Brush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Spm.Hairline40.Brush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="4,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="340,*" Background="{DynamicResource Spm.Background.Brush}">
+    <!-- Left: source, target, template, event and the main button. -->
+    <Border Grid.Column="0" Classes="side-column">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8">
+          <TextBlock Classes="body-md on-surface"
+                     Text="{Binding StatusMessage}"
+                     IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     TextWrapping="Wrap" />
+          <Button Classes="primary"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Padding="12,8"
+                  Content="{Binding ImportButtonText}"
+                  Command="{Binding ImportCommand}"
+                  ToolTip.Tip="{Binding ImportHint}"
+                  ToolTip.ShowOnDisabled="True" />
+        </StackPanel>
+
+        <ScrollViewer>
+          <StackPanel Spacing="16">
+            <StackPanel>
+              <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Import_SourceLabel}" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        Classes="secondary"
+                        Margin="8,0,0,0"
+                        Content="{x:Static p:Strings.Import_PickFolder}"
+                        Command="{Binding PickSourceFolderCommand}"
+                        ToolTip.Tip="{Binding PickSourceHint}"
+                        ToolTip.ShowOnDisabled="True" />
+                <Border Classes="field">
+                  <TextBlock Classes="mono-sm on-surface" Text="{Binding SourceLabel}" TextTrimming="CharacterEllipsis" />
+                </Border>
+              </DockPanel>
+              <ItemsControl ItemsSource="{Binding Cards}" Margin="0,4,0,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ImportCardOption">
+                    <Button Classes="secondary"
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Stretch"
+                            Content="{Binding Label}"
+                            Command="{Binding SelectCommand}"
+                            ToolTip.Tip="{Binding Hint}"
+                            ToolTip.ShowOnDisabled="True" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Import_TargetLabel}" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        Classes="secondary"
+                        Margin="8,0,0,0"
+                        Content="{x:Static p:Strings.Import_ChangeTarget}"
+                        Command="{Binding PickTargetCommand}"
+                        ToolTip.Tip="{Binding PickTargetHint}"
+                        ToolTip.ShowOnDisabled="True" />
+                <Border Classes="field">
+                  <TextBlock Classes="mono-sm on-surface" Text="{Binding TargetLabel}" TextTrimming="CharacterEllipsis" />
+                </Border>
+              </DockPanel>
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Import_TemplateLabel}" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        Classes="secondary"
+                        Margin="8,0,0,0"
+                        Content="{x:Static p:Strings.Import_EditTemplate}"
+                        Command="{Binding EditTemplateCommand}"
+                        ToolTip.Tip="{Binding EditTemplateHint}"
+                        ToolTip.ShowOnDisabled="True" />
+                <ComboBox HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Templates}"
+                          SelectedIndex="{Binding SelectedTemplateIndex, Mode=TwoWay}"
+                          IsEnabled="{Binding CanChangeChoices}"
+                          ToolTip.Tip="{Binding TemplateHint}"
+                          ToolTip.ShowOnDisabled="True" />
+              </DockPanel>
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Import_EventLabel}" />
+              <TextBox Text="{Binding EventName, Mode=TwoWay}"
+                       MaxLength="60"
+                       PlaceholderText="{Binding EventHint}"
+                       IsEnabled="{Binding IsEventEnabled}"
+                       ToolTip.Tip="{Binding EventHint}"
+                       ToolTip.ShowOnDisabled="True" />
+            </StackPanel>
+
+            <StackPanel IsVisible="{Binding PathPreview, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Classes="label label-md muted" Text="{x:Static p:Strings.Import_PathPreviewLabel}" />
+              <Border Classes="field">
+                <TextBlock Classes="mono-sm on-surface" Text="{Binding PathPreview}" TextWrapping="Wrap" />
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <!-- Right: files grouped by shooting day, with check boxes. -->
+    <DockPanel Grid.Column="1">
+      <Border DockPanel.Dock="Top"
+              Classes="bar"
+              IsVisible="{Binding IsFilesAreaVisible}">
+        <DockPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Import_SelectAllNew}"
+                    Command="{Binding SelectAllNewCommand}"
+                    ToolTip.Tip="{Binding SelectAllNewHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <Button Classes="secondary"
+                    Content="{x:Static p:Strings.Import_SelectNone}"
+                    Command="{Binding SelectNoneCommand}"
+                    ToolTip.Tip="{Binding SelectNoneHint}"
+                    ToolTip.ShowOnDisabled="True" />
+          </StackPanel>
+          <TextBlock Classes="mono-sm muted"
+                     Text="{Binding SelectionSummary}"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+
+      <Panel>
+        <!-- While copying: progress by bytes, count of files and the cancel button. -->
+        <ScrollViewer IsVisible="{Binding IsImporting}">
+          <StackPanel MaxWidth="560" Margin="24,80,24,24" Spacing="12">
+            <TextBlock Classes="headline-md on-surface" Text="{Binding ProgressTitle}" />
+            <ProgressBar Classes="studio" Minimum="0" Maximum="100" Height="8" Value="{Binding ProgressPercent}" />
+            <TextBlock Classes="body-md on-surface" Text="{Binding ProgressText}" TextWrapping="Wrap" />
+            <Button Classes="secondary"
+                    HorizontalAlignment="Left"
+                    Content="{x:Static p:Strings.Import_Cancel}"
+                    Command="{Binding CancelImportCommand}"
+                    ToolTip.Tip="{Binding CancelHint}"
+                    ToolTip.ShowOnDisabled="True" />
+            <TextBlock Classes="body-sm muted"
+                       TextWrapping="Wrap"
+                       Text="{x:Static p:Strings.Import_CancelNote}" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- After copying: counts, the check line or the list of files that are not safe, and the open button. -->
+        <ScrollViewer IsVisible="{Binding IsResultVisible}">
+          <StackPanel MaxWidth="680" Margin="24,32,24,24" Spacing="12">
+            <TextBlock Classes="headline-md on-surface" Text="{Binding ResultTitle}" TextWrapping="Wrap" />
+            <TextBlock Classes="body-md on-surface"
+                       Text="{Binding ResultNote}"
+                       IsVisible="{Binding ResultNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       TextWrapping="Wrap" />
+            <StackPanel IsVisible="{Binding IsSummaryVisible}" Spacing="12">
+              <UniformGrid Columns="4">
+                <Border Classes="block" Margin="0,0,8,0">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="headline-md on-surface" Text="{Binding ImportedCount}" />
+                    <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Import_CountImported}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="block" Margin="0,0,8,0">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="headline-md on-surface" Text="{Binding AlreadyThereCount}" />
+                    <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Import_CountAlreadyThere}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="block" Margin="0,0,8,0">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="headline-md on-surface" Text="{Binding FailedCount}" />
+                    <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Import_CountFailed}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="block">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="headline-md on-surface" Text="{Binding UnsupportedCount}" />
+                    <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Import_CountUnsupported}" />
+                  </StackPanel>
+                </Border>
+              </UniformGrid>
+              <Border Classes="block" IsVisible="{Binding IsEverythingVerified}">
+                <TextBlock Classes="title-sm on-surface" Text="{Binding VerifiedText}" TextWrapping="Wrap" />
+              </Border>
+              <Border Classes="block" IsVisible="{Binding HasResultIssues}">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="title-sm on-surface" Text="{Binding IssuesTitle}" TextWrapping="Wrap" />
+                  <ItemsControl ItemsSource="{Binding ResultIssues}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="sys:String">
+                        <TextBlock Classes="body-sm on-surface" Text="{Binding}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <TextBlock Classes="body-sm muted" Text="{x:Static p:Strings.Import_CountNote}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="secondary"
+                      Content="{x:Static p:Strings.Import_OpenImportedFolder}"
+                      IsVisible="{Binding HasImportedFolder}"
+                      Command="{Binding OpenImportedFolderCommand}" />
+              <Button Classes="secondary"
+                      Content="{x:Static p:Strings.Import_BackToList}"
+                      Command="{Binding CloseResultCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer IsVisible="{Binding IsGridVisible}" Padding="16">
+          <StackPanel Spacing="12">
+            <Border Classes="block" IsVisible="{Binding HasUnsupported}">
+              <TextBlock Classes="body-sm on-surface" Text="{Binding UnsupportedSummary}" TextWrapping="Wrap" />
+            </Border>
+            <ItemsControl ItemsSource="{Binding Days}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ImportDayGroup">
+                  <StackPanel Margin="0,0,0,16" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                IsThreeState="False"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="{x:Static p:Strings.Import_DayCheckTip}">
+                        <TextBlock Classes="headline-sm on-surface" Text="{Binding Title}" />
+                      </CheckBox>
+                      <TextBlock Classes="mono-sm muted" Text="{Binding CountText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Items}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ImportPhotoCell">
+                          <!-- The thumbnail is decoded only while the cell is on screen (code-behind).
+                               Width = ImportViewModel.ThumbnailSize. -->
+                          <Border Classes="cell"
+                                  Width="150"
+                                  Height="112"
+                                  Margin="0,0,8,8"
+                                  ToolTip.Tip="{Binding Path}"
+                                  EffectiveViewportChanged="OnCellViewportChanged">
+                            <Panel>
+                              <Image Source="{Binding Thumbnail, Converter={x:Static app:PixelImageConverter.Instance}}"
+                                     Stretch="Uniform" />
+                              <TextBlock IsVisible="{Binding HasThumbnailMessage}"
+                                         Text="{Binding ThumbnailMessage}"
+                                         Classes="body-sm muted"
+                                         Margin="8"
+                                         TextWrapping="Wrap"
+                                         TextAlignment="Center"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center" />
+                              <CheckBox HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Margin="4,0,0,0"
+                                        IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                        ToolTip.Tip="{x:Static p:Strings.Import_CellCheckTip}" />
+                              <Border Classes="cell-caption" VerticalAlignment="Bottom">
+                                <DockPanel>
+                                  <Border DockPanel.Dock="Right"
+                                          Classes="mark"
+                                          IsVisible="{Binding IsAlreadyImported}"
+                                          Margin="4,0,0,0">
+                                    <TextBlock Classes="label-sm on-surface" Text="{x:Static p:Strings.Import_AlreadyImportedTag}" />
+                                  </Border>
+                                  <TextBlock DockPanel.Dock="Right"
+                                             Classes="body-sm muted"
+                                             Text="{Binding KindText}"
+                                             Margin="4,0,0,0" />
+                                  <TextBlock Classes="body-sm on-surface"
+                                             Text="{Binding FileName}"
+                                             TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                              </Border>
+                            </Panel>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel IsVisible="{Binding IsEmptyMessageVisible}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
+          <TextBlock Classes="body-md muted" Text="{Binding EmptyMessage}" TextWrapping="Wrap" />
+          <Border Classes="block" IsVisible="{Binding HasUnsupported}" MaxWidth="480">
+            <TextBlock Classes="body-sm on-surface" Text="{Binding UnsupportedSummary}" TextWrapping="Wrap" />
+          </Border>
+        </StackPanel>
+      </Panel>
+    </DockPanel>
+
+    <!-- The template editor covers the screen inside the window, never as a pop-up window (UX-1). -->
+    <Border Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Classes="overlay"
+            IsVisible="{Binding IsTemplateEditorOpen}">
+      <app:TemplateEditorView DataContext="{Binding TemplateEditor}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Margin="24" />
+    </Border>
+  </Grid>
+</UserControl>

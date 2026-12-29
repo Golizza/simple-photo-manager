@@ -1,0 +1,57 @@
+<!--
+  Spacing, corner radius, fonts, text sizes and motion of the Stitch design (docs/design/ui-spec.md §3.2, §3.3).
+  Fonts are the ones Windows already has; no font file is embedded.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+  <!-- Spacing. -->
+  <x:Double x:Key="Spm.Space.Xs">4</x:Double>
+  <x:Double x:Key="Spm.Space.Sm">8</x:Double>
+  <x:Double x:Key="Spm.Space.Md">12</x:Double>
+  <x:Double x:Key="Spm.Space.Lg">16</x:Double>
+  <x:Double x:Key="Spm.Space.Xl">24</x:Double>
+  <x:Double x:Key="Spm.Space.Section">32</x:Double>
+  <x:Double x:Key="Spm.Space.PageMargin">16</x:Double>
+  <Thickness x:Key="Spm.Padding.Xs">4</Thickness>
+  <Thickness x:Key="Spm.Padding.Sm">8</Thickness>
+  <Thickness x:Key="Spm.Padding.Md">12</Thickness>
+  <Thickness x:Key="Spm.Padding.Lg">16</Thickness>
+  <Thickness x:Key="Spm.Padding.Xl">24</Thickness>
+  <Thickness x:Key="Spm.Padding.Button">12,4</Thickness>
+  <Thickness x:Key="Spm.Padding.ButtonWide">16,4</Thickness>
+
+  <!-- Corner radius; "full" is half the height and set on each round control. -->
+  <CornerRadius x:Key="Spm.Radius.Sm">4</CornerRadius>
+  <CornerRadius x:Key="Spm.Radius.Default">6</CornerRadius>
+  <CornerRadius x:Key="Spm.Radius.Md">8</CornerRadius>
+  <CornerRadius x:Key="Spm.Radius.Lg">12</CornerRadius>
+
+  <!-- Fonts, each with a fallback for Windows versions without Segoe UI Variable or Cascadia. -->
+  <FontFamily x:Key="Spm.Font.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <FontFamily x:Key="Spm.Font.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="Spm.Font.Mono">Cascadia Mono, Consolas</FontFamily>
+
+  <!-- Text sizes and line heights of the Windows 11 type ramp (ui-spec §3.2). App.axaml.cs multiplies these and
+       ControlContentThemeFontSize by the Windows Text size when the app starts (ui-spec §3.5). -->
+  <x:Double x:Key="Spm.FontSize.Caption">12</x:Double>
+  <x:Double x:Key="Spm.FontSize.Body">14</x:Double>
+  <x:Double x:Key="Spm.FontSize.Subtitle">20</x:Double>
+  <x:Double x:Key="Spm.LineHeight.Caption">16</x:Double>
+  <x:Double x:Key="Spm.LineHeight.Body">20</x:Double>
+  <x:Double x:Key="Spm.LineHeight.Subtitle">28</x:Double>
+  <!-- Text size of the Fluent controls (ComboBox, TextBox, tool tips), the same as Spm.FontSize.Body. -->
+  <x:Double x:Key="ControlContentThemeFontSize">14</x:Double>
+
+  <!-- Icon sizes of the icons that take their size from their button or box. They are not text, so they keep
+       their size whatever the Windows Text size (ui-spec §3.2). -->
+  <x:Double x:Key="Spm.FontSize.Icon15">15</x:Double>
+  <x:Double x:Key="Spm.FontSize.Icon16">16</x:Double>
+  <x:Double x:Key="Spm.FontSize.Icon18">18</x:Double>
+  <x:Double x:Key="Spm.FontSize.Icon20">20</x:Double>
+
+  <!-- Motion. -->
+  <sys:TimeSpan x:Key="Spm.Motion.State">0:0:0.1</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Spm.Motion.PanelOpen">0:0:0.2</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Spm.Motion.PanelClose">0:0:0.15</sys:TimeSpan>
+</ResourceDictionary>

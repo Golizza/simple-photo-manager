@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SimplePhotoManager</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <!-- Bản publish lược bỏ phần .NET và thư viện app không dùng (PHOTO-6.1, decisions.md): ~150 → ~75 MB khi cài. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SimplePhotoManager.SharedKernel/SimplePhotoManager.SharedKernel.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Import/SimplePhotoManager.Modules.Import.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Library/SimplePhotoManager.Modules.Library.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Editing/SimplePhotoManager.Modules.Editing.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Presets/SimplePhotoManager.Modules.Presets.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Export/SimplePhotoManager.Modules.Export.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Imaging/SimplePhotoManager.Imaging.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Platform.Common/SimplePhotoManager.Platform.Common.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Platform.Windows/SimplePhotoManager.Platform.Windows.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Presentation/SimplePhotoManager.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="FluentIcons.Avalonia" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+</Project>

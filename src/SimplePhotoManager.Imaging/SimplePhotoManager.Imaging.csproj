@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SimplePhotoManager.SharedKernel/SimplePhotoManager.SharedKernel.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Library/SimplePhotoManager.Modules.Library.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Editing/SimplePhotoManager.Modules.Editing.csproj" />
+    <ProjectReference Include="../SimplePhotoManager.Modules.Export/SimplePhotoManager.Modules.Export.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" />
+    <PackageReference Include="MetadataExtractor" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+</Project>

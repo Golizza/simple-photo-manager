@@ -1,0 +1,1561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Shell: main window, tabs and memory card notice. -->
+  <data name="Shell_WindowTitle" xml:space="preserve">
+    <value>Simple Photo Manager</value>
+  </data>
+  <data name="Shell_TabImport" xml:space="preserve">
+    <value>Nhập</value>
+  </data>
+  <data name="Shell_TabImportTip" xml:space="preserve">
+    <value>Nhập ảnh từ thẻ nhớ hoặc folder</value>
+  </data>
+  <data name="Shell_TabViewing" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+  <data name="Shell_TabViewingTip" xml:space="preserve">
+    <value>Xem ảnh theo folder</value>
+  </data>
+  <data name="Shell_CardImport" xml:space="preserve">
+    <value>Nhập</value>
+  </data>
+  <data name="Shell_ImportCardHint" xml:space="preserve">
+    <value>Mở màn hình Nhập với thẻ này</value>
+  </data>
+  <data name="Shell_ImportCardBusy" xml:space="preserve">
+    <value>Đang nhập, chờ xong rồi mới đổi nguồn</value>
+  </data>
+  <data name="Shell_EjectCard" xml:space="preserve">
+    <value>Tháo thẻ</value>
+  </data>
+  <data name="Shell_EjectCardHint" xml:space="preserve">
+    <value>Tháo thẻ an toàn để rút ra</value>
+  </data>
+  <data name="Shell_EjectFailed" xml:space="preserve">
+    <value>Không tháo được {0}: đóng các chương trình đang mở file trên thẻ rồi thử lại</value>
+  </data>
+  <data name="Shell_CardNoticeOne" xml:space="preserve">
+    <value>Đã cắm thẻ nhớ {0}</value>
+    <comment>{0}: card name, for example "NIKON (E:)".</comment>
+  </data>
+  <data name="Shell_CardNoticeMany" xml:space="preserve">
+    <value>Đã cắm {0} thẻ nhớ: {1}</value>
+    <comment>{0}: number of cards; {1}: card names separated by commas.</comment>
+  </data>
+  <data name="Shell_EditingPlaceholder" xml:space="preserve">
+    <value>Màn hình Chỉnh chưa có.</value>
+  </data>
+  <data name="Shell_SettingsPlaceholder" xml:space="preserve">
+    <value>Màn hình Cài đặt chưa có.</value>
+  </data>
+
+  <!-- Dialogs shown inside the window. -->
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Huỷ</value>
+  </data>
+
+  <!-- Import screen. -->
+  <data name="Import_SourceLabel" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Chọn folder…</value>
+  </data>
+  <data name="Import_TargetLabel" xml:space="preserve">
+    <value>Folder đích</value>
+  </data>
+  <data name="Import_ChangeTarget" xml:space="preserve">
+    <value>Đổi…</value>
+  </data>
+  <data name="Import_TemplateLabel" xml:space="preserve">
+    <value>Mẫu folder</value>
+  </data>
+  <data name="Import_EditTemplate" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="Import_EventLabel" xml:space="preserve">
+    <value>Sự kiện</value>
+  </data>
+  <data name="Import_PathPreviewLabel" xml:space="preserve">
+    <value>Ảnh sẽ nằm ở</value>
+  </data>
+  <data name="Import_SelectAllNew" xml:space="preserve">
+    <value>Chọn hết ảnh mới</value>
+  </data>
+  <data name="Import_SelectNone" xml:space="preserve">
+    <value>Bỏ chọn hết</value>
+  </data>
+  <data name="Import_Cancel" xml:space="preserve">
+    <value>Huỷ</value>
+  </data>
+  <data name="Import_CancelNote" xml:space="preserve">
+    <value>Huỷ hoặc rút thẻ: ảnh đã xong được giữ lại, file dở bị xoá.</value>
+  </data>
+  <data name="Import_CountImported" xml:space="preserve">
+    <value>đã nhập</value>
+  </data>
+  <data name="Import_CountAlreadyThere" xml:space="preserve">
+    <value>đã có</value>
+  </data>
+  <data name="Import_CountFailed" xml:space="preserve">
+    <value>lỗi</value>
+  </data>
+  <data name="Import_CountUnsupported" xml:space="preserve">
+    <value>không hỗ trợ</value>
+  </data>
+  <data name="Import_CountNote" xml:space="preserve">
+    <value>Tính theo file: cặp RAW+JPEG là 2 file.</value>
+  </data>
+  <data name="Import_OpenImportedFolder" xml:space="preserve">
+    <value>Mở folder vừa nhập</value>
+  </data>
+  <data name="Import_BackToList" xml:space="preserve">
+    <value>Về danh sách ảnh</value>
+  </data>
+  <data name="Import_DayCheckTip" xml:space="preserve">
+    <value>Chọn hoặc bỏ chọn cả ngày</value>
+  </data>
+  <data name="Import_CellCheckTip" xml:space="preserve">
+    <value>Chọn hoặc bỏ chọn ảnh này</value>
+  </data>
+  <data name="Import_AlreadyImportedTag" xml:space="preserve">
+    <value>Đã nhập</value>
+  </data>
+  <data name="Import_NoSourceReason" xml:space="preserve">
+    <value>Chưa có thẻ hay folder nguồn</value>
+  </data>
+  <data name="Import_ScanningReason" xml:space="preserve">
+    <value>Đang đọc danh sách ảnh</value>
+  </data>
+  <data name="Import_ImportingReason" xml:space="preserve">
+    <value>Đang nhập</value>
+  </data>
+  <data name="Import_NoTargetReason" xml:space="preserve">
+    <value>Chưa chọn folder đích</value>
+  </data>
+  <data name="Import_TargetOnCardReason" xml:space="preserve">
+    <value>Folder đích đang nằm trên thẻ nhớ</value>
+  </data>
+  <data name="Import_NothingSelectedReason" xml:space="preserve">
+    <value>Chưa chọn ảnh nào</value>
+  </data>
+  <data name="Import_NoFilesReason" xml:space="preserve">
+    <value>Chưa có ảnh nào</value>
+  </data>
+  <data name="Import_CancellingReason" xml:space="preserve">
+    <value>Đang huỷ, chờ file đang chép dừng lại</value>
+  </data>
+  <data name="Import_Verified" xml:space="preserve">
+    <value>Mọi ảnh trên thẻ đã được sao chép và kiểm tra</value>
+  </data>
+  <data name="Import_NoSourceLabel" xml:space="preserve">
+    <value>Chưa chọn nguồn</value>
+  </data>
+  <data name="Import_CardRemoved" xml:space="preserve">
+    <value>Thẻ đã được rút. Cắm lại thẻ hoặc chọn nguồn khác.</value>
+  </data>
+  <data name="Import_ButtonText" xml:space="preserve">
+    <value>Nhập {0} ảnh</value>
+    <comment>{0}: number of ticked files.</comment>
+  </data>
+  <data name="Import_ImportHint" xml:space="preserve">
+    <value>Chép các ảnh đã chọn vào folder đích</value>
+  </data>
+  <data name="Import_PickSourceHint" xml:space="preserve">
+    <value>Chọn folder khác làm nguồn</value>
+  </data>
+  <data name="Import_PickTargetHint" xml:space="preserve">
+    <value>Đổi folder đích</value>
+  </data>
+  <data name="Import_TemplateHint" xml:space="preserve">
+    <value>Mẫu folder để xếp ảnh</value>
+  </data>
+  <data name="Import_EditTemplateHint" xml:space="preserve">
+    <value>Sửa mẫu đang dùng hoặc tạo mẫu mới</value>
+  </data>
+  <data name="Import_SelectAllNewHint" xml:space="preserve">
+    <value>Chọn mọi ảnh chưa nhập</value>
+  </data>
+  <data name="Import_SelectNoneHint" xml:space="preserve">
+    <value>Bỏ chọn mọi ảnh</value>
+  </data>
+  <data name="Import_UseCardHint" xml:space="preserve">
+    <value>Dùng thẻ này làm nguồn</value>
+  </data>
+  <data name="Import_CancelHint" xml:space="preserve">
+    <value>Dừng nhập; file đã xong được giữ lại, file dở bị xoá</value>
+  </data>
+  <data name="Import_CardLabel" xml:space="preserve">
+    <value>Thẻ nhớ {0}</value>
+    <comment>{0}: card name, for example "NIKON (E:)".</comment>
+  </data>
+  <data name="Import_SelectionSummary" xml:space="preserve">
+    <value>{0} ảnh · đang chọn {1}</value>
+    <comment>{0}: number of files; {1}: number of ticked files.</comment>
+  </data>
+  <data name="Import_DayCount" xml:space="preserve">
+    <value>{0} ảnh</value>
+    <comment>{0}: number of files of the day.</comment>
+  </data>
+  <data name="Import_EmptyNoSource" xml:space="preserve">
+    <value>Cắm thẻ nhớ, hoặc chọn một folder ở khung bên trái.</value>
+  </data>
+  <data name="Import_EmptyScanning" xml:space="preserve">
+    <value>Đang đọc danh sách ảnh…</value>
+  </data>
+  <data name="Import_EmptyNoFiles" xml:space="preserve">
+    <value>Không có ảnh nào để nhập trong nguồn này.</value>
+  </data>
+  <data name="Import_EventMissing" xml:space="preserve">
+    <value>Mẫu đang dùng không có ô {0}</value>
+    <comment>{0}: the event field code of the template, which is never translated.</comment>
+  </data>
+  <data name="Import_EventExample" xml:space="preserve">
+    <value>Ví dụ: Da Lat</value>
+  </data>
+  <data name="Import_UnsupportedSummary" xml:space="preserve">
+    <value>{0} file không hỗ trợ, sẽ không nhập: {1}</value>
+    <comment>{0}: number of files; {1}: file names separated by commas.</comment>
+  </data>
+  <data name="Import_ThumbnailCorrupt" xml:space="preserve">
+    <value>Không đọc được file</value>
+  </data>
+  <data name="Import_ThumbnailNotViewable" xml:space="preserve">
+    <value>Chưa xem được {0}</value>
+    <comment>{0}: kind of the file, for example "RAW".</comment>
+  </data>
+  <data name="Import_KindVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Import_KindOtherImage" xml:space="preserve">
+    <value>Ảnh khác</value>
+  </data>
+  <data name="Import_KindUnsupported" xml:space="preserve">
+    <value>Không hỗ trợ</value>
+  </data>
+  <data name="Import_ProgressTitle" xml:space="preserve">
+    <value>Đang nhập {0} file</value>
+    <comment>{0}: number of files being copied.</comment>
+  </data>
+  <data name="Import_ProgressCancelling" xml:space="preserve">
+    <value>Đang huỷ…</value>
+  </data>
+  <data name="Import_ProgressText" xml:space="preserve">
+    <value>{0} / {1} file · mỗi file chép xong được so lại với bản gốc</value>
+    <comment>{0}: finished files; {1}: total files.</comment>
+  </data>
+  <data name="Import_Cancelled" xml:space="preserve">
+    <value>Đã huỷ nhập.</value>
+  </data>
+  <data name="Import_Failed" xml:space="preserve">
+    <value>Không nhập được: {0}</value>
+    <comment>{0}: error message.</comment>
+  </data>
+  <data name="Import_ReadSourceFailed" xml:space="preserve">
+    <value>Không đọc được nguồn: {0}</value>
+    <comment>{0}: error message.</comment>
+  </data>
+  <data name="Import_SaveSettingsFailed" xml:space="preserve">
+    <value>Không lưu được cài đặt: {0}</value>
+    <comment>{0}: error message.</comment>
+  </data>
+  <data name="Import_NotEnoughSpace" xml:space="preserve">
+    <value>Thiếu chỗ: cần thêm {0} GB</value>
+    <comment>{0}: missing gigabytes with one decimal, for example "2,4".</comment>
+  </data>
+  <data name="Import_NotEnoughSpaceNote" xml:space="preserve">
+    <value>Ổ đích cần còn trống bằng tổng dung lượng ảnh cộng 1 GB dự phòng. Chưa chép file nào.</value>
+  </data>
+  <data name="Import_ResultStopped" xml:space="preserve">
+    <value>Đã dừng giữa chừng</value>
+  </data>
+  <data name="Import_ResultWithErrors" xml:space="preserve">
+    <value>Đã nhập, có file lỗi</value>
+  </data>
+  <data name="Import_ResultDone" xml:space="preserve">
+    <value>Đã nhập xong</value>
+  </data>
+  <data name="Import_IssuesTitle" xml:space="preserve">
+    <value>Chưa phải mọi ảnh trên thẻ đều đã được sao chép. Đừng format thẻ.</value>
+  </data>
+  <data name="Import_IssueFailed" xml:space="preserve">
+    <value>{0}: không chép được hoặc bản chép không khớp{1}</value>
+    <comment>{0}: file name; {1}: empty, or the error in brackets with a leading space.</comment>
+  </data>
+  <data name="Import_IssueUnsupported" xml:space="preserve">
+    <value>{0}: loại file không hỗ trợ</value>
+    <comment>{0}: file name.</comment>
+  </data>
+  <data name="Import_IssueNotSelected" xml:space="preserve">
+    <value>{0} file bị bỏ chọn: {1}</value>
+    <comment>{0}: number of files; {1}: the first file names.</comment>
+  </data>
+  <data name="Import_IssueCancelled" xml:space="preserve">
+    <value>{0} file chưa kịp nhập vì đã huỷ: {1}</value>
+    <comment>{0}: number of files; {1}: the first file names.</comment>
+  </data>
+
+  <!-- Template editor. -->
+  <data name="Template_Title" xml:space="preserve">
+    <value>Sửa mẫu folder</value>
+  </data>
+  <data name="Template_Cancel" xml:space="preserve">
+    <value>Huỷ</value>
+  </data>
+  <data name="Template_CancelTip" xml:space="preserve">
+    <value>Đóng, không lưu thay đổi</value>
+  </data>
+  <data name="Template_SaveAsNew" xml:space="preserve">
+    <value>Lưu thành mẫu mới</value>
+  </data>
+  <data name="Template_Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Template_RemoveLevel" xml:space="preserve">
+    <value>Bỏ cấp</value>
+  </data>
+  <data name="Template_MoveLeftTip" xml:space="preserve">
+    <value>Đổi chỗ sang trái</value>
+  </data>
+  <data name="Template_MoveRightTip" xml:space="preserve">
+    <value>Đổi chỗ sang phải</value>
+  </data>
+  <data name="Template_RemoveTokenTip" xml:space="preserve">
+    <value>Bỏ ô này</value>
+  </data>
+  <data name="Template_AddToken" xml:space="preserve">
+    <value>+ Thêm ô</value>
+  </data>
+  <data name="Template_AddTokenTip" xml:space="preserve">
+    <value>Thêm ô hoặc chữ vào cuối cấp này</value>
+  </data>
+  <data name="Template_FreeTextPlaceholder" xml:space="preserve">
+    <value>Chữ tự gõ</value>
+  </data>
+  <data name="Template_AddText" xml:space="preserve">
+    <value>Thêm chữ</value>
+  </data>
+  <data name="Template_AddLevel" xml:space="preserve">
+    <value>+ Thêm cấp</value>
+  </data>
+  <data name="Template_EventLabel" xml:space="preserve">
+    <value>Sự kiện (để trống thì bỏ phần đó)</value>
+  </data>
+  <data name="Template_EventExample" xml:space="preserve">
+    <value>Ví dụ: Da Lat</value>
+  </data>
+  <data name="Template_MaxLevelsReason" xml:space="preserve">
+    <value>Tối đa {0} cấp</value>
+    <comment>{0}: maximum number of levels.</comment>
+  </data>
+  <data name="Template_MaxSavedReason" xml:space="preserve">
+    <value>Đã đủ {0} mẫu</value>
+    <comment>{0}: maximum number of saved templates.</comment>
+  </data>
+  <data name="Template_EmptyReason" xml:space="preserve">
+    <value>Mẫu chưa có ô nào</value>
+  </data>
+  <data name="Template_LastLevelReason" xml:space="preserve">
+    <value>Phải còn ít nhất 1 cấp</value>
+  </data>
+  <data name="Template_TextChoice" xml:space="preserve">
+    <value>chữ "{0}"</value>
+    <comment>{0}: a piece of text offered in the "add field" panel, for example "-".</comment>
+  </data>
+  <data name="Template_Space" xml:space="preserve">
+    <value>dấu cách</value>
+  </data>
+  <data name="Template_LevelTitle" xml:space="preserve">
+    <value>Cấp {0}</value>
+    <comment>{0}: position of the level, starting at 1.</comment>
+  </data>
+  <data name="Template_RemoveLevelHint" xml:space="preserve">
+    <value>Bỏ cấp này</value>
+  </data>
+  <data name="Template_AddLevelHint" xml:space="preserve">
+    <value>Thêm một cấp folder</value>
+  </data>
+  <data name="Template_SaveHint" xml:space="preserve">
+    <value>Lưu đè lên mẫu đang dùng</value>
+  </data>
+  <data name="Template_SaveAsNewHint" xml:space="preserve">
+    <value>Giữ mẫu đang dùng, lưu mẫu này thành mẫu mới</value>
+  </data>
+  <data name="Template_ExamplesTitle" xml:space="preserve">
+    <value>Đường dẫn thật của {0} ảnh đầu tiên</value>
+    <comment>{0}: number of example paths.</comment>
+  </data>
+  <data name="Template_ExamplesTitleWithEvent" xml:space="preserve">
+    <value>Đường dẫn thật của {0} ảnh đầu tiên, sự kiện: {1}</value>
+    <comment>{0}: number of example paths; {1}: event name, or Template_EventEmpty.</comment>
+  </data>
+  <data name="Template_NoExamples" xml:space="preserve">
+    <value>Nguồn chưa có ảnh nào để làm ví dụ</value>
+  </data>
+  <data name="Template_NoExamplesWithEvent" xml:space="preserve">
+    <value>Nguồn chưa có ảnh nào để làm ví dụ, sự kiện: {0}</value>
+    <comment>{0}: event name, or Template_EventEmpty.</comment>
+  </data>
+  <data name="Template_EventEmpty" xml:space="preserve">
+    <value>để trống</value>
+  </data>
+  <data name="Template_SaveFailed" xml:space="preserve">
+    <value>Không lưu được mẫu: {0}</value>
+    <comment>{0}: error message.</comment>
+  </data>
+  <data name="Template_TypeTextFirst" xml:space="preserve">
+    <value>Gõ chữ trước</value>
+  </data>
+  <data name="Template_TextTooLong" xml:space="preserve">
+    <value>Tối đa {0} ký tự</value>
+    <comment>{0}: maximum number of characters.</comment>
+  </data>
+  <data name="Template_TextForbidden" xml:space="preserve">
+    <value>Chữ không được có \ / : * ? " &lt; &gt; | { }</value>
+    <comment>Shown as is; never used with string.Format.</comment>
+  </data>
+  <data name="Template_AddTextHint" xml:space="preserve">
+    <value>Thêm chữ này vào cấp</value>
+  </data>
+
+  <!-- Viewing screen. -->
+  <data name="Viewing_TreeToggle" xml:space="preserve">
+    <value>Cây folder</value>
+  </data>
+  <data name="Viewing_TreeToggleTip" xml:space="preserve">
+    <value>Ẩn hoặc hiện cây folder</value>
+  </data>
+  <data name="Viewing_SortTip" xml:space="preserve">
+    <value>Thứ tự ảnh trong lưới</value>
+  </data>
+  <data name="Viewing_SortTakenAt" xml:space="preserve">
+    <value>Giờ chụp</value>
+  </data>
+  <data name="Viewing_SortName" xml:space="preserve">
+    <value>Tên file</value>
+  </data>
+  <data name="Viewing_SortAscendingTip" xml:space="preserve">
+    <value>Đang xếp tăng dần. Bấm để xếp giảm dần</value>
+  </data>
+  <data name="Viewing_SortDescendingTip" xml:space="preserve">
+    <value>Đang xếp giảm dần. Bấm để xếp tăng dần</value>
+  </data>
+  <data name="Viewing_OpenInExplorer" xml:space="preserve">
+    <value>Mở trong File Explorer</value>
+  </data>
+  <data name="Viewing_OpenInExplorerFailed" xml:space="preserve">
+    <value>Không mở được File Explorer</value>
+  </data>
+  <data name="Viewing_SizeTip" xml:space="preserve">
+    <value>Cỡ ảnh nhỏ: 120, 200 hoặc 320 px</value>
+  </data>
+  <data name="Viewing_SizeSmall" xml:space="preserve">
+    <value>Nhỏ</value>
+  </data>
+  <data name="Viewing_SizeMedium" xml:space="preserve">
+    <value>Vừa</value>
+  </data>
+  <data name="Viewing_SizeLarge" xml:space="preserve">
+    <value>Lớn</value>
+  </data>
+  <data name="Viewing_BackToGrid" xml:space="preserve">
+    <value>Lưới</value>
+  </data>
+  <data name="Viewing_BackToGridTip" xml:space="preserve">
+    <value>Về lưới (Esc)</value>
+  </data>
+  <data name="Viewing_Fit" xml:space="preserve">
+    <value>Vừa / 100%</value>
+  </data>
+  <data name="Viewing_FullScreen" xml:space="preserve">
+    <value>Toàn màn hình</value>
+  </data>
+  <data name="Viewing_FullScreenTip" xml:space="preserve">
+    <value>Toàn màn hình (F)</value>
+  </data>
+  <data name="Viewing_Edit" xml:space="preserve">
+    <value>Chỉnh</value>
+  </data>
+  <data name="Viewing_EditTip" xml:space="preserve">
+    <value>Sang màn hình Chỉnh (E)</value>
+  </data>
+  <data name="Viewing_ExitFullScreen" xml:space="preserve">
+    <value>Thoát toàn màn hình</value>
+  </data>
+  <data name="Viewing_ExitFullScreenTip" xml:space="preserve">
+    <value>Thoát toàn màn hình (Esc)</value>
+  </data>
+  <data name="Viewing_ZoomPercent" xml:space="preserve">
+    <value>{0}%</value>
+    <comment>{0}: zoom level in percent, rounded.</comment>
+  </data>
+  <data name="Viewing_ZoomInHint" xml:space="preserve">
+    <value>Phóng to (lăn chuột)</value>
+  </data>
+  <data name="Viewing_ZoomOutHint" xml:space="preserve">
+    <value>Thu nhỏ (lăn chuột)</value>
+  </data>
+  <data name="Viewing_FitHint" xml:space="preserve">
+    <value>Đổi giữa vừa màn hình và 100% (Z)</value>
+  </data>
+  <data name="Viewing_NoZoomHint" xml:space="preserve">
+    <value>Không có ảnh để phóng</value>
+  </data>
+  <data name="Viewing_PreviousHint" xml:space="preserve">
+    <value>Ảnh trước (←)</value>
+  </data>
+  <data name="Viewing_FirstPhotoReason" xml:space="preserve">
+    <value>Đang ở ảnh đầu</value>
+  </data>
+  <data name="Viewing_NextHint" xml:space="preserve">
+    <value>Ảnh sau (→)</value>
+  </data>
+  <data name="Viewing_LastPhotoReason" xml:space="preserve">
+    <value>Đang ở ảnh cuối</value>
+  </data>
+  <data name="Viewing_NoFolder" xml:space="preserve">
+    <value>Chưa mở folder nào</value>
+  </data>
+  <data name="Viewing_Summary" xml:space="preserve">
+    <value>{0} ảnh</value>
+    <comment>{0}: number of photos, already formatted, for example "1.234".</comment>
+  </data>
+  <data name="Viewing_EmptyNoFolder" xml:space="preserve">
+    <value>Chọn một folder ở cây bên trái.</value>
+  </data>
+  <data name="Viewing_EmptyLoading" xml:space="preserve">
+    <value>Đang đọc danh sách ảnh…</value>
+  </data>
+  <data name="Viewing_EmptyError" xml:space="preserve">
+    <value>Không đọc được folder này.</value>
+  </data>
+  <data name="Viewing_EmptyNoPhotos" xml:space="preserve">
+    <value>Folder này không có ảnh nào xem được.</value>
+  </data>
+  <data name="Viewing_NoEmbeddedPreview" xml:space="preserve">
+    <value>RAW này không có ảnh xem trước</value>
+  </data>
+  <data name="Viewing_RawNotSupported" xml:space="preserve">
+    <value>Chưa xem được file RAW</value>
+  </data>
+  <data name="Viewing_HeicNotSupported" xml:space="preserve">
+    <value>Chưa xem được file HEIC</value>
+  </data>
+  <data name="Viewing_KindNotSupported" xml:space="preserve">
+    <value>Chưa xem được loại file này</value>
+  </data>
+  <data name="Viewing_Corrupt" xml:space="preserve">
+    <value>Không đọc được file</value>
+  </data>
+  <data name="Viewing_SingleCorrupt" xml:space="preserve">
+    <value>Không đọc được file này. File có thể bị hỏng.</value>
+  </data>
+  <data name="Viewing_DriveName" xml:space="preserve">
+    <value>Ổ {0}</value>
+    <comment>{0}: drive, for example "C:".</comment>
+  </data>
+  <data name="Viewing_DriveLabeled" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0}: name of the drive, for example "Windows"; {1}: drive, for example "C:".</comment>
+  </data>
+  <data name="Viewing_FolderLoading" xml:space="preserve">
+    <value>Đang đọc…</value>
+  </data>
+  <data name="Viewing_OnCardReason" xml:space="preserve">
+    <value>Ảnh đang ở trên thẻ, hãy nhập vào máy trước</value>
+  </data>
+  <data name="Viewing_Info" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="Viewing_InfoTip" xml:space="preserve">
+    <value>Hiện hoặc ẩn bảng thông tin (I)</value>
+  </data>
+  <data name="Viewing_InfoFileName" xml:space="preserve">
+    <value>Tên file</value>
+  </data>
+  <data name="Viewing_InfoFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Viewing_InfoFileSize" xml:space="preserve">
+    <value>Dung lượng</value>
+  </data>
+  <data name="Viewing_InfoDimensions" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="Viewing_InfoTakenAt" xml:space="preserve">
+    <value>Giờ chụp</value>
+  </data>
+  <data name="Viewing_InfoCamera" xml:space="preserve">
+    <value>Máy</value>
+  </data>
+  <data name="Viewing_InfoLens" xml:space="preserve">
+    <value>Ống kính</value>
+  </data>
+  <data name="Viewing_InfoFocalLength" xml:space="preserve">
+    <value>Tiêu cự</value>
+  </data>
+  <data name="Viewing_InfoAperture" xml:space="preserve">
+    <value>Khẩu độ</value>
+  </data>
+  <data name="Viewing_InfoExposure" xml:space="preserve">
+    <value>Tốc độ</value>
+  </data>
+  <data name="Viewing_InfoIso" xml:space="preserve">
+    <value>ISO</value>
+  </data>
+  <data name="Viewing_InfoMegabytes" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>{0}: file size in megabytes, one decimal.</comment>
+  </data>
+  <data name="Viewing_InfoKilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+    <comment>{0}: file size in kilobytes, rounded up.</comment>
+  </data>
+  <data name="Viewing_InfoDimensionsValue" xml:space="preserve">
+    <value>{0} × {1} px</value>
+    <comment>{0}: width in pixels; {1}: height in pixels.</comment>
+  </data>
+  <data name="Viewing_InfoFocalLengthValue" xml:space="preserve">
+    <value>{0} mm</value>
+    <comment>{0}: focal length in millimetres.</comment>
+  </data>
+  <data name="Viewing_InfoApertureValue" xml:space="preserve">
+    <value>f/{0}</value>
+    <comment>{0}: f-number, for example 2.8.</comment>
+  </data>
+  <data name="Viewing_InfoExposureFraction" xml:space="preserve">
+    <value>1/{0} giây</value>
+    <comment>{0}: denominator of an exposure shorter than one second, for example 250.</comment>
+  </data>
+  <data name="Viewing_InfoExposureSeconds" xml:space="preserve">
+    <value>{0} giây</value>
+    <comment>{0}: exposure of one second or more.</comment>
+  </data>
+  <data name="Viewing_Pick" xml:space="preserve">
+    <value>☆ Chọn</value>
+  </data>
+  <data name="Viewing_Picked" xml:space="preserve">
+    <value>★ Đã chọn</value>
+  </data>
+  <data name="Viewing_PickTip" xml:space="preserve">
+    <value>Đánh dấu Chọn (P)</value>
+  </data>
+  <data name="Viewing_PickButton" xml:space="preserve">
+    <value>Chọn</value>
+  </data>
+  <data name="Viewing_PickedButton" xml:space="preserve">
+    <value>Đã chọn</value>
+  </data>
+  <data name="Viewing_Position" xml:space="preserve">
+    <value>{0} / {1}</value>
+    <comment>{0}: number of the photo shown alone; {1}: count of photos in the folder.</comment>
+  </data>
+  <data name="Viewing_FolderHeader" xml:space="preserve">
+    <value>THƯ MỤC</value>
+  </data>
+  <data name="Viewing_InfoExif" xml:space="preserve">
+    <value>EXIF</value>
+  </data>
+  <data name="Viewing_UnpickTip" xml:space="preserve">
+    <value>Bỏ dấu Chọn (P)</value>
+  </data>
+  <data name="Viewing_PickReadOnlyReason" xml:space="preserve">
+    <value>Folder này chỉ đọc, không lưu được dấu Chọn</value>
+  </data>
+  <data name="Viewing_PickFailed" xml:space="preserve">
+    <value>Không lưu được dấu Chọn</value>
+  </data>
+  <data name="Viewing_PickedOnly" xml:space="preserve">
+    <value>Đã chọn</value>
+  </data>
+  <data name="Viewing_PickedOnlyTip" xml:space="preserve">
+    <value>Chỉ hiện ảnh đã đánh dấu Chọn</value>
+  </data>
+  <data name="Viewing_EmptyNoPicked" xml:space="preserve">
+    <value>Folder này chưa có ảnh nào được đánh dấu Chọn.</value>
+  </data>
+  <data name="Viewing_Delete" xml:space="preserve">
+    <value>Xoá</value>
+  </data>
+  <data name="Viewing_DeleteTip" xml:space="preserve">
+    <value>Chuyển ảnh vào Recycle Bin (Delete)</value>
+  </data>
+  <data name="Viewing_NoRecycleBinReason" xml:space="preserve">
+    <value>Ổ này không có Recycle Bin</value>
+  </data>
+  <data name="Viewing_DeleteTitle" xml:space="preserve">
+    <value>Xoá ảnh?</value>
+  </data>
+  <data name="Viewing_DeleteMessage" xml:space="preserve">
+    <value>Chuyển "{0}" vào Recycle Bin? Bạn có thể khôi phục lại từ Recycle Bin.</value>
+    <comment>{0}: file name.</comment>
+  </data>
+  <data name="Viewing_DeletePairMessage" xml:space="preserve">
+    <value>Chuyển cả 2 file "{0}" và "{1}" vào Recycle Bin? Bạn có thể khôi phục lại từ Recycle Bin.</value>
+    <comment>{0}: file name of the JPEG; {1}: file name of the paired RAW.</comment>
+  </data>
+  <data name="Viewing_DeleteConfirm" xml:space="preserve">
+    <value>Chuyển vào Recycle Bin</value>
+  </data>
+  <data name="Viewing_DeleteFailed" xml:space="preserve">
+    <value>Không chuyển được vào Recycle Bin. File chưa chuyển vẫn ở chỗ cũ.</value>
+  </data>
+  <data name="Shell_TabEditing" xml:space="preserve">
+    <value>Chỉnh</value>
+  </data>
+  <data name="Shell_TabEditingTip" xml:space="preserve">
+    <value>Chỉnh ảnh đang xem</value>
+  </data>
+  <data name="Shell_TabEditingNoPhoto" xml:space="preserve">
+    <value>Chưa chọn ảnh nào. Mở một ảnh ở màn hình Xem trước</value>
+  </data>
+  <data name="Editing_Exposure" xml:space="preserve">
+    <value>Phơi sáng</value>
+  </data>
+  <data name="Editing_Contrast" xml:space="preserve">
+    <value>Tương phản</value>
+  </data>
+  <data name="Editing_Highlights" xml:space="preserve">
+    <value>Vùng sáng</value>
+  </data>
+  <data name="Editing_Shadows" xml:space="preserve">
+    <value>Vùng tối</value>
+  </data>
+  <data name="Editing_Warmth" xml:space="preserve">
+    <value>Lạnh / Ấm</value>
+  </data>
+  <data name="Editing_Tint" xml:space="preserve">
+    <value>Xanh lá / Hồng</value>
+  </data>
+  <data name="Editing_Saturation" xml:space="preserve">
+    <value>Bão hoà</value>
+  </data>
+  <data name="Editing_Fade" xml:space="preserve">
+    <value>Phai màu</value>
+  </data>
+  <data name="Editing_Vignette" xml:space="preserve">
+    <value>Tối góc</value>
+  </data>
+  <data name="Editing_Grain" xml:space="preserve">
+    <value>Hạt</value>
+  </data>
+  <data name="Editing_SliderHint" xml:space="preserve">
+    <value>Double-click để về mặc định</value>
+  </data>
+  <data name="Editing_SliderInputHint" xml:space="preserve">
+    <value>Gõ số rồi Enter, hoặc bấm + / −</value>
+  </data>
+  <data name="Editing_SliderResetTip" xml:space="preserve">
+    <value>Về mặc định</value>
+  </data>
+  <data name="Editing_SliderAtDefault" xml:space="preserve">
+    <value>Đang ở mặc định</value>
+  </data>
+  <data name="Editing_StrengthResetTip" xml:space="preserve">
+    <value>Về 100%</value>
+  </data>
+  <data name="Editing_StrengthAtFull" xml:space="preserve">
+    <value>Đang ở 100%</value>
+  </data>
+  <data name="Editing_BackToViewing" xml:space="preserve">
+    <value>← Xem</value>
+  </data>
+  <data name="Editing_BackToViewingTip" xml:space="preserve">
+    <value>Về màn hình Xem (Esc)</value>
+  </data>
+  <data name="Editing_PhotoTitle" xml:space="preserve">
+    <value>{0} · {1}/{2}</value>
+    <comment>{0}: file name; {1}: place of the photo among the photos that can be edited; {2}: number of those photos.</comment>
+  </data>
+  <data name="Editing_PreviousHint" xml:space="preserve">
+    <value>Ảnh trước (←)</value>
+  </data>
+  <data name="Editing_NextHint" xml:space="preserve">
+    <value>Ảnh sau (→)</value>
+  </data>
+  <data name="Editing_FirstPhotoReason" xml:space="preserve">
+    <value>Đang ở ảnh đầu</value>
+  </data>
+  <data name="Editing_LastPhotoReason" xml:space="preserve">
+    <value>Đang ở ảnh cuối</value>
+  </data>
+  <data name="Editing_Undo" xml:space="preserve">
+    <value>↶ Hoàn tác</value>
+  </data>
+  <data name="Editing_UndoHint" xml:space="preserve">
+    <value>Hoàn tác (Ctrl+Z)</value>
+  </data>
+  <data name="Editing_NothingToUndo" xml:space="preserve">
+    <value>Chưa có gì để hoàn tác</value>
+  </data>
+  <data name="Editing_Redo" xml:space="preserve">
+    <value>↷ Làm lại</value>
+  </data>
+  <data name="Editing_RedoHint" xml:space="preserve">
+    <value>Làm lại (Ctrl+Y)</value>
+  </data>
+  <data name="Editing_NothingToRedo" xml:space="preserve">
+    <value>Không có gì để làm lại</value>
+  </data>
+  <data name="Editing_Original" xml:space="preserve">
+    <value>Ảnh gốc</value>
+  </data>
+  <data name="Editing_OriginalHint" xml:space="preserve">
+    <value>Giữ chuột, hoặc giữ phím \, để xem ảnh gốc</value>
+  </data>
+  <data name="Editing_NotEditedReason" xml:space="preserve">
+    <value>Ảnh chưa chỉnh gì</value>
+  </data>
+  <data name="Editing_Reset" xml:space="preserve">
+    <value>Về ảnh gốc</value>
+  </data>
+  <data name="Editing_ResetHint" xml:space="preserve">
+    <value>Đưa mọi thanh về mặc định</value>
+  </data>
+  <data name="Editing_AutoSave" xml:space="preserve">
+    <value>Tự lưu</value>
+  </data>
+  <data name="Editing_AutoSaveTip" xml:space="preserve">
+    <value>Bản chỉnh tự lưu cạnh ảnh; ảnh gốc không bị sửa</value>
+  </data>
+  <data name="Editing_OnlyJpegReason" xml:space="preserve">
+    <value>Chỉ chỉnh được JPEG</value>
+  </data>
+  <data name="Editing_OnCardReason" xml:space="preserve">
+    <value>Ảnh đang ở trên thẻ, hãy nhập vào máy trước</value>
+  </data>
+  <data name="Editing_ReadOnlyReason" xml:space="preserve">
+    <value>Folder chỉ đọc, không lưu được bản chỉnh</value>
+  </data>
+  <data name="Editing_SaveFailed" xml:space="preserve">
+    <value>Không lưu được bản chỉnh</value>
+  </data>
+  <data name="Editing_SaveRetrying" xml:space="preserve">
+    <value>Chưa lưu được — mất kết nối, đang thử lại</value>
+  </data>
+  <data name="Editing_UnsavedOnExitTitle" xml:space="preserve">
+    <value>Còn bản chỉnh chưa lưu</value>
+  </data>
+  <data name="Editing_UnsavedOnExitMessage" xml:space="preserve">
+    <value>Còn {0} ảnh chưa lưu được bản chỉnh do mất kết nối. Thoát bây giờ sẽ mất các thay đổi đó.</value>
+  </data>
+  <data name="Editing_UnsavedOnExitConfirm" xml:space="preserve">
+    <value>Vẫn thoát</value>
+  </data>
+  <data name="Export_NetworkHint" xml:space="preserve">
+    <value>Có thể do mất kết nối mạng.</value>
+  </data>
+  <data name="Viewing_NetworkReadFailed" xml:space="preserve">
+    <value>Không đọc được ảnh qua mạng. Kiểm tra kết nối rồi mở lại.</value>
+  </data>
+  <data name="Editing_CannotOpen" xml:space="preserve">
+    <value>Không mở được ảnh này. File có thể bị hỏng.</value>
+  </data>
+  <data name="Editing_NoPhoto" xml:space="preserve">
+    <value>Chưa chọn ảnh nào. Mở một ảnh ở màn hình Xem rồi bấm Chỉnh.</value>
+  </data>
+  <data name="Editing_Crop" xml:space="preserve">
+    <value>Cắt, xoay</value>
+  </data>
+  <data name="Editing_CropHint" xml:space="preserve">
+    <value>Cắt khung, đổi tỉ lệ, xoay 90° và chỉnh nghiêng</value>
+  </data>
+  <data name="Editing_CropTitle" xml:space="preserve">
+    <value>Cắt và xoay</value>
+  </data>
+  <data name="Editing_AspectFree" xml:space="preserve">
+    <value>Tự do</value>
+  </data>
+  <data name="Editing_AspectOriginal" xml:space="preserve">
+    <value>Tỉ lệ gốc</value>
+  </data>
+  <data name="Editing_AspectSquare" xml:space="preserve">
+    <value>1:1</value>
+  </data>
+  <data name="Editing_Aspect4x5" xml:space="preserve">
+    <value>4:5</value>
+  </data>
+  <data name="Editing_Aspect3x2" xml:space="preserve">
+    <value>3:2</value>
+  </data>
+  <data name="Editing_Aspect16x9" xml:space="preserve">
+    <value>16:9</value>
+  </data>
+  <data name="Editing_Aspect9x16" xml:space="preserve">
+    <value>9:16</value>
+  </data>
+  <data name="Editing_FlipAspect" xml:space="preserve">
+    <value>Ngang/dọc</value>
+  </data>
+  <data name="Editing_FlipAspectHint" xml:space="preserve">
+    <value>Đổi khung cắt giữa ngang và dọc</value>
+  </data>
+  <data name="Editing_FlipAspectUnavailable" xml:space="preserve">
+    <value>Kiểu cắt này không có ngang/dọc</value>
+  </data>
+  <data name="Editing_Rotate" xml:space="preserve">
+    <value>Xoay 90°</value>
+  </data>
+  <data name="Editing_RotateHint" xml:space="preserve">
+    <value>Xoay ảnh 90° theo chiều kim đồng hồ</value>
+  </data>
+  <data name="Editing_Straighten" xml:space="preserve">
+    <value>Chỉnh nghiêng</value>
+  </data>
+  <data name="Editing_StraightenNote" xml:space="preserve">
+    <value>Double-click vào thanh để về 0. Ảnh tự phóng vừa đủ để không lộ góc trống.</value>
+  </data>
+  <data name="Editing_CropCancel" xml:space="preserve">
+    <value>Huỷ</value>
+  </data>
+  <data name="Editing_CropCancelHint" xml:space="preserve">
+    <value>Bỏ mọi thay đổi cắt, xoay, nghiêng (Esc)</value>
+  </data>
+  <data name="Editing_CropDone" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="Editing_CropDoneHint" xml:space="preserve">
+    <value>Giữ khung cắt, xoay, nghiêng (Enter)</value>
+  </data>
+  <data name="Editing_PresetStrength" xml:space="preserve">
+    <value>Cường độ</value>
+  </data>
+  <data name="Editing_PresetStrengthValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Editing_StrengthHint" xml:space="preserve">
+    <value>Cường độ của preset đang dùng, tính lại từ preset gốc</value>
+  </data>
+  <data name="Editing_StrengthDisabled" xml:space="preserve">
+    <value>Bấm một preset trước</value>
+  </data>
+  <data name="Editing_SavePreset" xml:space="preserve">
+    <value>Lưu preset</value>
+  </data>
+  <data name="Editing_SavePresetHint" xml:space="preserve">
+    <value>Lưu 10 thanh chỉnh của ảnh này thành preset mới</value>
+  </data>
+  <data name="Editing_NothingToSave" xml:space="preserve">
+    <value>Mọi thanh đang ở mặc định, chưa có gì để lưu</value>
+  </data>
+  <data name="Editing_PresetFileMenuHint" xml:space="preserve">
+    <value>Xuất, nhập preset ra file</value>
+  </data>
+  <data name="Editing_PresetMenuHint" xml:space="preserve">
+    <value>Đổi tên, cập nhật, xoá</value>
+  </data>
+  <data name="Editing_PresetRename" xml:space="preserve">
+    <value>Đổi tên</value>
+  </data>
+  <data name="Editing_PresetUpdate" xml:space="preserve">
+    <value>Cập nhật theo ảnh này</value>
+  </data>
+  <data name="Editing_PresetUpdateHint" xml:space="preserve">
+    <value>Thay 10 thanh của preset bằng ảnh này. Ảnh đã áp trước đó không đổi.</value>
+  </data>
+  <data name="Editing_PresetUpdateDefault" xml:space="preserve">
+    <value>Mọi thanh đang ở mặc định</value>
+  </data>
+  <data name="Editing_PresetDelete" xml:space="preserve">
+    <value>Xoá</value>
+  </data>
+  <data name="Editing_PresetExport" xml:space="preserve">
+    <value>Xuất preset ra file</value>
+  </data>
+  <data name="Editing_PresetImport" xml:space="preserve">
+    <value>Nhập preset từ file</value>
+  </data>
+  <data name="Editing_NewPresetTitle" xml:space="preserve">
+    <value>Lưu preset mới</value>
+  </data>
+  <data name="Editing_RenamePresetTitle" xml:space="preserve">
+    <value>Đổi tên preset</value>
+  </data>
+  <data name="Editing_PresetNameLabel" xml:space="preserve">
+    <value>Tên preset (1–40 ký tự)</value>
+  </data>
+  <data name="Editing_NewPresetNote" xml:space="preserve">
+    <value>Lưu 10 thanh chỉnh. Không lưu cắt, xoay, chỉnh nghiêng.</value>
+  </data>
+  <data name="Editing_PresetNameSave" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Editing_PresetEmptyName" xml:space="preserve">
+    <value>Chưa có tên.</value>
+  </data>
+  <data name="Editing_PresetNameTooLong" xml:space="preserve">
+    <value>Tên dài quá 40 ký tự.</value>
+  </data>
+  <data name="Editing_PresetDuplicateName" xml:space="preserve">
+    <value>Đã có preset tên này.</value>
+  </data>
+  <data name="Editing_PresetNotFound" xml:space="preserve">
+    <value>Không tìm thấy preset này. Preset có sẵn không sửa, xoá được.</value>
+  </data>
+  <data name="Editing_PresetInvalidFile" xml:space="preserve">
+    <value>File này không phải file preset hoặc đã hỏng. Chưa nhập gì.</value>
+  </data>
+  <data name="Editing_PresetWriteFailed" xml:space="preserve">
+    <value>Không ghi được danh sách preset.</value>
+  </data>
+  <data name="Editing_PresetSaved" xml:space="preserve">
+    <value>Đã lưu preset "{0}".</value>
+  </data>
+  <data name="Editing_PresetUpdated" xml:space="preserve">
+    <value>Đã cập nhật preset "{0}". Ảnh đã áp trước đó không đổi.</value>
+  </data>
+  <data name="Editing_PresetRenamed" xml:space="preserve">
+    <value>Đã đổi tên preset thành "{0}".</value>
+  </data>
+  <data name="Editing_PresetDeleted" xml:space="preserve">
+    <value>Đã xoá preset "{0}".</value>
+  </data>
+  <data name="Editing_DeletePresetTitle" xml:space="preserve">
+    <value>Xoá preset?</value>
+  </data>
+  <data name="Editing_DeletePresetMessage" xml:space="preserve">
+    <value>Xoá "{0}". Ảnh đã áp preset này không đổi.</value>
+  </data>
+  <data name="Editing_DeletePresetConfirm" xml:space="preserve">
+    <value>Xoá preset</value>
+  </data>
+  <data name="Editing_NothingToExport" xml:space="preserve">
+    <value>Chưa có preset tự tạo nào để xuất.</value>
+  </data>
+  <data name="Editing_PresetsExported" xml:space="preserve">
+    <value>Đã xuất {0} preset ra {1}</value>
+  </data>
+  <data name="Editing_PresetExportFailed" xml:space="preserve">
+    <value>Không ghi được file preset vào folder này.</value>
+  </data>
+  <data name="Editing_PresetsImported" xml:space="preserve">
+    <value>Đã nhập preset từ {0}</value>
+  </data>
+  <data name="Editing_PresetFileMissing" xml:space="preserve">
+    <value>Không thấy file {0} trong folder này.</value>
+  </data>
+  <data name="Editing_PresetImportFailed" xml:space="preserve">
+    <value>Không đọc được file preset.</value>
+  </data>
+  <data name="Editing_Export" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
+  <data name="Editing_ExportTip" xml:space="preserve">
+    <value>Xuất ảnh này ra JPEG</value>
+  </data>
+  <data name="Editing_SaveOriginal" xml:space="preserve">
+    <value>Lưu vào ảnh gốc</value>
+  </data>
+  <data name="Editing_SaveOriginalTip" xml:space="preserve">
+    <value>Ghi bản chỉnh vào file ảnh. Bản gốc ban đầu được giữ và khôi phục được</value>
+  </data>
+  <data name="Editing_SaveOriginalNothing" xml:space="preserve">
+    <value>Chưa có gì để lưu</value>
+  </data>
+  <data name="Editing_SaveOriginalTitle" xml:space="preserve">
+    <value>Lưu vào ảnh gốc?</value>
+  </data>
+  <data name="Editing_SaveOriginalMessage" xml:space="preserve">
+    <value>Ghi bản chỉnh vào "{0}". Bản gốc ban đầu được giữ trong folder ẩn .photo, khôi phục được bằng "Khôi phục ảnh gốc".</value>
+  </data>
+  <data name="Editing_SaveOriginalConfirm" xml:space="preserve">
+    <value>Lưu vào ảnh gốc</value>
+  </data>
+  <data name="Editing_SaveOriginalBusy" xml:space="preserve">
+    <value>Đang lưu…</value>
+  </data>
+  <data name="Editing_SaveOriginalDone" xml:space="preserve">
+    <value>Đã lưu vào ảnh gốc.</value>
+  </data>
+  <data name="Editing_SaveOriginalFailed" xml:space="preserve">
+    <value>Không lưu được vào ảnh gốc; ảnh vẫn như trước.</value>
+  </data>
+  <data name="Editing_RestoreOriginal" xml:space="preserve">
+    <value>Khôi phục ảnh gốc</value>
+  </data>
+  <data name="Editing_RestoreOriginalTitle" xml:space="preserve">
+    <value>Khôi phục ảnh gốc?</value>
+  </data>
+  <data name="Editing_RestoreOriginalMessage" xml:space="preserve">
+    <value>Đưa "{0}" về bản gốc ban đầu. Mọi lần lưu vào ảnh gốc trước đó sẽ mất.</value>
+  </data>
+  <data name="Editing_RestoreOriginalDone" xml:space="preserve">
+    <value>Đã khôi phục ảnh gốc.</value>
+  </data>
+  <data name="Editing_NoBackupReason" xml:space="preserve">
+    <value>Ảnh chưa lưu vào ảnh gốc lần nào</value>
+  </data>
+  <data name="Viewing_SelectAll" xml:space="preserve">
+    <value>Chọn tất cả</value>
+  </data>
+  <data name="Viewing_SelectAllTip" xml:space="preserve">
+    <value>Chọn mọi ảnh đang hiện (Ctrl+A). Ctrl+bấm để thêm, bớt từng ảnh; Shift+bấm để chọn một dải</value>
+  </data>
+  <data name="Viewing_NoPhotosReason" xml:space="preserve">
+    <value>Chưa có ảnh nào để chọn</value>
+  </data>
+  <data name="Viewing_SelectPicked" xml:space="preserve">
+    <value>Chọn ảnh đã đánh dấu</value>
+  </data>
+  <data name="Viewing_SelectPickedTip" xml:space="preserve">
+    <value>Chọn tất cả ảnh có dấu "Chọn"</value>
+  </data>
+  <data name="Viewing_NoPickedReason" xml:space="preserve">
+    <value>Chưa có ảnh nào mang dấu "Chọn"</value>
+  </data>
+  <data name="Viewing_SelectCellTip" xml:space="preserve">
+    <value>Thêm hoặc bỏ ảnh này khỏi các ảnh đang chọn (như Ctrl+bấm)</value>
+  </data>
+  <data name="Viewing_SelectionCount" xml:space="preserve">
+    <value>Đang chọn {0} ảnh</value>
+  </data>
+  <data name="Viewing_ClearSelection" xml:space="preserve">
+    <value>Bỏ chọn</value>
+  </data>
+  <data name="Viewing_ClearSelectionTip" xml:space="preserve">
+    <value>Bỏ chọn mọi ảnh</value>
+  </data>
+  <data name="Viewing_BatchApply" xml:space="preserve">
+    <value>Áp preset</value>
+  </data>
+  <data name="Viewing_BatchApplyTip" xml:space="preserve">
+    <value>Áp một preset cho các ảnh đang chọn</value>
+  </data>
+  <data name="Viewing_BatchReadOnlyReason" xml:space="preserve">
+    <value>Folder chỉ đọc, không lưu được bản chỉnh</value>
+  </data>
+  <data name="Viewing_BatchBusyReason" xml:space="preserve">
+    <value>Đang áp preset, chờ một chút</value>
+  </data>
+  <data name="Viewing_Export" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
+  <data name="Viewing_ExportTip" xml:space="preserve">
+    <value>Xuất các ảnh đang chọn ra JPEG</value>
+  </data>
+  <data name="Viewing_BatchTitle" xml:space="preserve">
+    <value>Áp preset cho {0} ảnh</value>
+  </data>
+  <data name="Viewing_BatchStrength" xml:space="preserve">
+    <value>Cường độ</value>
+  </data>
+  <data name="Viewing_BatchStrengthValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Viewing_BatchNote" xml:space="preserve">
+    <value>Thay cả 10 thanh, giữ nguyên cắt và xoay.</value>
+  </data>
+  <data name="Viewing_BatchSkipNote" xml:space="preserve">
+    <value>Bỏ qua {0} ảnh không phải JPEG.</value>
+  </data>
+  <data name="Viewing_BatchConfirm" xml:space="preserve">
+    <value>Áp cho {0} ảnh</value>
+  </data>
+  <data name="Viewing_BatchNoJpegReason" xml:space="preserve">
+    <value>Không có JPEG nào để áp</value>
+  </data>
+  <data name="Viewing_BatchNoPresetReason" xml:space="preserve">
+    <value>Chọn một preset trước</value>
+  </data>
+  <data name="Viewing_BatchDone" xml:space="preserve">
+    <value>Đã áp "{0}" cho {1} ảnh, bỏ qua {2} ảnh không chỉnh được, lỗi {3} ảnh.</value>
+  </data>
+  <data name="Viewing_BatchFailed" xml:space="preserve">
+    <value>Không áp được preset. Hãy thử lại.</value>
+  </data>
+  <data name="Viewing_BatchUndo" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="Viewing_BatchUndoTip" xml:space="preserve">
+    <value>Trả {0} ảnh về như trước lần áp preset gần nhất</value>
+  </data>
+  <data name="Viewing_BatchUndone" xml:space="preserve">
+    <value>Đã trả {0} ảnh về như trước.</value>
+  </data>
+  <data name="Viewing_CloseMessageTip" xml:space="preserve">
+    <value>Đóng thông báo</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Xuất {0} ảnh</value>
+  </data>
+  <data name="Export_Quality" xml:space="preserve">
+    <value>Chất lượng JPEG</value>
+  </data>
+  <data name="Export_Size" xml:space="preserve">
+    <value>Cạnh dài</value>
+  </data>
+  <data name="Export_SizeOriginal" xml:space="preserve">
+    <value>Gốc</value>
+  </data>
+  <data name="Export_Size4096" xml:space="preserve">
+    <value>4096 px</value>
+  </data>
+  <data name="Export_Size2048" xml:space="preserve">
+    <value>2048 px</value>
+  </data>
+  <data name="Export_Size1080" xml:space="preserve">
+    <value>1080 px</value>
+  </data>
+  <data name="Export_SizeNote" xml:space="preserve">
+    <value>Không phóng to ảnh nhỏ hơn.</value>
+  </data>
+  <data name="Export_Target" xml:space="preserve">
+    <value>Nơi lưu</value>
+  </data>
+  <data name="Export_TargetSubfolder" xml:space="preserve">
+    <value>Folder con "Xuat" cạnh ảnh</value>
+  </data>
+  <data name="Export_TargetCustom" xml:space="preserve">
+    <value>Folder tự chọn</value>
+  </data>
+  <data name="Export_NoFolder" xml:space="preserve">
+    <value>Chưa chọn folder</value>
+  </data>
+  <data name="Export_PickFolder" xml:space="preserve">
+    <value>Chọn folder…</value>
+  </data>
+  <data name="Export_PickFolderTip" xml:space="preserve">
+    <value>Chọn folder lưu ảnh xuất; không được nằm trên thẻ nhớ</value>
+  </data>
+  <data name="Export_TargetOnCard" xml:space="preserve">
+    <value>Folder này nằm trên thẻ nhớ. App không ghi gì lên thẻ, hãy chọn folder trên ổ của máy.</value>
+  </data>
+  <data name="Export_CheckingFolder" xml:space="preserve">
+    <value>Đang kiểm tra folder…</value>
+  </data>
+  <data name="Export_KeepGps" xml:space="preserve">
+    <value>Giữ vị trí GPS</value>
+  </data>
+  <data name="Export_Start" xml:space="preserve">
+    <value>Xuất {0} ảnh</value>
+  </data>
+  <data name="Export_StartTip" xml:space="preserve">
+    <value>Xuất chạy nền, vẫn xem ảnh được trong lúc xuất</value>
+  </data>
+  <data name="Export_NeedFolderReason" xml:space="preserve">
+    <value>Chưa chọn folder lưu</value>
+  </data>
+  <data name="Export_BusyReason" xml:space="preserve">
+    <value>Đang xuất một loạt khác, chờ xong hoặc huỷ trước</value>
+  </data>
+  <data name="Export_Running" xml:space="preserve">
+    <value>Đang xuất {0}/{1}</value>
+  </data>
+  <data name="Export_Cancel" xml:space="preserve">
+    <value>Huỷ</value>
+  </data>
+  <data name="Export_CancelTip" xml:space="preserve">
+    <value>Dừng xuất; ảnh đã xong vẫn giữ, không để lại file dở</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>Đã xuất {0}/{1} ảnh vào {2} trong {3} giây.</value>
+  </data>
+  <data name="Export_Cancelled" xml:space="preserve">
+    <value>Đã huỷ.</value>
+  </data>
+  <data name="Export_FailedSome" xml:space="preserve">
+    <value>{0} ảnh lỗi: {1}</value>
+  </data>
+  <data name="Export_RunFailed" xml:space="preserve">
+    <value>Không xuất được. Hãy thử lại.</value>
+  </data>
+  <data name="Export_PlaceSubfolder" xml:space="preserve">
+    <value>folder con "Xuat" cạnh từng ảnh</value>
+  </data>
+  <data name="Shell_TabSettings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Shell_TabSettingsTip" xml:space="preserve">
+    <value>Folder đích, mẫu folder, tên máy, tuỳ chọn xuất</value>
+  </data>
+  <data name="Shell_VersionBadge" xml:space="preserve">
+    <value>v{0}</value>
+    <comment>{0}: app version with three numbers, such as 1.0.0.</comment>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Settings_TargetTitle" xml:space="preserve">
+    <value>Folder đích mặc định</value>
+  </data>
+  <data name="Settings_NoTarget" xml:space="preserve">
+    <value>Chưa chọn folder đích</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Đổi</value>
+  </data>
+  <data name="Settings_PickTargetTip" xml:space="preserve">
+    <value>Chọn folder nhận ảnh khi nhập</value>
+  </data>
+  <data name="Settings_TemplateTitle" xml:space="preserve">
+    <value>Mẫu folder</value>
+  </data>
+  <data name="Settings_TemplateSummary" xml:space="preserve">
+    <value>{0}/{1} mẫu đã lưu. Đang dùng: {2}</value>
+    <comment>{0}: saved templates; {1}: the most that can be saved; {2}: the template in use.</comment>
+  </data>
+  <data name="Settings_EditTemplate" xml:space="preserve">
+    <value>Sửa mẫu</value>
+  </data>
+  <data name="Settings_EditTemplateTip" xml:space="preserve">
+    <value>Mở màn sửa mẫu folder</value>
+  </data>
+  <data name="Settings_CameraTitle" xml:space="preserve">
+    <value>Tên máy</value>
+  </data>
+  <data name="Settings_CameraNote" xml:space="preserve">
+    <value>Tên dễ đọc thay cho mã máy ghi trong ảnh. Chỉ áp cho lần nhập sau</value>
+  </data>
+  <data name="Settings_CameraEmpty" xml:space="preserve">
+    <value>Chưa gán tên máy nào</value>
+  </data>
+  <data name="Settings_CameraModel" xml:space="preserve">
+    <value>Máy ghi là {0}</value>
+    <comment>{0}: camera model written in the photos.</comment>
+  </data>
+  <data name="Settings_CameraNameTip" xml:space="preserve">
+    <value>Tên dễ đọc cho {0}; để trống để bỏ</value>
+    <comment>{0}: camera model written in the photos.</comment>
+  </data>
+  <data name="Settings_CameraRemove" xml:space="preserve">
+    <value>Bỏ</value>
+  </data>
+  <data name="Settings_CameraRemoveTip" xml:space="preserve">
+    <value>Bỏ tên đã gán, dùng lại mã máy</value>
+  </data>
+  <data name="Settings_CameraNewModel" xml:space="preserve">
+    <value>Mã máy, vd. ILCE-7C</value>
+  </data>
+  <data name="Settings_CameraNewName" xml:space="preserve">
+    <value>Tên dễ đọc, vd. Sony A7C</value>
+  </data>
+  <data name="Settings_CameraAdd" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="Settings_CameraAddTip" xml:space="preserve">
+    <value>Gán tên dễ đọc cho mã máy</value>
+  </data>
+  <data name="Settings_ExportTitle" xml:space="preserve">
+    <value>Tuỳ chọn xuất</value>
+  </data>
+  <data name="Settings_ExportNote" xml:space="preserve">
+    <value>Hộp xuất mở ra với các giá trị này</value>
+  </data>
+  <data name="Settings_DefaultAppTitle" xml:space="preserve">
+    <value>App mặc định của Windows</value>
+  </data>
+  <data name="Settings_DefaultAppNote" xml:space="preserve">
+    <value>Windows bắt bạn tự xác nhận trong trang cài đặt</value>
+  </data>
+  <data name="Settings_DefaultAppOpen" xml:space="preserve">
+    <value>Mở trang cài đặt</value>
+  </data>
+  <data name="Settings_DefaultAppOpenTip" xml:space="preserve">
+    <value>Mở trang chọn app mặc định của Windows</value>
+  </data>
+  <data name="Settings_AutoOpenTitle" xml:space="preserve">
+    <value>Tự mở khi cắm thẻ</value>
+  </data>
+  <data name="Settings_AutoOpenNote" xml:space="preserve">
+    <value>Khi app đang mở mà cắm thẻ có folder DCIM thì chuyển sang màn Nhập. Tắt: chỉ hiện thông báo</value>
+  </data>
+  <data name="Settings_LanguageTitle" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Settings_LanguageNote" xml:space="preserve">
+    <value>Áp dụng khi mở lại app</value>
+  </data>
+  <data name="Settings_LanguageAuto" xml:space="preserve">
+    <value>Theo Windows</value>
+  </data>
+  <data name="Settings_LanguageVi" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="Settings_LanguageEn" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Settings_SaveFailed" xml:space="preserve">
+    <value>Không lưu được cài đặt: {0}</value>
+    <comment>{0}: error message.</comment>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Phiên bản {0}</value>
+    <comment>{0}: app version, such as 1.0.0-dev.123+abc1234.</comment>
+  </data>
+  <data name="Settings_CopyVersion" xml:space="preserve">
+    <value>Chép</value>
+  </data>
+  <data name="Settings_HiddenDataTitle" xml:space="preserve">
+    <value>Dữ liệu ẩn cạnh ảnh</value>
+  </data>
+  <data name="Settings_HiddenDataNote" xml:space="preserve">
+    <value>Bản chỉnh, dấu Chọn và bản gốc đã lưu, nằm trong folder ẩn .photo cạnh ảnh</value>
+  </data>
+  <data name="Settings_HiddenDataCounting" xml:space="preserve">
+    <value>Đang đếm…</value>
+  </data>
+  <data name="Settings_HiddenDataSummary" xml:space="preserve">
+    <value>{0} folder · {1} bản chỉnh · {2} dấu Chọn · {3} bản gốc đã lưu · {4}</value>
+    <comment>{0}: folders, {1}: edits, {2}: Pick lists, {3}: saved originals, {4}: total size.</comment>
+  </data>
+  <data name="Settings_HiddenDataEmpty" xml:space="preserve">
+    <value>Không có dữ liệu ẩn</value>
+  </data>
+  <data name="Settings_HiddenDataClear" xml:space="preserve">
+    <value>Xoá dữ liệu ẩn…</value>
+  </data>
+  <data name="Settings_HiddenDataConfirmTitle" xml:space="preserve">
+    <value>Xoá hẳn dữ liệu ẩn?</value>
+  </data>
+  <data name="Settings_HiddenDataConfirmMessage" xml:space="preserve">
+    <value>Xoá hẳn {1} bản chỉnh và {2} dấu Chọn ở {0} folder. Ảnh sẽ hiện như ảnh gốc. Không lấy lại được.</value>
+    <comment>{0}: folders, {1}: edits, {2}: Pick lists.</comment>
+  </data>
+  <data name="Settings_HiddenDataConfirmOriginals" xml:space="preserve">
+    <value>{0} ảnh đã "Lưu vào ảnh gốc" sẽ không khôi phục được nữa.</value>
+    <comment>{0}: saved originals.</comment>
+  </data>
+  <data name="Settings_HiddenDataConfirm" xml:space="preserve">
+    <value>Xoá hẳn</value>
+  </data>
+  <data name="Settings_HiddenDataCleaning" xml:space="preserve">
+    <value>Đang xoá {0}/{1}…</value>
+    <comment>{0}: items deleted so far, {1}: items to delete.</comment>
+  </data>
+  <data name="Settings_HiddenDataDone" xml:space="preserve">
+    <value>Đã xoá dữ liệu ẩn ở {0} folder.</value>
+    <comment>{0}: folders.</comment>
+  </data>
+  <data name="Settings_HiddenDataSkipped" xml:space="preserve">
+    <value>Bỏ qua {0} mục (trên thẻ nhớ, đang mở hoặc không có quyền).</value>
+    <comment>{0}: skipped items.</comment>
+  </data>
+  <data name="Settings_TargetHeader" xml:space="preserve">
+    <value>FOLDER ĐÍCH MẶC ĐỊNH</value>
+  </data>
+  <data name="Settings_TemplateHeader" xml:space="preserve">
+    <value>MẪU FOLDER</value>
+  </data>
+  <data name="Settings_CameraHeader" xml:space="preserve">
+    <value>TÊN MÁY</value>
+  </data>
+  <data name="Settings_ExportHeader" xml:space="preserve">
+    <value>TUỲ CHỌN XUẤT</value>
+  </data>
+  <data name="Settings_DefaultAppHeader" xml:space="preserve">
+    <value>APP MẶC ĐỊNH CỦA WINDOWS</value>
+  </data>
+  <data name="Settings_AutoOpenHeader" xml:space="preserve">
+    <value>TỰ MỞ KHI CẮM THẺ</value>
+  </data>
+  <data name="Settings_LanguageHeader" xml:space="preserve">
+    <value>NGÔN NGỮ</value>
+  </data>
+  <data name="Editing_Back" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+  <data name="Editing_UndoLabel" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="Editing_RedoLabel" xml:space="preserve">
+    <value>Làm lại</value>
+  </data>
+  <data name="Editing_PhotoCounter" xml:space="preserve">
+    <value>{0} / {1}</value>
+    <comment>{0}: place of the photo, from 1; {1}: number of photos.</comment>
+  </data>
+  <data name="Editing_GroupLight" xml:space="preserve">
+    <value>ÁNH SÁNG</value>
+  </data>
+  <data name="Editing_GroupColor" xml:space="preserve">
+    <value>MÀU SẮC</value>
+  </data>
+  <data name="Editing_GroupEffects" xml:space="preserve">
+    <value>HIỆU ỨNG</value>
+  </data>
+  <data name="Settings_ThemeTitle" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="Settings_ThemeNote" xml:space="preserve">
+    <value>Đổi là áp dụng ngay</value>
+  </data>
+  <data name="Settings_ThemeUnset" xml:space="preserve">
+    <value>Mặc định, theo Windows</value>
+  </data>
+  <data name="Settings_ThemeDefaultLight" xml:space="preserve">
+    <value>Mặc định sáng</value>
+  </data>
+  <data name="Settings_ThemeDefaultDark" xml:space="preserve">
+    <value>Mặc định tối</value>
+  </data>
+  <data name="Settings_ThemeWindows11Light" xml:space="preserve">
+    <value>Windows 11 sáng</value>
+  </data>
+  <data name="Settings_ThemeWindows11Dark" xml:space="preserve">
+    <value>Windows 11 tối</value>
+  </data>
+  <data name="Viewing_AddNetworkLocation" xml:space="preserve">
+    <value>＋ Thêm vị trí mạng…</value>
+  </data>
+  <data name="Viewing_RemoveNetworkLocation" xml:space="preserve">
+    <value>Bỏ vị trí mạng</value>
+  </data>
+  <data name="Viewing_NetworkUnreachable" xml:space="preserve">
+    <value>Không kết nối được</value>
+  </data>
+  <data name="Viewing_NetworkUnreachableHint" xml:space="preserve">
+    <value>Không mở được vị trí mạng này. Kiểm tra mạng, hoặc mở nó trong File Explorer để đăng nhập rồi thử lại.</value>
+  </data>
+  <data name="Settings_NetworkTitle" xml:space="preserve">
+    <value>Vị trí mạng</value>
+  </data>
+  <data name="Settings_NetworkNote" xml:space="preserve">
+    <value>Thư mục chia sẻ trên NAS, dạng \\máy\thư mục. Đăng nhập do Windows lo; app không giữ mật khẩu</value>
+  </data>
+  <data name="Settings_NetworkEmpty" xml:space="preserve">
+    <value>Chưa có vị trí mạng nào</value>
+  </data>
+  <data name="Settings_NetworkAdd" xml:space="preserve">
+    <value>Thêm…</value>
+  </data>
+  <data name="Settings_NetworkRemove" xml:space="preserve">
+    <value>Bỏ</value>
+  </data>
+  <data name="Settings_NetworkPrompt" xml:space="preserve">
+    <value>Đường dẫn, vd \\nas\photos</value>
+  </data>
+  <data name="Settings_NetworkInvalid" xml:space="preserve">
+    <value>Đường dẫn phải có dạng \\máy\thư mục</value>
+  </data>
+  <data name="Viewing_MenuOpenWith" xml:space="preserve">
+    <value>Mở bằng…</value>
+  </data>
+  <data name="Viewing_MenuCopyImage" xml:space="preserve">
+    <value>Chép hình</value>
+  </data>
+  <data name="Viewing_MenuInfo" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="Viewing_OpenWithFailed" xml:space="preserve">
+    <value>Không mở được hộp chọn chương trình của Windows</value>
+  </data>
+  <data name="Viewing_CopyImageDone" xml:space="preserve">
+    <value>Đã chép hình vào bộ nhớ tạm</value>
+  </data>
+  <data name="Viewing_CopyImageFailed" xml:space="preserve">
+    <value>Không chép được hình</value>
+  </data>
+</root>
