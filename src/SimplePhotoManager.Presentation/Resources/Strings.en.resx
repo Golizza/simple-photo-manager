@@ -300,6 +300,10 @@
   <data name="Editing_SavePresetHint" xml:space="preserve"><value>Save the 10 sliders of this photo as a new preset</value></data>
   <data name="Editing_NothingToSave" xml:space="preserve"><value>Every slider is at its default; nothing to save yet</value></data>
   <data name="Editing_PresetFileMenuHint" xml:space="preserve"><value>Export or import presets as a file</value></data>
+  <data name="Preset_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Preset_WarmAfternoon" xml:space="preserve"><value>Warm</value></data>
+  <data name="Preset_Faded" xml:space="preserve"><value>Faded</value></data>
+  <data name="Preset_BlackAndWhite" xml:space="preserve"><value>B&amp;W</value></data>
   <data name="Editing_PresetMenuHint" xml:space="preserve"><value>Rename, update, delete</value></data>
   <data name="Editing_PresetRename" xml:space="preserve"><value>Rename</value></data>
   <data name="Editing_PresetUpdate" xml:space="preserve"><value>Update from this photo</value></data>

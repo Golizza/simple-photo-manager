@@ -1156,8 +1156,13 @@ public sealed partial class EditingViewModel : ObservableObject, IDisposable
             return;
         }
 
+        // The catalog does not know the translated names, so a clash with one of them is found here.
+        var typed = name.Trim();
+        var isBuiltInName = Presets.Any(item => item.IsBuiltIn && _SameName(item.Name, typed));
         _RunPresetChange(
-            () => renaming is { } id ? _presetCatalog.Rename(id, name) : _presetCatalog.Create(name, settings),
+            () => isBuiltInName ? PresetError.DuplicateName
+                : renaming is { } id ? _presetCatalog.Rename(id, name)
+                : _presetCatalog.Create(name, settings),
             error =>
             {
                 if (error is PresetError.EmptyName or PresetError.NameTooLong or PresetError.DuplicateName)
@@ -1849,7 +1854,7 @@ public sealed partial class EditingViewModel : ObservableObject, IDisposable
         {
             if (known.TryGetValue(preset.Id, out var item) && item.Settings == preset.Settings && item.IsBuiltIn == preset.BuiltIn)
             {
-                item.Name = preset.Name;
+                item.Name = PresetNames.Display(preset);
             }
             else
             {

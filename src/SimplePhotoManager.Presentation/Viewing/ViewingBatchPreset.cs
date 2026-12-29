@@ -19,7 +19,7 @@ public sealed class ViewingBatchPreset
     /// <summary>
     /// Gets the name of the preset as shown in the list.
     /// </summary>
-    public string Name => Preset.Name;
+    public string Name => PresetNames.Display(Preset);
 
     /// <summary>
     /// Gets the preset applied when this item is chosen.

@@ -1545,7 +1545,7 @@ public sealed partial class ViewingViewModel : ObservableObject, IDisposable
             _lastBatchPaths = paths;
             _lastBatchCount = done.Applied;
             BatchMessage = string.Format(
-                CultureInfo.CurrentCulture, Strings.Viewing_BatchDone, preset.Name, done.Applied, done.Skipped, done.Failed);
+                CultureInfo.CurrentCulture, Strings.Viewing_BatchDone, item.Name, done.Applied, done.Skipped, done.Failed);
             _editing.ReloadEdits(paths);
             _ = RefreshEditedAsync(paths);
         }

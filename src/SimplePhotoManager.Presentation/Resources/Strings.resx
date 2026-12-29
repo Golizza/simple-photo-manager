@@ -954,6 +954,18 @@
   <data name="Editing_PresetFileMenuHint" xml:space="preserve">
     <value>Xuất, nhập preset ra file</value>
   </data>
+  <data name="Preset_Clear" xml:space="preserve">
+    <value>Trong</value>
+  </data>
+  <data name="Preset_WarmAfternoon" xml:space="preserve">
+    <value>Chiều ấm</value>
+  </data>
+  <data name="Preset_Faded" xml:space="preserve">
+    <value>Phai</value>
+  </data>
+  <data name="Preset_BlackAndWhite" xml:space="preserve">
+    <value>Đen trắng</value>
+  </data>
   <data name="Editing_PresetMenuHint" xml:space="preserve">
     <value>Đổi tên, cập nhật, xoá</value>
   </data>

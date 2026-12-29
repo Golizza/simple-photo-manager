@@ -119,6 +119,18 @@
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
+    <!-- The toolbar drops labels as it gets narrower, so every button stays whole down to the smallest window; the
+         icons and tooltips remain. -->
+    <ContainerQuery Name="editing-toolbar" Query="max-width:1060">
+      <Style Selector="TextBlock.tool-label.step">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </ContainerQuery>
+    <ContainerQuery Name="editing-toolbar" Query="max-width:950">
+      <Style Selector="TextBlock.tool-label">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </ContainerQuery>
   </UserControl.Styles>
 
   <Panel>
@@ -129,28 +141,12 @@
               Background="{DynamicResource Spm.Surface.Brush}"
               BorderBrush="{DynamicResource Spm.Hairline20.Brush}"
               BorderThickness="0,0,0,1"
+              Container.Name="editing-toolbar"
+              Container.Sizing="Width"
               Padding="16,8">
         <DockPanel>
-          <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <Button Classes="secondary"
-                    Click="_OnBackClick"
-                    ToolTip.Tip="{x:Static p:Strings.Editing_BackToViewingTip}">
-              <StackPanel Orientation="Horizontal" Spacing="4">
-                <ic:SymbolIcon Symbol="ArrowLeft" Classes="size-16" VerticalAlignment="Center" />
-                <TextBlock Text="{x:Static p:Strings.Editing_Back}" VerticalAlignment="Center" />
-              </StackPanel>
-            </Button>
-            <TextBlock Classes="mono-sm on-surface"
-                       Text="{Binding PhotoFileName}"
-                       MaxWidth="240"
-                       VerticalAlignment="Center"
-                       TextTrimming="CharacterEllipsis"
-                       ToolTip.Tip="{Binding PhotoPath}" />
-            <Border Classes="counter" VerticalAlignment="Center" IsVisible="{Binding HasPhotoCounter}">
-              <TextBlock Text="{Binding PhotoCounter}" />
-            </Border>
-          </StackPanel>
-          <!-- While cropping, only the crop panel acts: "Xong" or "Huỷ" closes crop mode first. -->
+          <!-- Docked first, so a long file name gives way to the buttons and none of them is cut off. While cropping,
+               only the crop panel acts: "Xong" or "Huỷ" closes crop mode first. -->
           <StackPanel DockPanel.Dock="Right"
                       Orientation="Horizontal"
                       Spacing="8"
@@ -180,7 +176,7 @@
                       ToolTip.ShowOnDisabled="True">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <ic:SymbolIcon Symbol="ArrowUndo" Classes="size-16" VerticalAlignment="Center" />
-                  <TextBlock Text="{x:Static p:Strings.Editing_UndoLabel}" VerticalAlignment="Center" />
+                  <TextBlock Classes="tool-label step" Text="{x:Static p:Strings.Editing_UndoLabel}" VerticalAlignment="Center" />
                 </StackPanel>
               </Button>
               <Button Classes="secondary"
@@ -189,7 +185,7 @@
                       ToolTip.ShowOnDisabled="True">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <ic:SymbolIcon Symbol="ArrowRedo" Classes="size-16" VerticalAlignment="Center" />
-                  <TextBlock Text="{x:Static p:Strings.Editing_RedoLabel}" VerticalAlignment="Center" />
+                  <TextBlock Classes="tool-label step" Text="{x:Static p:Strings.Editing_RedoLabel}" VerticalAlignment="Center" />
                 </StackPanel>
               </Button>
             </StackPanel>
@@ -203,7 +199,7 @@
                           ToolTip.ShowOnDisabled="True">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <ic:SymbolIcon Symbol="ImageSplit" Classes="size-16" VerticalAlignment="Center" />
-                <TextBlock Text="{x:Static p:Strings.Editing_Original}" VerticalAlignment="Center" />
+                <TextBlock Classes="tool-label" Text="{x:Static p:Strings.Editing_Original}" VerticalAlignment="Center" />
               </StackPanel>
             </ToggleButton>
             <Button Classes="secondary"
@@ -212,7 +208,7 @@
                     ToolTip.ShowOnDisabled="True">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <ic:SymbolIcon Symbol="CropArrowRotate" Classes="size-16" VerticalAlignment="Center" />
-                <TextBlock Text="{x:Static p:Strings.Editing_Crop}" VerticalAlignment="Center" />
+                <TextBlock Classes="tool-label" Text="{x:Static p:Strings.Editing_Crop}" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
             <!-- Writes the edit into the photo file after a confirmation (PHOTO-3.10). -->
@@ -222,7 +218,7 @@
                     ToolTip.ShowOnDisabled="True">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <ic:SymbolIcon Symbol="Save" Classes="size-16" VerticalAlignment="Center" />
-                <TextBlock Text="{Binding SaveOriginalLabel}" VerticalAlignment="Center" />
+                <TextBlock Classes="tool-label" Text="{Binding SaveOriginalLabel}" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
             <!-- The main button of the editing screen (REQ §5). -->
@@ -236,16 +232,39 @@
               </StackPanel>
             </Button>
           </StackPanel>
-          <TextBlock DockPanel.Dock="Right"
-                     Classes="body-sm error"
+          <Grid DockPanel.Dock="Left"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12"
+                Margin="0,0,12,0"
+                VerticalAlignment="Center">
+            <Button Classes="secondary"
+                    Click="_OnBackClick"
+                    ToolTip.Tip="{x:Static p:Strings.Editing_BackToViewingTip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <ic:SymbolIcon Symbol="ArrowLeft" Classes="size-16" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static p:Strings.Editing_Back}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Grid.Column="1"
+                       Classes="mono-sm on-surface"
+                       Text="{Binding PhotoFileName}"
+                       MaxWidth="240"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding PhotoPath}" />
+            <Border Grid.Column="2" Classes="counter" VerticalAlignment="Center" IsVisible="{Binding HasPhotoCounter}">
+              <TextBlock Text="{Binding PhotoCounter}" />
+            </Border>
+          </Grid>
+          <TextBlock Classes="body-sm error"
                      IsVisible="{Binding HasStatusMessage}"
                      Text="{Binding StatusMessage}"
-                     Margin="12,0"
+                     Margin="0,0,12,0"
+                     HorizontalAlignment="Right"
                      MaxWidth="280"
                      VerticalAlignment="Center"
                      TextTrimming="CharacterEllipsis"
                      ToolTip.Tip="{Binding StatusMessage}" />
-          <Panel />
         </DockPanel>
       </Border>
 

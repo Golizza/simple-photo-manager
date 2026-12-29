@@ -78,8 +78,6 @@ The pictures below show each step.
   </tr>
 </table>
 
-<sub>The four built-in presets have Vietnamese names for now: <i>Trong</i> (clear), <i>Chiều ấm</i> (warm afternoon), <i>Phai</i> (faded), <i>Đen trắng</i> (black and white).</sub>
-
 - Ten sliders: exposure, contrast, highlights, shadows, temperature, tint, saturation, fade, vignette, grain. Each has a number box for exact values.
 - Crop (free, original ratio, 1:1, 4:5, 3:2, 16:9, 9:16), rotate, and straighten up to ±15°.
 - **Non-destructive.** Edits are saved automatically in a small sidecar file next to the photo. Move the folder and the edits move with it.

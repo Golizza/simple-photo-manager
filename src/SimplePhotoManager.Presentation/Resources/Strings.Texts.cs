@@ -905,6 +905,18 @@ public static partial class Strings
     /// <summary>Gets the tooltip of the menu that exports and imports presets.</summary>
     public static string Editing_PresetFileMenuHint => _Get(nameof(Editing_PresetFileMenuHint));
 
+    /// <summary>Gets the name of the built-in preset "Clear".</summary>
+    public static string Preset_Clear => _Get(nameof(Preset_Clear));
+
+    /// <summary>Gets the name of the built-in preset "Warm".</summary>
+    public static string Preset_WarmAfternoon => _Get(nameof(Preset_WarmAfternoon));
+
+    /// <summary>Gets the name of the built-in preset "Faded".</summary>
+    public static string Preset_Faded => _Get(nameof(Preset_Faded));
+
+    /// <summary>Gets the name of the built-in preset "B&amp;W".</summary>
+    public static string Preset_BlackAndWhite => _Get(nameof(Preset_BlackAndWhite));
+
     /// <summary>Gets the tooltip of the menu of one preset.</summary>
     public static string Editing_PresetMenuHint => _Get(nameof(Editing_PresetMenuHint));
 

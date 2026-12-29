@@ -28,7 +28,7 @@ public sealed partial class EditingPreset : ObservableObject
         Id = preset.Id;
         Settings = preset.Settings;
         IsBuiltIn = preset.BuiltIn;
-        Name = preset.Name;
+        Name = PresetNames.Display(preset);
     }
 
     /// <summary>

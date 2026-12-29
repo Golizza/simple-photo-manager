@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Collections.Concurrent;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -580,6 +581,62 @@ public sealed class ViewingEditedTests : IDisposable
             () => Same(cells[0].Thumbnail, EditedFakeDecoder.Make(cells[0].Path))
                   && Same(cells[1].Thumbnail, EditedFakeDecoder.Make(cells[1].Path)),
             "A and B are as before");
+    }
+
+    [Theory]
+    [InlineData("vi", "Trong", "Chiều ấm", "Phai", "Đen trắng")]
+    [InlineData("en", "Clear", "Warm", "Faded", "B&W")]
+    public async Task test_built_in_preset_names_follow_language(string language, params string[] names)
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var h = Build(("A.jpg", FileKind.Jpeg), ("B.jpg", FileKind.Jpeg));
+            var cells = await OpenAsync(h, 2);
+            h.Viewing.SelectCell(cells[0], false, false);
+            h.Viewing.SelectCell(cells[1], true, false);
+
+            h.Viewing.OpenBatchCommand.Execute(null);
+
+            Assert.Equal(names, h.Viewing.BatchPresets.Select(p => p.Name));
+            h.Viewing.SelectedBatchPreset = h.Viewing.BatchPresets[1];
+            await h.Viewing.ApplyBatchCommand.ExecuteAsync(null);
+            Assert.Contains(names[1], h.Viewing.BatchMessage, StringComparison.Ordinal);
+            await OpenEditingAsync(h, cells[0].Path);
+            Assert.Equal(names, h.Shell.Editing.Presets.Select(p => p.Name));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = culture;
+        }
+    }
+
+    [Fact]
+    public async Task test_new_preset_cannot_take_a_translated_built_in_name()
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            var h = Build(("A.jpg", FileKind.Jpeg));
+            var cells = await OpenAsync(h, 1);
+            await OpenEditingAsync(h, cells[0].Path);
+            await ChangeContrastAsync(h, cells[0].Path);
+            var editing = h.Shell.Editing;
+            editing.SavePresetCommand.Execute(null);
+            editing.PresetName = " clear ";
+
+            editing.ConfirmPresetNameCommand.Execute(null);
+
+            await TestWait.WaitUntilAsync(() => editing.HasPresetNameError, "the name is refused");
+            Assert.True(editing.IsNamingPreset);
+            Assert.Equal(4, editing.Presets.Count);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = culture;
+        }
     }
 
     /// <summary>
